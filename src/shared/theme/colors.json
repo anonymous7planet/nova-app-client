@@ -1,0 +1,30 @@
+{
+  "light": {
+    "primary": "#6d5bd0",
+    "primary-foreground": "#fcfcfc",
+    "background": "#f9fafb",
+    "foreground": "#111827",
+    "card": "#ffffff",
+    "muted": "#f3f4f6",
+    "muted-foreground": "#4b5563",
+    "border": "#e5e7eb",
+    "input": "#d1d5db",
+    "danger": "#b91c1c",
+    "success": "#15803d",
+    "warning": "#b45309"
+  },
+  "dark": {
+    "primary": "#b3a7f7",
+    "primary-foreground": "#141327",
+    "background": "#0d0d11",
+    "foreground": "#f2f2f2",
+    "card": "#18181e",
+    "muted": "#26262c",
+    "muted-foreground": "#adadb4",
+    "border": "#323239",
+    "input": "#4c4c54",
+    "danger": "#f87171",
+    "success": "#4ade80",
+    "warning": "#fbbf24"
+  }
+}

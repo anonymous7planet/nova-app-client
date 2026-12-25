@@ -1,0 +1,159 @@
+{
+  "nav": {
+    "home": "首页",
+    "login": "登录",
+    "logout": "退出登录",
+    "signup": "注册",
+    "me": "我的信息",
+    "settings": "设置"
+  },
+  "button": {
+    "confirm": "确定",
+    "cancel": "取消",
+    "save": "保存",
+    "delete": "删除",
+    "close": "关闭",
+    "retry": "重试",
+    "goHome": "返回首页"
+  },
+  "language": {
+    "label": "语言"
+  },
+  "error": {
+    "title": "出现问题",
+    "network": "请检查网络连接。",
+    "timeout": "响应时间过长，请稍后再试。",
+    "unknown": "发生未知错误。",
+    "sessionExpired": "登录已过期，请重新登录。",
+    "notFound": "找不到页面。",
+    "traceId": "查询编号：{{traceId}}"
+  },
+  "validation": {
+    "required": "此项为必填项。",
+    "email": "邮箱格式不正确。",
+    "password": "密码须为8~25位，并同时包含大写字母、小写字母、数字和特殊字符(!@#$%^&*)。",
+    "mobilePhone": "手机号码格式不正确。",
+    "select": "请选择。",
+    "tooLong": "已超过可输入的字数。",
+    "verificationCode": "验证码为6位数字。"
+  },
+  "code": {
+    "gender": {
+      "M": "男",
+      "F": "女",
+      "O": "其他"
+    },
+    "yesNo": {
+      "Y": "是",
+      "N": "否"
+    },
+    "city": {
+      "SEOUL": "首尔特别市",
+      "BUSAN": "釜山广域市",
+      "DAEGU": "大邱广域市",
+      "INCHEON": "仁川广域市",
+      "GWANGJU": "光州广域市",
+      "DAEJEON": "大田广域市",
+      "ULSAN": "蔚山广域市",
+      "SEJONG": "世宗特别自治市",
+      "GYEONGGI": "京畿道",
+      "GANGWON": "江原特别自治道",
+      "CHUNGBUK": "忠清北道",
+      "CHUNGNAM": "忠清南道",
+      "JEONBUK": "全北特别自治道",
+      "JEONNAM": "全罗南道",
+      "GYEONGBUK": "庆尚北道",
+      "GYEONGNAM": "庆尚南道",
+      "JEJU": "济州特别自治道"
+    }
+  },
+  "home": {
+    "welcome": "{{name}}，欢迎您",
+    "guest": "请先登录。",
+    "subtitle": "祝您今天愉快。",
+    "today": "今天",
+    "shortcut": "快捷方式",
+    "meDesc": "管理账号信息和登录状态。"
+  },
+  "select": {
+    "placeholder": "请选择"
+  },
+  "me": {
+    "title": "我的信息",
+    "profile": "基本信息",
+    "name": "姓名",
+    "gender": "性别",
+    "security": "登录管理",
+    "logoutDesc": "仅从此设备退出登录。",
+    "logoutAll": "从所有设备退出登录",
+    "logoutAllDesc": "同时退出其他手机和电脑上的登录。",
+    "logoutAllConfirmTitle": "要从所有设备退出登录吗？",
+    "logoutAllConfirmMessage": "包括此设备在内，所有已登录的设备都将退出登录。",
+    "photos": "我的照片",
+    "managePhotos": "管理照片",
+    "phoneNumber": "手机",
+    "birthDate": "出生日期",
+    "address": "居住地"
+  },
+  "settings": {
+    "title": "设置",
+    "language": "语言",
+    "theme": {
+      "title": "显示主题",
+      "light": "浅色",
+      "dark": "深色",
+      "system": "跟随设备设置"
+    },
+    "appInfo": {
+      "title": "应用信息",
+      "name": "应用名称",
+      "version": "版本"
+    },
+    "agreements": {
+      "title": "可选同意",
+      "location": "位置服务",
+      "locationDesc": "用于推荐附近的会员等。",
+      "marketing": "接收营销信息",
+      "marketingDesc": "接收活动和优惠消息。"
+    }
+  },
+  "profile": {
+    "title": "编辑资料",
+    "hint": "邮箱、姓名、手机、出生日期和性别不可修改。",
+    "saved": "资料已保存。"
+  },
+  "password": {
+    "show": "显示密码"
+  },
+  "state": {
+    "loadFailed": "无法加载信息。",
+    "empty": "暂无内容。",
+    "loading": "加载中…"
+  },
+  "account": {
+    "password": {
+      "title": "修改密码",
+      "currentPassword": "当前密码",
+      "newPassword": "新密码",
+      "newPasswordConfirm": "确认新密码",
+      "hint": "8~25位，包含大写字母、小写字母、数字和特殊字符(!@#$%^&*)",
+      "notice": "修改后其他设备将退出登录。",
+      "submit": "修改",
+      "done": "密码已修改。其他设备需要重新登录。",
+      "mismatch": "两次输入的新密码不一致。",
+      "sameAsCurrent": "请输入与当前不同的密码。"
+    },
+    "withdraw": {
+      "title": "注销账号",
+      "notice1": "注销后所有设备将退出登录，资料将不再显示。",
+      "notice2": "在规定期间内无法使用相同信息重新注册。",
+      "password": "确认密码",
+      "reason": "注销原因（选填）",
+      "reasonPlaceholder": "请告诉我们如何改进。",
+      "submit": "注销",
+      "confirmTitle": "确定要注销吗？",
+      "confirmMessage": "注销后无法恢复。",
+      "done": "账号已注销。感谢您的使用。"
+    }
+  }
+}

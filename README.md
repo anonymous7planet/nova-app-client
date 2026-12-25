@@ -1,0 +1,117 @@
+# nova-app-client
+
+Anonymous Planet 모바일 앱입니다. React Native + Expo로 만들었고, 백엔드는 `nova-api`입니다.
+
+- Expo SDK 58, React Native 0.88, React 19, TypeScript 6
+- 화면 이동: Expo Router
+- 스타일: NativeWind 4 (Tailwind 클래스)
+- 서버 데이터: TanStack Query, axios
+- 상태·입력 폼: Zustand, React Hook Form + Zod
+- 다국어: i18next (한국어·영어·일본어·중국어)
+- 테스트: Jest(jest-expo) + React Native Testing Library + MSW
+
+## 1. 준비
+
+1. Node.js 24를 설치합니다 (`.nvmrc`).
+2. 휴대폰에 **Expo Go** 앱을 설치합니다.
+3. 패키지를 설치합니다. 약 900MB를 씁니다.
+
+```powershell
+npm ci
+```
+
+## 2. 휴대폰에서 실행
+
+1. `nova-api`를 PC에서 실행합니다 (게이트웨이 8080).
+2. 휴대폰과 PC를 같은 와이파이에 연결합니다.
+3. 개발 서버를 켭니다.
+
+```powershell
+npm start
+```
+
+4. Expo Go로 화면의 QR 코드를 찍습니다.
+
+휴대폰에서 API가 연결되지 않으면 Windows 방화벽에서 8080(게이트웨이)·8081(개발 서버) 포트를 확인합니다.
+
+휴대폰 없이 브라우저로 볼 수도 있습니다. 개발 확인용이며 웹으로 배포하지 않습니다.
+
+```powershell
+npm run web
+```
+
+`http://localhost:3000`으로 열립니다. 게이트웨이의 CORS가 이 주소를 허용합니다.
+
+## 3. 환경 변수
+
+- `.env`: 모두가 쓰는 기본값 (커밋함)
+- `.env.local`: 내 PC에서만 쓰는 값 (커밋 안 함)
+
+이름은 모두 `EXPO_PUBLIC_`으로 시작합니다.
+
+- `API_BASE_URL`: 게이트웨이 주소. 개발 중에 비우면 개발 서버를 띄운 PC의 8080을 씁니다. 배포용 앱에는 https 주소가 꼭 필요합니다.
+- `NOVA_SECRET`: 앱 구분용 이름표(`X-Nova-Secret`). 백엔드의 값과 같아야 합니다.
+- `API_TIMEOUT`: 요청 제한 시간(ms)
+- `DEFAULT_LANGUAGE`: 기본 언어
+
+이 값들은 앱 파일에 그대로 들어가 누구나 볼 수 있습니다. **비밀 값을 넣지 않습니다.**
+
+## 4. 폴더 구조
+
+의존 방향은 `app → pages → features → shared`입니다. 반대로 가져오지 않습니다.
+
+- `src/app`: 주소와 화면을 잇는 파일. 파일 이름이 곧 주소입니다.
+- `src/pages`: 화면
+- `src/providers`: 앱 전체를 감싸는 설정, 전역 이벤트 처리
+- `src/features`: 기능 (`auth` 로그인, `settings` 설정)
+- `src/shared`: 공통 코드 (`api`, `auth`, `storage`, `ui`, `hooks`, `i18n`, `theme`, `utils`)
+- `src/test`: 테스트 설정과 가짜 API
+
+새 화면 추가:
+
+1. `src/pages/XxxPage.tsx`를 만듭니다.
+2. `src/app/xxx.tsx`에서 내보냅니다.
+3. `src/app/_layout.tsx`의 목록에 한 줄 추가합니다. 로그인이 필요하면 위쪽 묶음에 넣습니다.
+
+## 5. 로그인 상태
+
+1. 로그인하면 access token은 메모리에, refresh token은 기기의 암호화 저장소(SecureStore)에 둡니다.
+2. access token이 만료되면 자동으로 한 번만 재발급받고 요청을 다시 보냅니다.
+3. 재발급이 거절되면 로그인 화면으로 갑니다. 연결 문제로 실패한 것이면 로그아웃하지 않습니다.
+
+## 6. 테스트와 검사
+
+```powershell
+npm run verify
+```
+
+타입·린트·포맷·테스트를 한 번에 검사합니다. 테스트만 실행할 때:
+
+```powershell
+npm run test:run
+```
+
+IntelliJ에서 실행하기:
+
+1. 테스트 파일(예: `src/features/auth/components/LoginForm.test.tsx`)을 엽니다.
+2. 왼쪽 줄 번호 옆 초록색 ▶를 누르고 **Run**을 고릅니다.
+3. ▶가 없으면 `Settings → Languages & Frameworks → JavaScript → Jest`에서 Jest package를 `node_modules/jest`, Configuration file을 `jest.config.js`로 정합니다.
+
+## 7. nova-web에서 가져온 것
+
+공통 코드(`shared`의 API·토큰·유틸·번역·훅)와 로그인·설정 기능을 가져와 앱에 맞게 바꿨습니다.
+
+- `localStorage` → SQLite 저장소와 SecureStore
+- HTML 태그 → React Native 컴포넌트
+- React Router → Expo Router
+- Vitest → Jest. React Native는 Vitest를 공식 지원하지 않습니다.
+
+아직 없는 기능: 회원 가입, 이메일·비밀번호 찾기, 프로필·계정 관리, 알림 설정, 사진 올리기
+
+## 8. 패키지 추가
+
+Expo 버전에 맞는 버전을 골라 주는 명령을 씁니다.
+
+```powershell
+npx expo install 패키지이름
+```

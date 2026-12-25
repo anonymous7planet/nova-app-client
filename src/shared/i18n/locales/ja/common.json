@@ -1,0 +1,159 @@
+{
+  "nav": {
+    "home": "ホーム",
+    "login": "ログイン",
+    "logout": "ログアウト",
+    "signup": "会員登録",
+    "me": "マイページ",
+    "settings": "設定"
+  },
+  "button": {
+    "confirm": "確認",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "delete": "削除",
+    "close": "閉じる",
+    "retry": "再試行",
+    "goHome": "ホームへ"
+  },
+  "language": {
+    "label": "言語"
+  },
+  "error": {
+    "title": "問題が発生しました",
+    "network": "ネットワーク接続を確認してください。",
+    "timeout": "応答に時間がかかっています。しばらくしてから再度お試しください。",
+    "unknown": "不明なエラーが発生しました。",
+    "sessionExpired": "ログインの有効期限が切れました。再度ログインしてください。",
+    "notFound": "ページが見つかりません。",
+    "traceId": "お問い合わせ番号: {{traceId}}"
+  },
+  "validation": {
+    "required": "必須項目です。",
+    "email": "メールアドレスの形式が正しくありません。",
+    "password": "パスワードは8〜25文字で、英大文字・英小文字・数字・記号(!@#$%^&*)をすべて含めてください。",
+    "mobilePhone": "携帯電話番号の形式が正しくありません。",
+    "select": "選択してください。",
+    "tooLong": "入力できる文字数を超えています。",
+    "verificationCode": "認証番号は数字6桁です。"
+  },
+  "code": {
+    "gender": {
+      "M": "男性",
+      "F": "女性",
+      "O": "その他"
+    },
+    "yesNo": {
+      "Y": "はい",
+      "N": "いいえ"
+    },
+    "city": {
+      "SEOUL": "ソウル特別市",
+      "BUSAN": "釜山広域市",
+      "DAEGU": "大邱広域市",
+      "INCHEON": "仁川広域市",
+      "GWANGJU": "光州広域市",
+      "DAEJEON": "大田広域市",
+      "ULSAN": "蔚山広域市",
+      "SEJONG": "世宗特別自治市",
+      "GYEONGGI": "京畿道",
+      "GANGWON": "江原特別自治道",
+      "CHUNGBUK": "忠清北道",
+      "CHUNGNAM": "忠清南道",
+      "JEONBUK": "全北特別自治道",
+      "JEONNAM": "全羅南道",
+      "GYEONGBUK": "慶尚北道",
+      "GYEONGNAM": "慶尚南道",
+      "JEJU": "済州特別自治道"
+    }
+  },
+  "home": {
+    "welcome": "{{name}}さん、ようこそ",
+    "guest": "ログインが必要です。",
+    "subtitle": "今日も良い一日を。",
+    "today": "今日",
+    "shortcut": "ショートカット",
+    "meDesc": "アカウント情報とログインを管理します。"
+  },
+  "select": {
+    "placeholder": "選択してください"
+  },
+  "me": {
+    "title": "マイページ",
+    "profile": "基本情報",
+    "name": "氏名",
+    "gender": "性別",
+    "security": "ログイン管理",
+    "logoutDesc": "この端末だけからログアウトします。",
+    "logoutAll": "すべての端末からログアウト",
+    "logoutAllDesc": "他のスマートフォン・PCのログインもすべて解除します。",
+    "logoutAllConfirmTitle": "すべての端末からログアウトしますか？",
+    "logoutAllConfirmMessage": "この端末を含む、ログイン中のすべての端末からログアウトします。",
+    "photos": "マイ写真",
+    "managePhotos": "写真の管理",
+    "phoneNumber": "携帯電話",
+    "birthDate": "生年月日",
+    "address": "居住地"
+  },
+  "settings": {
+    "title": "設定",
+    "language": "言語",
+    "theme": {
+      "title": "画面テーマ",
+      "light": "ライト",
+      "dark": "ダーク",
+      "system": "端末の設定に合わせる"
+    },
+    "appInfo": {
+      "title": "アプリ情報",
+      "name": "アプリ名",
+      "version": "バージョン"
+    },
+    "agreements": {
+      "title": "任意の同意",
+      "location": "位置情報サービス",
+      "locationDesc": "近くの会員のおすすめなどに位置情報を使います。",
+      "marketing": "マーケティング情報の受信",
+      "marketingDesc": "イベント・特典のお知らせを受け取ります。"
+    }
+  },
+  "profile": {
+    "title": "プロフィール編集",
+    "hint": "メールアドレス・氏名・携帯電話・生年月日・性別は変更できません。",
+    "saved": "プロフィールを保存しました。"
+  },
+  "password": {
+    "show": "パスワードを表示"
+  },
+  "state": {
+    "loadFailed": "情報を読み込めませんでした。",
+    "empty": "表示する内容がありません。",
+    "loading": "読み込み中…"
+  },
+  "account": {
+    "password": {
+      "title": "パスワード変更",
+      "currentPassword": "現在のパスワード",
+      "newPassword": "新しいパスワード",
+      "newPasswordConfirm": "新しいパスワード（確認）",
+      "hint": "8〜25文字、英大文字・英小文字・数字・記号(!@#$%^&*)を含む",
+      "notice": "変更すると他の端末ではログアウトされます。",
+      "submit": "変更する",
+      "done": "パスワードを変更しました。他の端末では再ログインが必要です。",
+      "mismatch": "新しいパスワードが一致しません。",
+      "sameAsCurrent": "現在と異なるパスワードを入力してください。"
+    },
+    "withdraw": {
+      "title": "退会",
+      "notice1": "退会するとすべての端末でログアウトされ、プロフィールは表示されなくなります。",
+      "notice2": "一定期間、同じ情報で再登録できません。",
+      "password": "パスワード確認",
+      "reason": "退会理由（任意）",
+      "reasonPlaceholder": "サービス改善のためにお聞かせください。",
+      "submit": "退会する",
+      "confirmTitle": "本当に退会しますか？",
+      "confirmMessage": "退会すると元に戻せません。",
+      "done": "退会が完了しました。ご利用ありがとうございました。"
+    }
+  }
+}

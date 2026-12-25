@@ -1,0 +1,159 @@
+{
+  "nav": {
+    "home": "Home",
+    "login": "Log in",
+    "logout": "Log out",
+    "signup": "Sign up",
+    "me": "My page",
+    "settings": "Settings"
+  },
+  "button": {
+    "confirm": "OK",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "close": "Close",
+    "retry": "Try again",
+    "goHome": "Go home"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "network": "Please check your network connection.",
+    "timeout": "The response is taking too long. Please try again later.",
+    "unknown": "An unknown error occurred.",
+    "sessionExpired": "Your session has expired. Please log in again.",
+    "notFound": "Page not found.",
+    "traceId": "Reference: {{traceId}}"
+  },
+  "validation": {
+    "required": "This field is required.",
+    "email": "Please enter a valid email address.",
+    "password": "Password must be 8–25 characters and include uppercase, lowercase, a number and a symbol (!@#$%^&*).",
+    "mobilePhone": "Please enter a valid mobile number.",
+    "select": "Please make a selection.",
+    "tooLong": "You have exceeded the maximum length.",
+    "verificationCode": "The code must be 6 digits."
+  },
+  "code": {
+    "gender": {
+      "M": "Male",
+      "F": "Female",
+      "O": "Other"
+    },
+    "yesNo": {
+      "Y": "Yes",
+      "N": "No"
+    },
+    "city": {
+      "SEOUL": "Seoul",
+      "BUSAN": "Busan",
+      "DAEGU": "Daegu",
+      "INCHEON": "Incheon",
+      "GWANGJU": "Gwangju",
+      "DAEJEON": "Daejeon",
+      "ULSAN": "Ulsan",
+      "SEJONG": "Sejong",
+      "GYEONGGI": "Gyeonggi-do",
+      "GANGWON": "Gangwon",
+      "CHUNGBUK": "Chungcheongbuk-do",
+      "CHUNGNAM": "Chungcheongnam-do",
+      "JEONBUK": "Jeonbuk",
+      "JEONNAM": "Jeollanam-do",
+      "GYEONGBUK": "Gyeongsangbuk-do",
+      "GYEONGNAM": "Gyeongsangnam-do",
+      "JEJU": "Jeju"
+    }
+  },
+  "home": {
+    "welcome": "Welcome, {{name}}",
+    "guest": "Please log in.",
+    "subtitle": "Have a great day.",
+    "today": "Today",
+    "shortcut": "Shortcuts",
+    "meDesc": "Manage your account and sign-ins."
+  },
+  "select": {
+    "placeholder": "Select"
+  },
+  "me": {
+    "title": "My page",
+    "profile": "Profile",
+    "name": "Name",
+    "gender": "Gender",
+    "security": "Sign-in",
+    "logoutDesc": "Log out of this device only.",
+    "logoutAll": "Log out of all devices",
+    "logoutAllDesc": "Also logs out every other phone and PC you are signed in on.",
+    "logoutAllConfirmTitle": "Log out of all devices?",
+    "logoutAllConfirmMessage": "You will be logged out on every device, including this one.",
+    "photos": "My photos",
+    "managePhotos": "Manage photos",
+    "phoneNumber": "Phone",
+    "birthDate": "Date of birth",
+    "address": "Residence"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": {
+      "title": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "Use device setting"
+    },
+    "appInfo": {
+      "title": "App info",
+      "name": "App name",
+      "version": "Version"
+    },
+    "agreements": {
+      "title": "Optional consents",
+      "location": "Location-based services",
+      "locationDesc": "Your location is used for nearby recommendations.",
+      "marketing": "Marketing messages",
+      "marketingDesc": "Receive news about events and offers."
+    }
+  },
+  "profile": {
+    "title": "Edit profile",
+    "hint": "Email, name, phone, date of birth and gender can't be changed.",
+    "saved": "Your profile has been saved."
+  },
+  "password": {
+    "show": "Show password"
+  },
+  "state": {
+    "loadFailed": "Couldn't load the information.",
+    "empty": "Nothing to show.",
+    "loading": "Loading…"
+  },
+  "account": {
+    "password": {
+      "title": "Change password",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "newPasswordConfirm": "Confirm new password",
+      "hint": "8–25 characters with uppercase, lowercase, a number and a symbol (!@#$%^&*)",
+      "notice": "Other devices will be logged out after the change.",
+      "submit": "Change",
+      "done": "Your password has been changed. Other devices need to log in again.",
+      "mismatch": "The new passwords do not match.",
+      "sameAsCurrent": "Enter a password different from the current one."
+    },
+    "withdraw": {
+      "title": "Delete account",
+      "notice1": "You will be logged out on all devices and your profile will no longer be shown.",
+      "notice2": "You can't sign up again with the same information for a set period.",
+      "password": "Confirm password",
+      "reason": "Reason (optional)",
+      "reasonPlaceholder": "Let us know how we can improve.",
+      "submit": "Delete account",
+      "confirmTitle": "Delete your account?",
+      "confirmMessage": "This can't be undone.",
+      "done": "Your account has been deleted. Thank you for using our service."
+    }
+  }
+}
