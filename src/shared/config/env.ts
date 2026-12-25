@@ -60,7 +60,7 @@ export function createEnv(source: EnvSource, { isDev, devServerHost }: EnvContex
   return Object.freeze({
     ...rest,
     apiBaseUrl: apiBaseUrl ?? `http://${devHost}:${LOCAL_GATEWAY_PORT}`,
-    appName: Constants.expoConfig?.name ?? 'Nova',
+    appName: Constants.expoConfig?.name ?? 'NOVA',
     appVersion: Constants.expoConfig?.version ?? '0.0.0',
     isDev,
   });

@@ -1,6 +1,6 @@
 # nova-app-client
 
-Anonymous Planet 모바일 앱입니다. React Native + Expo로 만들었고, 백엔드는 `nova-api`입니다.
+NOVA 모바일 앱입니다. React Native + Expo로 만들었고, 백엔드는 `nova-api`입니다.
 
 - Expo SDK 58, React Native 0.88, React 19, TypeScript 6
 - 화면 이동: Expo Router
