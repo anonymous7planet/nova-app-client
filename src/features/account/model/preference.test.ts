@@ -1,0 +1,40 @@
+import { EMPTY_PREFERENCE } from '@/test/msw/samples';
+import { preferenceSchema, toPreference, toPreferenceForm } from './preference';
+
+const empty = toPreferenceForm({});
+const errorPaths = (change: object) =>
+  preferenceSchema
+    .safeParse({ ...empty, ...change })
+    .error?.issues.map(({ path }) => path.join('.')) ?? [];
+
+describe('이상형', () => {
+  it('비운 폼은 모든 조건을 지우는 요청이 된다 (서버는 전체 교체)', () => {
+    expect(toPreference(empty)).toEqual(EMPTY_PREFERENCE);
+  });
+
+  it('서버 값 → 폼 → 서버 값이 같다', () => {
+    const saved = {
+      ...EMPTY_PREFERENCE,
+      minAge: 25,
+      maxAge: 35,
+      cities: ['서울특별시'],
+      hobbies: ['TRAVEL'],
+      smoker: 'N' as const,
+    };
+    expect(toPreference(toPreferenceForm(saved))).toEqual(saved);
+  });
+
+  it.each([
+    [{ minAge: '18' }, ['minAge']],
+    [{ maxAge: '100' }, ['maxAge']],
+    [{ minHeight: '49' }, ['minHeight']],
+    [{ minAge: '2a' }, ['minAge']],
+    [{ minAge: '30', maxAge: '29' }, ['maxAge']],
+    [{ minHeight: '180', maxHeight: '170' }, ['maxHeight']],
+    [{ cities: ['a', 'b', 'c', 'd'] }, ['cities']],
+    [{ minAge: '30', maxAge: '30' }, []],
+    [{ minAge: '30' }, []],
+  ])('%j → 오류 칸 %j', (change, expected) => {
+    expect(errorPaths(change)).toEqual(expected);
+  });
+});

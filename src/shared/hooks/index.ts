@@ -10,3 +10,4 @@ export * from './useEnumCodes';
 export * from './useFormatter';
 export * from './useGroupCodes';
 export * from './useToggle';
+export * from './useScreenActive';

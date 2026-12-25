@@ -85,6 +85,8 @@ apiClient.interceptors.response.use(undefined, async (rawError: AxiosError) => {
     throw error;
   }
 
+  if (error.code === ErrorCode.APPROVAL_REQUIRED) eventBus.emit('auth:approvalRequired', {});
+
   // 3. 요청 과다 → GET 만 잠시 뒤 1번 재시도
   if (
     error.code === ErrorCode.TOO_MANY_REQUESTS &&

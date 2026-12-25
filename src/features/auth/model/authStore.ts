@@ -24,6 +24,8 @@ export type AuthStatus = 'checking' | 'authenticated' | 'unauthenticated';
 interface AuthState {
   user: AuthUser | null;
   status: AuthStatus;
+  /** 방금 가입했는지. 홈이 한 번 확인하고 사진 등록 화면을 연다 (저장하지 않는다) */
+  isNewMember: boolean;
   /** 로그인 성공 */
   signIn: (user: AuthUser) => void;
   /** 토큰 재발급 성공 (사용자 정보는 저장된 값을 그대로 쓴다) */
@@ -37,9 +39,10 @@ export const useAuthStore = create<AuthState>()(
     (set) => ({
       user: null,
       status: 'checking',
+      isNewMember: false,
       signIn: (user) => set({ user, status: 'authenticated' }),
       markAuthenticated: () => set({ status: 'authenticated' }),
-      signOut: () => set({ user: null, status: 'unauthenticated' }),
+      signOut: () => set({ user: null, status: 'unauthenticated', isNewMember: false }),
     }),
     {
       name: `${STORAGE_PREFIX}auth.user`,

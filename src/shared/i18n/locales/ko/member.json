@@ -1,0 +1,188 @@
+{
+  "home": {
+    "title": "오늘의 소개",
+    "subtitle": "나와 잘 맞을 것 같은 분을 매일 소개해 드려요.",
+    "empty": "오늘은 소개할 회원이 없습니다. 내일 다시 확인해 주세요.",
+    "openPreference": "이상형 설정하기"
+  },
+  "card": {
+    "open": "{{nickname}}, {{age}}세 프로필 보기",
+    "photo": "{{nickname}} 사진",
+    "score": "잘 맞는 정도",
+    "commonHobbies": "함께 좋아하는 것"
+  },
+  "profile": {
+    "title": "프로필",
+    "hobbies": "관심사"
+  },
+  "friend": {
+    "tab": {
+      "friends": "친구",
+      "received": "받은 요청",
+      "sent": "보낸 요청"
+    },
+    "empty": "아직 친구가 없습니다. 오늘 소개된 분께 친구를 요청해 보세요.",
+    "emptyReceived": "받은 친구 요청이 없습니다.",
+    "emptySent": "보낸 친구 요청이 없습니다.",
+    "since": "{{date}}부터 친구",
+    "expiresAt": "{{date}}까지 답할 수 있습니다.",
+    "request": "친구 요청",
+    "requested": "친구 요청을 보냈습니다.",
+    "nowFriends": "친구가 되었습니다. 이제 대화할 수 있습니다.",
+    "alreadyRequested": "이미 요청한 회원입니다",
+    "accept": "수락",
+    "reject": "거절",
+    "cancel": "취소",
+    "cancelWaiting": "답을 기다리는 중 · 요청 취소",
+    "chat": "대화하기",
+    "remove": "끊기",
+    "status": {
+      "PENDING": "기다리는 중",
+      "ACCEPTED": "친구가 됨",
+      "ENDED": "끝남"
+    },
+    "rejectConfirm": {
+      "title": "{{nickname}}님의 요청을 거절할까요?",
+      "message": "거절한 사실은 상대에게 알리지 않습니다.",
+      "confirm": "거절"
+    },
+    "cancelConfirm": {
+      "title": "{{nickname}}님께 보낸 요청을 취소할까요?",
+      "message": "취소하면 이 회원에게 다시 요청할 수 없습니다.",
+      "confirm": "요청 취소"
+    },
+    "removeConfirm": {
+      "title": "{{nickname}}님과 친구를 끊을까요?",
+      "message": "서로 대화를 보낼 수 없고, 다시 친구를 요청할 수 없습니다.",
+      "confirm": "친구 끊기"
+    }
+  },
+  "block": {
+    "title": "차단한 회원",
+    "action": "차단하기",
+    "notice": "차단을 풀어도 친구 관계는 돌아오지 않습니다.",
+    "empty": "차단한 회원이 없습니다.",
+    "blockedAt": "{{date}} 차단",
+    "unblock": "차단 풀기",
+    "unblockLabel": "{{nickname}} 차단 풀기",
+    "done": "{{nickname}}님을 차단했습니다.",
+    "confirm": {
+      "title": "{{nickname}}님을 차단할까요?",
+      "message": "서로 소개되지 않고 친구 관계와 채팅방도 사라집니다.",
+      "confirm": "차단하기"
+    }
+  },
+  "report": {
+    "title": "신고하기",
+    "notice1": "신고는 취소할 수 없습니다.",
+    "notice2": "신고한 회원은 다시 소개되지 않고, 친구 관계와 채팅방도 사라집니다.",
+    "notice3": "확인을 위해 최근 대화가 최대 50개까지 운영자에게 전달됩니다.",
+    "reasonLabel": "신고 사유",
+    "reason": {
+      "SPAM": "광고·스팸",
+      "ABUSE": "욕설·비방",
+      "THREAT": "협박",
+      "SEXUAL_HARASSMENT": "성희롱",
+      "FAKE_PROFILE": "허위 프로필",
+      "OTHER": "기타"
+    },
+    "description": "자세한 내용",
+    "descriptionHint": "기타를 골랐으면 꼭 적어 주세요.",
+    "files": "증거 파일",
+    "submit": "신고하기",
+    "done": "신고를 접수했습니다.",
+    "confirmTitle": "신고할까요?",
+    "confirmMessage": "신고는 취소할 수 없고, 이 회원을 다시 볼 수 없습니다.",
+    "error": {
+      "files": "증거 파일을 1개 이상 올려 주세요.",
+      "description": "기타 사유는 내용을 적어 주세요."
+    }
+  },
+  "preference": {
+    "title": "이상형",
+    "notice": "조건에 맞는 분을 먼저 소개해 드려요. 비워 두면 상관없음입니다.",
+    "applyNotice": "오늘 소개는 그대로이고, 다음 소개부터 적용됩니다.",
+    "any": "상관없음",
+    "reset": "모두 비우기",
+    "saved": "이상형을 저장했습니다.",
+    "error": {
+      "age": "19~99 사이로 입력해 주세요.",
+      "height": "50~250 사이로 입력해 주세요.",
+      "order": "최소보다 크거나 같아야 합니다."
+    },
+    "field": {
+      "minAge": "최소 나이",
+      "maxAge": "최대 나이",
+      "minHeight": "최소 키 (cm)",
+      "maxHeight": "최대 키 (cm)",
+      "cities": "지역 (최대 {{max}}곳)",
+      "maritalStatuses": "결혼 여부",
+      "marriagePlans": "결혼 계획",
+      "bodyTypes": "체형",
+      "mbtis": "MBTI",
+      "bloodTypes": "혈액형",
+      "educationLevels": "최종 학력",
+      "jobCategories": "직업군",
+      "incomeRanges": "연 소득",
+      "religions": "종교",
+      "siblingOrders": "형제 관계",
+      "hobbies": "관심사",
+      "smoker": "흡연",
+      "drinker": "음주",
+      "hasChildren": "자녀"
+    }
+  },
+  "serviceMode": {
+    "title": "이용 서비스",
+    "FRIEND": {
+      "name": "소개팅",
+      "desc": "편하게 만나 친구부터 시작해요."
+    },
+    "MATCH": {
+      "name": "맞선",
+      "desc": "결혼을 생각하는 진지한 만남이에요."
+    },
+    "notice": "같은 서비스를 쓰는 회원끼리만 소개됩니다.",
+    "saved": "이용 서비스를 바꿨습니다."
+  },
+  "approval": {
+    "title": "가입 승인",
+    "WAITING": {
+      "short": "심사 중",
+      "title": "가입을 확인하고 있어요",
+      "message": "승인되면 자동으로 로그아웃됩니다. 다시 로그인하면 소개를 받을 수 있어요."
+    },
+    "REJECTED": {
+      "short": "반려됨",
+      "title": "가입이 반려되었어요",
+      "message": "아래 사유를 확인하고 고친 뒤 다시 신청해 주세요."
+    },
+    "APPROVED": {
+      "short": "승인됨",
+      "title": "가입이 승인되었어요",
+      "message": "모든 기능을 쓸 수 있습니다."
+    },
+    "reason": "반려 사유",
+    "editProfile": "프로필 고치기",
+    "editPhotos": "사진 바꾸기",
+    "request": "다시 신청하기",
+    "requested": "다시 신청했습니다."
+  },
+  "sanction": {
+    "title": "제재 내역",
+    "empty": "받은 제재가 없습니다.",
+    "points": "지금 위반 점수",
+    "type": {
+      "WARNING": "경고",
+      "SUSPENSION": "이용 정지",
+      "PERMANENT": "영구 정지"
+    },
+    "reason": "사유",
+    "point": "위반 점수",
+    "startedAt": "시작",
+    "endsAt": "끝",
+    "alertTitle": "새 제재가 있습니다",
+    "alertMessage": "이유와 위반 점수를 확인해 주세요.",
+    "alertOpen": "확인하기"
+  }
+}

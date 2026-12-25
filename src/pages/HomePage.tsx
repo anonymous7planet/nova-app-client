@@ -1,54 +1,76 @@
-/**
- * 홈 화면 (`/`, 로그인 필요)
- *
- * 임시 첫 화면이다. 실제 홈 기능이 정해지면 이 파일을 바꾼다.
- */
+/** 홈 화면 (`/`, 로그인 필요): 배너·팝업과 오늘 소개된 회원 */
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
+import { ApprovalGate, useSanctionAlert } from '@/features/account';
 import { useAuthStore } from '@/features/auth';
-import { useFormatter } from '@/shared/hooks';
-import { Icon } from '@/shared/ui/Icon';
+import { DisplayBanners, DisplayPopups } from '@/features/display';
+import { RecommendationCard, useRecommendations } from '@/features/member';
+import { Button } from '@/shared/ui/Button';
+import { EmptyState } from '@/shared/ui/EmptyState';
+import { QueryView } from '@/shared/ui/QueryView';
 import { Screen } from '@/shared/ui/Screen';
 
 export default function HomePage() {
-  const { t } = useTranslation();
   const router = useRouter();
-  const user = useAuthStore((s) => s.user);
-  const format = useFormatter();
-  // 렌더 함수 안에서 new Date() 를 바로 부르면 그릴 때마다 값이 달라지므로 처음 한 번만 만든다
-  const [today] = useState(() => new Date());
+  const isNewMember = useAuthStore((s) => s.isNewMember);
+  useSanctionAlert(() => router.push('/sanctions'));
+
+  // 가입하면 로그인 상태가 되면서 홈이 열린다. 이어서 사진 등록 화면으로 보낸다
+  useEffect(() => {
+    if (!isNewMember) return;
+    useAuthStore.setState({ isNewMember: false });
+    router.push('/photos');
+  }, [isNewMember, router]);
 
   return (
-    <Screen>
-      <View className="rounded-xl bg-primary p-5">
-        <Text className="text-sm text-primary-foreground">
-          {t('home.today')} · {format.date(today)}
-        </Text>
-        <Text
-          accessibilityRole="header"
-          className="mt-1 text-2xl font-bold text-primary-foreground"
-        >
-          {t('home.welcome', { name: user?.name })}
-        </Text>
-        <Text className="mt-1 text-sm text-primary-foreground">{t('home.subtitle')}</Text>
-      </View>
+    <>
+      <ApprovalGate>
+        <TodayMembers />
+      </ApprovalGate>
+      <DisplayPopups />
+    </>
+  );
+}
 
-      <Text accessibilityRole="header" className="text-sm font-semibold text-muted-foreground">
-        {t('home.shortcut')}
-      </Text>
-      <Pressable
-        accessibilityRole="button"
-        onPress={() => router.push('/me')}
-        className="flex-row items-center gap-3 rounded-xl border border-border bg-card p-4 active:bg-muted"
-      >
-        <View className="flex-1">
-          <Text className="text-base font-semibold text-foreground">{t('nav.me')}</Text>
-          <Text className="text-sm text-muted-foreground">{t('home.meDesc')}</Text>
-        </View>
-        <Icon name="chevron-forward" size={20} className="text-primary" />
-      </Pressable>
+function TodayMembers() {
+  const { t } = useTranslation('member');
+  const router = useRouter();
+  const recommendations = useRecommendations();
+
+  return (
+    <Screen hasTabBar onRefresh={recommendations.refetch}>
+      <DisplayBanners />
+      <View className="gap-1">
+        <Text accessibilityRole="header" className="text-2xl font-bold text-foreground">
+          {t('home.title')}
+        </Text>
+        <Text className="text-sm text-muted-foreground">{t('home.subtitle')}</Text>
+      </View>
+      <QueryView query={recommendations}>
+        {(members) =>
+          members.length === 0 ? (
+            <EmptyState
+              icon="planet-outline"
+              message={t('home.empty')}
+              action={
+                <Button variant="outline" onPress={() => router.push('/preference')}>
+                  {t('home.openPreference')}
+                </Button>
+              }
+            />
+          ) : (
+            members.map((member) => (
+              <RecommendationCard
+                key={member.userUuid}
+                member={member}
+                onPress={() => router.push(`/members/${member.userUuid}`)}
+              />
+            ))
+          )
+        }
+      </QueryView>
     </Screen>
   );
 }

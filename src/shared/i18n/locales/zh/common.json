@@ -5,16 +5,19 @@
     "logout": "退出登录",
     "signup": "注册",
     "me": "我的信息",
-    "settings": "设置"
+    "settings": "设置",
+    "friends": "好友",
+    "chats": "聊天"
   },
   "button": {
     "confirm": "确定",
     "cancel": "取消",
     "save": "保存",
-    "delete": "删除",
     "close": "关闭",
     "retry": "重试",
-    "goHome": "返回首页"
+    "goHome": "返回首页",
+    "clear": "清除",
+    "done": "完成"
   },
   "language": {
     "label": "语言"
@@ -68,32 +71,17 @@
     }
   },
   "home": {
-    "welcome": "{{name}}，欢迎您",
-    "guest": "请先登录。",
-    "subtitle": "祝您今天愉快。",
-    "today": "今天",
-    "shortcut": "快捷方式",
-    "meDesc": "管理账号信息和登录状态。"
+    "guest": "请先登录。"
   },
   "select": {
     "placeholder": "请选择"
   },
   "me": {
-    "title": "我的信息",
-    "profile": "基本信息",
-    "name": "姓名",
-    "gender": "性别",
     "security": "登录管理",
-    "logoutDesc": "仅从此设备退出登录。",
     "logoutAll": "从所有设备退出登录",
-    "logoutAllDesc": "同时退出其他手机和电脑上的登录。",
     "logoutAllConfirmTitle": "要从所有设备退出登录吗？",
     "logoutAllConfirmMessage": "包括此设备在内，所有已登录的设备都将退出登录。",
-    "photos": "我的照片",
-    "managePhotos": "管理照片",
-    "phoneNumber": "手机",
-    "birthDate": "出生日期",
-    "address": "居住地"
+    "managePhotos": "管理照片"
   },
   "settings": {
     "title": "设置",
@@ -127,8 +115,7 @@
   },
   "state": {
     "loadFailed": "无法加载信息。",
-    "empty": "暂无内容。",
-    "loading": "加载中…"
+    "empty": "暂无内容。"
   },
   "account": {
     "password": {
@@ -145,15 +132,25 @@
     },
     "withdraw": {
       "title": "注销账号",
-      "notice1": "注销后所有设备将退出登录，资料将不再显示。",
-      "notice2": "在规定期间内无法使用相同信息重新注册。",
+      "notice1": "注销后将在所有设备上退出登录，您的资料不再显示。",
+      "notice2": "注销 6 个月后，姓名、联系方式、资料、照片和聊天记录将被删除，且无法恢复。",
       "password": "确认密码",
       "reason": "注销原因（选填）",
       "reasonPlaceholder": "请告诉我们如何改进。",
       "submit": "注销",
       "confirmTitle": "确定要注销吗？",
       "confirmMessage": "注销后无法恢复。",
-      "done": "账号已注销。感谢您的使用。"
+      "done": "账号已注销。感谢您的使用。",
+      "notice3": "注销满 6 个月后才能重新注册。",
+      "notice4": "若被永久封禁或仍有违规分数，届时也无法重新注册。"
     }
+  },
+  "file": {
+    "notAllowed": "不支持该文件格式。",
+    "tooLarge": "单个文件不能超过 10MB。",
+    "remove": "删除 {{name}}",
+    "addPhoto": "添加照片",
+    "addFile": "添加文件",
+    "hint": "{{count}}/{{max}} 个 · 每个不超过 10MB"
   }
 }

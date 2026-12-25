@@ -1,0 +1,53 @@
+{
+  "notification": {
+    "title": "通知",
+    "bellUnread": "通知，{{count}} 条未读",
+    "empty": "没有通知。",
+    "unknownMember": "未知会员",
+    "type": {
+      "FRIEND_REQUEST_RECEIVED": "{{nickname}} 向您发送了好友申请。",
+      "FRIEND_ACCEPTED": "您和 {{nickname}} 已成为好友。",
+      "SIGNUP_APPROVED": "您的注册已通过审核。",
+      "SIGNUP_REJECTED": "您的注册未通过，请查看原因。",
+      "SANCTIONED": "您受到了处罚，请查看详情。",
+      "INQUIRY_ANSWERED": "您的咨询已有回复。"
+    }
+  },
+  "inquiry": {
+    "title": "客服中心",
+    "detail": "咨询详情",
+    "write": "提交咨询",
+    "empty": "还没有咨询记录。",
+    "notice": "提交后无法修改或删除。有回复时会通知您。",
+    "categoryLabel": "咨询类型",
+    "category": {
+      "ACCOUNT": "账号",
+      "MATCHING": "推荐与匹配",
+      "REPORT": "举报与处罚",
+      "ERROR": "故障",
+      "OTHER": "其他"
+    },
+    "status": {
+      "RECEIVED": "等待回复",
+      "ANSWERED": "已回复"
+    },
+    "titleLabel": "标题",
+    "contentLabel": "内容",
+    "files": "附件",
+    "submit": "提交",
+    "sent": "咨询已提交。",
+    "waiting": "尚未回复。有回复时会通知您。",
+    "answer": "回复",
+    "download": "下载 {{name}}",
+    "downloadFailed": "文件下载失败。"
+  },
+  "notice": {
+    "title": "公告",
+    "empty": "暂无公告。",
+    "pinned": "重要"
+  },
+  "popup": {
+    "open": "查看详情",
+    "hideToday": "今天不再显示"
+  }
+}

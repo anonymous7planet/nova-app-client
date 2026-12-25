@@ -5,16 +5,19 @@
     "logout": "Log out",
     "signup": "Sign up",
     "me": "My page",
-    "settings": "Settings"
+    "settings": "Settings",
+    "friends": "Friends",
+    "chats": "Chats"
   },
   "button": {
     "confirm": "OK",
     "cancel": "Cancel",
     "save": "Save",
-    "delete": "Delete",
     "close": "Close",
     "retry": "Try again",
-    "goHome": "Go home"
+    "goHome": "Go home",
+    "clear": "Clear",
+    "done": "Done"
   },
   "language": {
     "label": "Language"
@@ -68,32 +71,17 @@
     }
   },
   "home": {
-    "welcome": "Welcome, {{name}}",
-    "guest": "Please log in.",
-    "subtitle": "Have a great day.",
-    "today": "Today",
-    "shortcut": "Shortcuts",
-    "meDesc": "Manage your account and sign-ins."
+    "guest": "Please log in."
   },
   "select": {
     "placeholder": "Select"
   },
   "me": {
-    "title": "My page",
-    "profile": "Profile",
-    "name": "Name",
-    "gender": "Gender",
     "security": "Sign-in",
-    "logoutDesc": "Log out of this device only.",
     "logoutAll": "Log out of all devices",
-    "logoutAllDesc": "Also logs out every other phone and PC you are signed in on.",
     "logoutAllConfirmTitle": "Log out of all devices?",
     "logoutAllConfirmMessage": "You will be logged out on every device, including this one.",
-    "photos": "My photos",
-    "managePhotos": "Manage photos",
-    "phoneNumber": "Phone",
-    "birthDate": "Date of birth",
-    "address": "Residence"
+    "managePhotos": "Manage photos"
   },
   "settings": {
     "title": "Settings",
@@ -127,8 +115,7 @@
   },
   "state": {
     "loadFailed": "Couldn't load the information.",
-    "empty": "Nothing to show.",
-    "loading": "Loading…"
+    "empty": "Nothing to show."
   },
   "account": {
     "password": {
@@ -145,15 +132,25 @@
     },
     "withdraw": {
       "title": "Delete account",
-      "notice1": "You will be logged out on all devices and your profile will no longer be shown.",
-      "notice2": "You can't sign up again with the same information for a set period.",
+      "notice1": "You will be logged out on every device and your profile will no longer be visible.",
+      "notice2": "Six months later your name, contact details, profile, photos and chats are deleted. This cannot be undone.",
       "password": "Confirm password",
       "reason": "Reason (optional)",
       "reasonPlaceholder": "Let us know how we can improve.",
       "submit": "Delete account",
       "confirmTitle": "Delete your account?",
       "confirmMessage": "This can't be undone.",
-      "done": "Your account has been deleted. Thank you for using our service."
+      "done": "Your account has been deleted. Thank you for using our service.",
+      "notice3": "You can sign up again six months after leaving.",
+      "notice4": "If you are permanently banned or still have violation points, you cannot sign up again even then."
     }
+  },
+  "file": {
+    "notAllowed": "This file type is not allowed.",
+    "tooLarge": "Each file can be up to 10 MB.",
+    "remove": "Remove {{name}}",
+    "addPhoto": "Add photo",
+    "addFile": "Add file",
+    "hint": "{{count}}/{{max}} files · up to 10 MB each"
   }
 }

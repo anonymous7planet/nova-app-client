@@ -1,0 +1,32 @@
+/** 알림 종류마다 아이콘과 눌렀을 때 갈 화면을 정한다 */
+import type { Href } from 'expo-router';
+import type { IconProps } from '@/shared/ui/Icon';
+import type { AppNotification } from './types';
+
+interface NotificationKind {
+  icon: IconProps['name'];
+  href: (referenceId: number | null) => Href;
+}
+
+const KINDS: Record<string, NotificationKind | undefined> = {
+  FRIEND_REQUEST_RECEIVED: {
+    icon: 'person-add-outline',
+    href: () => ({ pathname: '/friends', params: { tab: 'received' } }),
+  },
+  FRIEND_ACCEPTED: {
+    icon: 'heart-outline',
+    href: (id) => (id === null ? '/chats' : `/chats/${id}`),
+  },
+  SIGNUP_APPROVED: { icon: 'checkmark-circle-outline', href: () => '/approval' },
+  SIGNUP_REJECTED: { icon: 'alert-circle-outline', href: () => '/approval' },
+  SANCTIONED: { icon: 'shield-outline', href: () => '/sanctions' },
+  INQUIRY_ANSWERED: {
+    icon: 'chatbox-ellipses-outline',
+    href: (id) => (id === null ? '/inquiries' : `/inquiries/${id}`),
+  },
+};
+
+/** 앱이 모르는 종류면 undefined. 나중에 종류가 늘어도 옛 앱은 그 알림만 건너뛴다 */
+export function notificationKind({ type }: AppNotification): NotificationKind | undefined {
+  return Object.hasOwn(KINDS, type) ? KINDS[type] : undefined;
+}

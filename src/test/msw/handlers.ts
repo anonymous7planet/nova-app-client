@@ -7,10 +7,65 @@
 import { http, HttpResponse } from 'msw';
 import { ENUM_CODES, ENUM_CODES_EN, GROUP_CODES, localizeGroupCodes } from './codes';
 import { fail, ok, tokenInfo } from './fixtures';
+import {
+  APPROVED,
+  chatMessage,
+  EMPTY_PREFERENCE,
+  FRIEND_MODE,
+  INQUIRY,
+  JIWOO,
+  JIWOO_PROFILE,
+  JIWOO_ROOM,
+  MY_INFO,
+  NO_DISPLAYS,
+  NO_SANCTIONS,
+  NOTICE,
+  onePage,
+} from './samples';
 
 export const API = (path: string) => `http://localhost${path}`;
 
+/** 늘 같은 값을 돌려주는 조회 API */
+const GET_RESPONSES: Record<string, unknown> = {
+  '/api/auth/v1/signup/availability': {
+    maleAvailable: true,
+    femaleAvailable: true,
+    otherAvailable: true,
+    dailyAvailable: true,
+  },
+  '/api/auth/v1/members/me': MY_INFO,
+  '/api/auth/v1/members/me/profile-images': [],
+  '/api/auth/v1/members/me/approval': APPROVED,
+  '/api/auth/v1/members/me/service-mode': FRIEND_MODE,
+  '/api/auth/v1/members/me/preference': EMPTY_PREFERENCE,
+  '/api/auth/v1/members/me/sanctions': NO_SANCTIONS,
+  '/api/auth/v1/recommendations': [JIWOO],
+  '/api/auth/v1/recommendations/:userUuid': JIWOO_PROFILE,
+  '/api/auth/v1/friends': [],
+  '/api/auth/v1/friend-requests': [],
+  '/api/auth/v1/blocks': [],
+  '/api/auth/v1/chat-rooms': [JIWOO_ROOM],
+  '/api/auth/v1/chat-rooms/:roomId/messages': {
+    messages: [chatMessage(11), chatMessage(12)],
+    hasMore: false,
+    partnerReadMessageId: 0,
+    sendable: true,
+  },
+  '/api/auth/v1/notifications': { notifications: [], unreadCount: 0, nextBefore: null },
+  '/api/auth/v1/inquiries': onePage([INQUIRY.summary]),
+  '/api/auth/v1/inquiries/:inquiryId': INQUIRY,
+  '/api/system/v1/displays': NO_DISPLAYS,
+  '/api/system/v1/notices': onePage([NOTICE]),
+  '/api/system/v1/notices/:noticeId': NOTICE,
+};
+
 export const handlers = [
+  ...Object.entries(GET_RESPONSES).map(([path, data]) =>
+    http.get(API(path), () => HttpResponse.json(ok(data))),
+  ),
+  http.post(API('/api/auth/v1/chat-rooms/:roomId/read'), () => HttpResponse.json(ok(null))),
+  http.post(API('/api/auth/v1/notifications/read'), () => HttpResponse.json(ok(null))),
+
   http.post(API('/api/auth/v1/login'), async ({ request }) => {
     const { body } = (await request.json()) as { body: { email: string; password: string } };
     if (body.password !== 'password1!') {

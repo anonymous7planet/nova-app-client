@@ -28,6 +28,8 @@ npx jest src/shared/api/http.test.ts   # 파일 하나
 - 로그인 여부에 따른 화면 이동은 `src/app/_layout.tsx`의 `Stack.Protected`만 담당합니다. `redirectTo`를 꼭 적습니다.
 - API는 기능 폴더의 `api/*Api.ts`에 두고 공통 `http`(`src/shared/api`)로 부릅니다. 서버 규칙의 근거는 nova-api `docs/api-client-guide.md`입니다.
 - 기기 저장소는 `src/shared/storage`로만 씁니다. 토큰은 `secureStorage`에만 둡니다. SecureStore 키에는 영문·숫자·`.`·`-`·`_`만 쓸 수 있습니다.
+- 소개·친구·채팅 목록처럼 회원 관계에 따라 바뀌는 조회는 키를 `RELATION_KEY`로 시작합니다. 관계를 바꾼 뒤 `refreshRelations`로 한꺼번에 다시 받습니다.
+- 사진·첨부 파일 주소에는 토큰이 필요합니다. `AuthImage`, `downloadProtectedFile`을 씁니다.
 - 화면 문구는 번역 키로 쓰고 4개 언어(ko·en·ja·zh)에 모두 넣습니다(`i18n.test.ts`가 검사).
 - 색은 `src/shared/theme/colors.json`에서만 바꿉니다.
 
@@ -38,4 +40,6 @@ npx jest src/shared/api/http.test.ts   # 파일 하나
 - `process.env.EXPO_PUBLIC_이름`은 글자 그대로 적어야 값이 들어갑니다.
 - React Native Testing Library 14의 `render`·`renderHook`·`act`는 모두 `await`합니다.
 - 테스트에서 Expo가 `fetch`를 바꾸면 MSW가 요청을 받지 못해 `src/test/keepNodeFetch.js`로 되돌려 둡니다.
+- `headerRight`는 라우터가 일반 함수로 부릅니다. 그 안에서 훅을 쓰지 말고 `() => <버튼 />`처럼 컴포넌트를 돌려줍니다.
+- 앱 전체를 그리는 테스트는 `src/test/renderApp.tsx`를 씁니다. `renderRouter`는 가짜 시계를 켜서 MSW 응답이 오지 않습니다.
 - `nativewind-env.d.ts`는 자동 생성 파일입니다. 고치지 않습니다.

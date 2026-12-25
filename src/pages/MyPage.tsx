@@ -1,60 +1,84 @@
-/**
- * 내 정보 화면 (`/me`, 로그인 필요)
- *
- * - 기본 정보: 로그인 응답으로 받은 이름·이메일·성별
- * - 로그인 관리: 이 기기 로그아웃, 모든 기기 로그아웃(확인 창)
- */
+/** 내 정보 화면 (`/me`): 내 사진·이름과 계정 메뉴 */
+import { useRouter, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
-import { GenderCode, useAuthStore, useLogout, useLogoutAll } from '@/features/auth';
+import { useApproval, useServiceMode } from '@/features/account';
+import { useAuthStore, useLogout } from '@/features/auth';
+import { PhotoStrip } from '@/features/photo';
+import { useMyInfo } from '@/features/profile';
 import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
-import { dialog } from '@/shared/ui/dialog/dialogStore';
+import type { IconProps } from '@/shared/ui/Icon';
+import { ListItem } from '@/shared/ui/ListItem';
 import { Screen } from '@/shared/ui/Screen';
+
+interface MenuItem {
+  icon: IconProps['name'];
+  label: string;
+  href: Href;
+  value?: string;
+}
 
 export default function MyPage() {
   const { t } = useTranslation();
+  const { t: tMember } = useTranslation('member');
+  const { t: tSupport } = useTranslation('support');
+  const router = useRouter();
   const user = useAuthStore((s) => s.user);
+  const { data: info } = useMyInfo();
+  const { data: serviceMode } = useServiceMode();
+  const { data: approval } = useApproval();
   const logout = useLogout();
-  const logoutAll = useLogoutAll();
-  const gender = GenderCode.fromCode(user?.gender);
 
-  const confirmLogoutAll = async () => {
-    const isConfirmed = await dialog.confirm({
-      title: t('me.logoutAllConfirmTitle'),
-      message: t('me.logoutAllConfirmMessage'),
+  const profileMenu: MenuItem[] = [
+    { icon: 'create-outline', label: t('profile.title'), href: '/profile-edit' },
+    { icon: 'images-outline', label: t('me.managePhotos'), href: '/photos' },
+    { icon: 'heart-outline', label: tMember('preference.title'), href: '/preference' },
+  ];
+  // 고를 수 있는 서비스가 하나뿐이면 바꿀 것이 없다
+  if (serviceMode && serviceMode.selectable.length > 1) {
+    profileMenu.push({
+      icon: 'swap-horizontal-outline',
+      label: tMember('serviceMode.title'),
+      href: '/service-mode',
+      value: tMember(`serviceMode.${serviceMode.serviceMode}.name`),
     });
-    if (isConfirmed) logoutAll.mutate();
-  };
+  }
+  if (approval && approval.approval !== 'APPROVED') {
+    profileMenu.push({
+      icon: 'hourglass-outline',
+      label: tMember('approval.title'),
+      href: '/approval',
+      value: tMember(`approval.${approval.approval}.short`),
+    });
+  }
+  const supportMenu: MenuItem[] = [
+    { icon: 'megaphone-outline', label: tSupport('notice.title'), href: '/notices' },
+    { icon: 'chatbox-ellipses-outline', label: tSupport('inquiry.title'), href: '/inquiries' },
+    { icon: 'ban-outline', label: tMember('block.title'), href: '/blocks' },
+    { icon: 'shield-outline', label: tMember('sanction.title'), href: '/sanctions' },
+    { icon: 'settings-outline', label: t('settings.title'), href: '/settings' },
+  ];
 
   return (
-    <Screen>
-      <Card title={t('me.profile')} className="gap-1">
-        <Text className="text-lg font-semibold text-foreground">{user?.name}</Text>
-        <Text className="text-sm text-muted-foreground">{user?.email}</Text>
-        <Text className="text-sm text-muted-foreground">
-          {t('me.gender')}: {gender ? t(gender.labelKey) : '-'}
+    <Screen hasTabBar>
+      <View>
+        <Text accessibilityRole="header" className="text-2xl font-bold text-foreground">
+          {info?.nickname ?? user?.name}
         </Text>
-      </Card>
-
-      <Card title={t('me.security')}>
-        <View className="gap-2">
-          <Text className="text-sm text-muted-foreground">{t('me.logoutDesc')}</Text>
-          <Button variant="outline" loading={logout.isPending} onPress={() => logout.mutate()}>
-            {t('nav.logout')}
-          </Button>
-        </View>
-        <View className="mt-4 gap-2 border-t border-border pt-4">
-          <Text className="text-sm text-muted-foreground">{t('me.logoutAllDesc')}</Text>
-          <Button
-            variant="danger"
-            loading={logoutAll.isPending}
-            onPress={() => void confirmLogoutAll()}
-          >
-            {t('me.logoutAll')}
-          </Button>
-        </View>
-      </Card>
+        <Text className="text-sm text-muted-foreground">{user?.email}</Text>
+      </View>
+      <PhotoStrip />
+      {[profileMenu, supportMenu].map((menu, index) => (
+        <Card key={index} className="px-5 py-2">
+          {menu.map(({ href, ...item }) => (
+            <ListItem key={item.label} {...item} onPress={() => router.push(href)} />
+          ))}
+        </Card>
+      ))}
+      <Button variant="outline" loading={logout.isPending} onPress={() => logout.mutate()}>
+        {t('nav.logout')}
+      </Button>
     </Screen>
   );
 }

@@ -63,7 +63,12 @@ npm run web
 - `src/app`: 주소와 화면을 잇는 파일. 파일 이름이 곧 주소입니다.
 - `src/pages`: 화면
 - `src/providers`: 앱 전체를 감싸는 설정, 전역 이벤트 처리
-- `src/features`: 기능 (`auth` 로그인, `settings` 설정)
+- `src/features`: 기능
+  - `auth` 로그인, `signup` 회원가입, `recovery` 비밀번호 찾기
+  - `profile` 내 정보·프로필 수정, `photo` 프로필 사진
+  - `account` 비밀번호·약관·탈퇴·이상형·이용 서비스·가입 승인·제재
+  - `member` 소개·친구·차단·신고, `chat` 채팅
+  - `notification` 알림, `support` 고객센터·공지, `display` 팝업·배너, `settings` 화면 테마
 - `src/shared`: 공통 코드 (`api`, `auth`, `storage`, `ui`, `hooks`, `i18n`, `theme`, `utils`)
 - `src/test`: 테스트 설정과 가짜 API
 
@@ -73,11 +78,23 @@ npm run web
 2. `src/app/xxx.tsx`에서 내보냅니다.
 3. `src/app/_layout.tsx`의 목록에 한 줄 추가합니다. 로그인이 필요하면 위쪽 묶음에 넣습니다.
 
+하단 탭 4개(홈·친구·채팅·내 정보)는 `src/app/(tabs)`에 있습니다. 괄호로 묶은 폴더 이름은 주소에 나오지 않습니다.
+
 ## 5. 로그인 상태
 
 1. 로그인하면 access token은 메모리에, refresh token은 기기의 암호화 저장소(SecureStore)에 둡니다.
 2. access token이 만료되면 자동으로 한 번만 재발급받고 요청을 다시 보냅니다.
 3. 재발급이 거절되면 로그인 화면으로 갑니다. 연결 문제로 실패한 것이면 로그아웃하지 않습니다.
+
+### 가입과 승인
+
+- 가입하면 바로 로그인되고, 홈을 거쳐 사진 등록 화면이 열립니다.
+- 가입 승인을 기다리는 회원에게는 소개·친구·채팅 대신 승인 상태를 보여 줍니다(`ApprovalGate`).
+- 본인인증은 아직 업체와 연결하지 않았습니다. 개발 중에는 임시 값으로 통과하지만, **배포용 앱에서는 가입할 수 없습니다.** 업체가 정해지면 `src/features/signup/api/identityVerification.ts`를 바꿉니다.
+
+### 새 대화와 알림
+
+앱이 꺼져 있을 때 오는 푸시 알림은 없습니다. 채팅방을 보고 있으면 3초마다, 채팅 목록은 10초마다 새 대화를 확인합니다.
 
 ## 6. 테스트와 검사
 
@@ -99,14 +116,14 @@ IntelliJ에서 실행하기:
 
 ## 7. nova-web에서 가져온 것
 
-공통 코드(`shared`의 API·토큰·유틸·번역·훅)와 로그인·설정 기능을 가져와 앱에 맞게 바꿨습니다.
+공통 코드(`shared`의 API·토큰·유틸·번역·훅)와 로그인·가입·비밀번호 찾기·계정·설정 기능을 가져와 앱에 맞게 바꿨습니다.
 
 - `localStorage` → SQLite 저장소와 SecureStore
 - HTML 태그 → React Native 컴포넌트
 - React Router → Expo Router
 - Vitest → Jest. React Native는 Vitest를 공식 지원하지 않습니다.
 
-아직 없는 기능: 회원 가입, 이메일·비밀번호 찾기, 프로필·계정 관리, 알림 설정, 사진 올리기
+아직 없는 기능: 이메일 찾기(서버 API 없음), 푸시 알림
 
 ## 8. 패키지 추가
 

@@ -1,0 +1,53 @@
+{
+  "notification": {
+    "title": "お知らせ",
+    "bellUnread": "通知、未読{{count}}件",
+    "empty": "通知はありません。",
+    "unknownMember": "不明な会員",
+    "type": {
+      "FRIEND_REQUEST_RECEIVED": "{{nickname}}さんから友だち申請が届きました。",
+      "FRIEND_ACCEPTED": "{{nickname}}さんと友だちになりました。",
+      "SIGNUP_APPROVED": "登録が承認されました。",
+      "SIGNUP_REJECTED": "登録が差し戻されました。理由をご確認ください。",
+      "SANCTIONED": "利用制裁を受けました。内容をご確認ください。",
+      "INQUIRY_ANSWERED": "お問い合わせに回答がありました。"
+    }
+  },
+  "inquiry": {
+    "title": "サポート",
+    "detail": "お問い合わせ内容",
+    "write": "問い合わせる",
+    "empty": "お問い合わせはまだありません。",
+    "notice": "送信後は修正・削除できません。回答があれば通知でお知らせします。",
+    "categoryLabel": "種類",
+    "category": {
+      "ACCOUNT": "アカウント",
+      "MATCHING": "紹介・マッチング",
+      "REPORT": "通報・制裁",
+      "ERROR": "不具合",
+      "OTHER": "その他"
+    },
+    "status": {
+      "RECEIVED": "回答待ち",
+      "ANSWERED": "回答済み"
+    },
+    "titleLabel": "件名",
+    "contentLabel": "内容",
+    "files": "添付ファイル",
+    "submit": "送信",
+    "sent": "お問い合わせを送信しました。",
+    "waiting": "まだ回答がありません。回答があれば通知でお知らせします。",
+    "answer": "回答",
+    "download": "{{name}}をダウンロード",
+    "downloadFailed": "ファイルをダウンロードできませんでした。"
+  },
+  "notice": {
+    "title": "お知らせ一覧",
+    "empty": "お知らせはありません。",
+    "pinned": "重要"
+  },
+  "popup": {
+    "open": "詳しく見る",
+    "hideToday": "今日は表示しない"
+  }
+}

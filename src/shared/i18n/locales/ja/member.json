@@ -1,0 +1,188 @@
+{
+  "home": {
+    "title": "今日の紹介",
+    "subtitle": "相性の良さそうな方を毎日ご紹介します。",
+    "empty": "今日ご紹介できる会員はいません。明日またご確認ください。",
+    "openPreference": "理想のタイプを設定"
+  },
+  "card": {
+    "open": "{{nickname}}、{{age}}歳のプロフィールを見る",
+    "photo": "{{nickname}}の写真",
+    "score": "相性",
+    "commonHobbies": "共通の趣味"
+  },
+  "profile": {
+    "title": "プロフィール",
+    "hobbies": "趣味"
+  },
+  "friend": {
+    "tab": {
+      "friends": "友だち",
+      "received": "受信",
+      "sent": "送信"
+    },
+    "empty": "まだ友だちがいません。今日紹介された方に申請してみましょう。",
+    "emptyReceived": "届いた友だち申請はありません。",
+    "emptySent": "送った友だち申請はありません。",
+    "since": "{{date}}から友だち",
+    "expiresAt": "{{date}}まで返答できます。",
+    "request": "友だち申請",
+    "requested": "友だち申請を送りました。",
+    "nowFriends": "友だちになりました。チャットを始められます。",
+    "alreadyRequested": "申請済みの会員です",
+    "accept": "承認",
+    "reject": "お断り",
+    "cancel": "取消",
+    "cancelWaiting": "返答待ち · 申請を取消",
+    "chat": "チャットする",
+    "remove": "解除",
+    "status": {
+      "PENDING": "返答待ち",
+      "ACCEPTED": "友だち成立",
+      "ENDED": "終了"
+    },
+    "rejectConfirm": {
+      "title": "{{nickname}}さんの申請を断りますか？",
+      "message": "お断りしたことは相手に通知されません。",
+      "confirm": "断る"
+    },
+    "cancelConfirm": {
+      "title": "{{nickname}}さんへの申請を取り消しますか？",
+      "message": "取り消すと、この会員に再度申請できません。",
+      "confirm": "申請を取消"
+    },
+    "removeConfirm": {
+      "title": "{{nickname}}さんとの友だちを解除しますか？",
+      "message": "お互いにメッセージを送れなくなり、再申請もできません。",
+      "confirm": "解除する"
+    }
+  },
+  "block": {
+    "title": "ブロックした会員",
+    "action": "ブロック",
+    "notice": "ブロックを解除しても友だち関係は戻りません。",
+    "empty": "ブロックした会員はいません。",
+    "blockedAt": "{{date}} ブロック",
+    "unblock": "解除",
+    "unblockLabel": "{{nickname}}のブロックを解除",
+    "done": "{{nickname}}さんをブロックしました。",
+    "confirm": {
+      "title": "{{nickname}}さんをブロックしますか？",
+      "message": "お互いに紹介されなくなり、友だち関係とチャットも消えます。",
+      "confirm": "ブロックする"
+    }
+  },
+  "report": {
+    "title": "通報する",
+    "notice1": "通報は取り消せません。",
+    "notice2": "通報した会員は再び紹介されず、友だち関係とチャットも消えます。",
+    "notice3": "確認のため、最近の会話が最大50件まで運営に共有されます。",
+    "reasonLabel": "通報理由",
+    "reason": {
+      "SPAM": "広告・スパム",
+      "ABUSE": "暴言・誹謗",
+      "THREAT": "脅迫",
+      "SEXUAL_HARASSMENT": "セクハラ",
+      "FAKE_PROFILE": "偽プロフィール",
+      "OTHER": "その他"
+    },
+    "description": "詳しい内容",
+    "descriptionHint": "「その他」を選んだ場合は必ず入力してください。",
+    "files": "証拠ファイル",
+    "submit": "通報する",
+    "done": "通報を受け付けました。",
+    "confirmTitle": "通報しますか？",
+    "confirmMessage": "通報は取り消せず、この会員は表示されなくなります。",
+    "error": {
+      "files": "証拠ファイルを1つ以上添付してください。",
+      "description": "その他の理由は内容を入力してください。"
+    }
+  },
+  "preference": {
+    "title": "理想のタイプ",
+    "notice": "条件に合う方を優先してご紹介します。空欄は「こだわらない」です。",
+    "applyNotice": "今日の紹介は変わらず、次回から反映されます。",
+    "any": "こだわらない",
+    "reset": "すべてクリア",
+    "saved": "理想のタイプを保存しました。",
+    "error": {
+      "age": "19〜99で入力してください。",
+      "height": "50〜250で入力してください。",
+      "order": "最小値以上にしてください。"
+    },
+    "field": {
+      "minAge": "最低年齢",
+      "maxAge": "最高年齢",
+      "minHeight": "最低身長 (cm)",
+      "maxHeight": "最高身長 (cm)",
+      "cities": "地域（最大{{max}}か所）",
+      "maritalStatuses": "結婚歴",
+      "marriagePlans": "結婚の予定",
+      "bodyTypes": "体型",
+      "mbtis": "MBTI",
+      "bloodTypes": "血液型",
+      "educationLevels": "最終学歴",
+      "jobCategories": "職種",
+      "incomeRanges": "年収",
+      "religions": "宗教",
+      "siblingOrders": "兄弟姉妹",
+      "hobbies": "趣味",
+      "smoker": "喫煙",
+      "drinker": "飲酒",
+      "hasChildren": "子ども"
+    }
+  },
+  "serviceMode": {
+    "title": "利用サービス",
+    "FRIEND": {
+      "name": "出会い",
+      "desc": "気軽に会って友だちから始めます。"
+    },
+    "MATCH": {
+      "name": "お見合い",
+      "desc": "結婚を考えた真剣な出会いです。"
+    },
+    "notice": "同じサービスを利用する会員同士だけが紹介されます。",
+    "saved": "利用サービスを変更しました。"
+  },
+  "approval": {
+    "title": "登録審査",
+    "WAITING": {
+      "short": "審査中",
+      "title": "登録内容を確認しています",
+      "message": "承認されると自動でログアウトされます。再ログインすると紹介を受けられます。"
+    },
+    "REJECTED": {
+      "short": "差し戻し",
+      "title": "登録が差し戻されました",
+      "message": "下記の理由を確認し、修正してから再申請してください。"
+    },
+    "APPROVED": {
+      "short": "承認済み",
+      "title": "登録が承認されました",
+      "message": "すべての機能を利用できます。"
+    },
+    "reason": "差し戻しの理由",
+    "editProfile": "プロフィールを修正",
+    "editPhotos": "写真を変更",
+    "request": "再申請する",
+    "requested": "再申請しました。"
+  },
+  "sanction": {
+    "title": "制裁履歴",
+    "empty": "制裁履歴はありません。",
+    "points": "現在の違反点数",
+    "type": {
+      "WARNING": "警告",
+      "SUSPENSION": "利用停止",
+      "PERMANENT": "永久停止"
+    },
+    "reason": "理由",
+    "point": "違反点数",
+    "startedAt": "開始",
+    "endsAt": "終了",
+    "alertTitle": "新しい制裁があります",
+    "alertMessage": "理由と違反点数をご確認ください。",
+    "alertOpen": "確認する"
+  }
+}

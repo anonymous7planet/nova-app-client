@@ -32,6 +32,8 @@ const config: ExpoConfig = {
     'expo-localization',
     'expo-secure-store',
     'expo-sqlite',
+    // 갤러리에서 고르기만 하므로 카메라·마이크 권한은 넣지 않는다
+    ['expo-image-picker', { cameraPermission: false, microphonePermission: false }],
     [
       'expo-splash-screen',
       { backgroundColor: BRAND_COLOR, image: './assets/images/splash-icon.png', imageWidth: 160 },
