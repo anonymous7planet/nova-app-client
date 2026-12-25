@@ -6,7 +6,7 @@ import type { ExpoConfig } from 'expo/config';
 const BRAND_COLOR = '#6d5bd0';
 
 const config: ExpoConfig = {
-  name: 'Anonymous Planet',
+  name: 'NOVA',
   slug: 'nova-app-client',
   version: '0.1.0',
   orientation: 'portrait',

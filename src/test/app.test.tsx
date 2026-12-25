@@ -29,6 +29,7 @@ describe('로그인 상태와 화면', () => {
   it('로그인하지 않았으면 로그인 화면이 열린다', async () => {
     await openApp(false);
     expect(await screen.findByLabelText('이메일')).toBeOnTheScreen();
+    expect(screen.getByText('NOVA')).toBeOnTheScreen();
     expect(screen).toHavePathname('/login');
   });
 
