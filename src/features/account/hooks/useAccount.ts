@@ -1,0 +1,109 @@
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { signInWithResponse, useAuthStore } from '@/features/auth';
+import { myInfoKeys, type MyInfo } from '@/features/profile';
+import { toYesNo } from '@/shared/api/codes';
+import { tokenStore } from '@/shared/auth/tokenStore';
+import { accountApi } from '../api/accountApi';
+import type { PasswordChangeFormValues, WithdrawFormValues } from '../model/schema';
+import type { Preference, ServiceMode } from '../model/types';
+
+/** 비밀번호 변경. 서버가 새 토큰을 주므로 이 기기는 로그인이 이어진다 */
+export function useChangePassword() {
+  return useMutation({
+    mutationFn: (values: PasswordChangeFormValues) => accountApi.changePassword(values),
+    onSuccess: signInWithResponse,
+    meta: { skipGlobalErrorHandler: true },
+  });
+}
+
+/** 선택 약관(위치기반·마케팅) 동의 변경. 성공하면 내 정보 캐시의 동의 상태를 바꾼다 */
+export function useUpdateAgreements() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (values: { isLocationAgreed: boolean; isMarketingAgreed: boolean }) =>
+      accountApi.updateAgreements({
+        isLocationAgreed: toYesNo(values.isLocationAgreed),
+        isMarketingAgreed: toYesNo(values.isMarketingAgreed),
+      }),
+    onSuccess: (agreements) => {
+      queryClient.setQueryData<MyInfo>(myInfoKeys.me, (info) =>
+        info ? { ...info, account: { ...info.account, agreements } } : info,
+      );
+    },
+  });
+}
+
+/** 탈퇴. 성공하면 이 기기의 로그인 정보와 캐시를 모두 지운다 */
+export function useWithdraw() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (values: WithdrawFormValues) =>
+      accountApi.withdraw({ password: values.password, reason: values.reason.trim() || null }),
+    onSuccess: () => {
+      tokenStore.clear();
+      useAuthStore.getState().signOut();
+      queryClient.clear();
+    },
+    meta: { skipGlobalErrorHandler: true },
+  });
+}
+
+export const accountKeys = {
+  serviceMode: ['account', 'service-mode'] as const,
+  preference: ['account', 'preference'] as const,
+  approval: ['account', 'approval'] as const,
+  sanctions: ['account', 'sanctions'] as const,
+};
+
+export function useServiceMode() {
+  return useQuery({ queryKey: accountKeys.serviceMode, queryFn: accountApi.getServiceMode });
+}
+
+export function useUpdateServiceMode() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (mode: ServiceMode) => accountApi.updateServiceMode(mode),
+    onSuccess: (info) => queryClient.setQueryData(accountKeys.serviceMode, info),
+  });
+}
+
+/** 이상형. 수정 폼의 처음 값이라 열 때마다 새로 받는다 */
+export function usePreference() {
+  return useQuery({
+    queryKey: accountKeys.preference,
+    queryFn: accountApi.getPreference,
+    gcTime: 0,
+    staleTime: Infinity,
+  });
+}
+
+export function useUpdatePreference() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (preference: Preference) => accountApi.updatePreference(preference),
+    onSuccess: (saved) => queryClient.setQueryData(accountKeys.preference, saved),
+    meta: { skipGlobalErrorHandler: true },
+  });
+}
+
+export function useApproval() {
+  return useQuery({ queryKey: accountKeys.approval, queryFn: accountApi.getApproval });
+}
+
+/** 승인된 회원인지. 확인에 실패하면 true 로 두고 서버 판단에 맡긴다 */
+export function useIsApproved(): boolean {
+  const { data, isError } = useApproval();
+  return data ? data.approval === 'APPROVED' : isError;
+}
+
+export function useRequestApproval() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: accountApi.requestApproval,
+    onSettled: () => queryClient.invalidateQueries({ queryKey: accountKeys.approval }),
+  });
+}
+
+export function useSanctions() {
+  return useQuery({ queryKey: accountKeys.sanctions, queryFn: accountApi.getSanctions });
+}

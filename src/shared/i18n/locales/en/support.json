@@ -1,0 +1,53 @@
+{
+  "notification": {
+    "title": "Notifications",
+    "bellUnread": "Notifications, {{count}} unread",
+    "empty": "No notifications.",
+    "unknownMember": "Unknown member",
+    "type": {
+      "FRIEND_REQUEST_RECEIVED": "{{nickname}} sent you a friend request.",
+      "FRIEND_ACCEPTED": "You and {{nickname}} are now friends.",
+      "SIGNUP_APPROVED": "Your sign-up was approved.",
+      "SIGNUP_REJECTED": "Your sign-up was declined. Please check the reason.",
+      "SANCTIONED": "You received a sanction. Please check the details.",
+      "INQUIRY_ANSWERED": "Your inquiry has been answered."
+    }
+  },
+  "inquiry": {
+    "title": "Support",
+    "detail": "Inquiry",
+    "write": "Contact us",
+    "empty": "No inquiries yet.",
+    "notice": "Inquiries cannot be edited or deleted. We will notify you when we reply.",
+    "categoryLabel": "Category",
+    "category": {
+      "ACCOUNT": "Account",
+      "MATCHING": "Introductions",
+      "REPORT": "Reports and sanctions",
+      "ERROR": "Error",
+      "OTHER": "Other"
+    },
+    "status": {
+      "RECEIVED": "Waiting",
+      "ANSWERED": "Answered"
+    },
+    "titleLabel": "Title",
+    "contentLabel": "Message",
+    "files": "Attachments",
+    "submit": "Send",
+    "sent": "Your inquiry has been sent.",
+    "waiting": "Not answered yet. We will notify you when we reply.",
+    "answer": "Answer",
+    "download": "Download {{name}}",
+    "downloadFailed": "Could not download the file."
+  },
+  "notice": {
+    "title": "Notices",
+    "empty": "No notices.",
+    "pinned": "Important"
+  },
+  "popup": {
+    "open": "See details",
+    "hideToday": "Don't show today"
+  }
+}

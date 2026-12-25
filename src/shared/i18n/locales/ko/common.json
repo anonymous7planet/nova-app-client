@@ -5,16 +5,19 @@
     "logout": "로그아웃",
     "signup": "회원가입",
     "me": "내 정보",
-    "settings": "설정"
+    "settings": "설정",
+    "friends": "친구",
+    "chats": "채팅"
   },
   "button": {
     "confirm": "확인",
     "cancel": "취소",
     "save": "저장",
-    "delete": "삭제",
     "close": "닫기",
     "retry": "다시 시도",
-    "goHome": "홈으로"
+    "goHome": "홈으로",
+    "clear": "지우기",
+    "done": "완료"
   },
   "language": {
     "label": "언어"
@@ -68,32 +71,17 @@
     }
   },
   "home": {
-    "welcome": "{{name}}님, 환영합니다",
-    "guest": "로그인이 필요합니다.",
-    "subtitle": "오늘도 좋은 하루 보내세요.",
-    "today": "오늘",
-    "shortcut": "바로가기",
-    "meDesc": "계정 정보와 로그인을 관리합니다."
+    "guest": "로그인이 필요합니다."
   },
   "select": {
     "placeholder": "선택하세요"
   },
   "me": {
-    "title": "내 정보",
-    "profile": "기본 정보",
-    "name": "이름",
-    "gender": "성별",
     "security": "로그인 관리",
-    "logoutDesc": "이 기기에서만 로그아웃합니다.",
     "logoutAll": "모든 기기에서 로그아웃",
-    "logoutAllDesc": "다른 휴대폰·PC에 로그인된 것까지 모두 로그아웃합니다.",
     "logoutAllConfirmTitle": "모든 기기에서 로그아웃할까요?",
     "logoutAllConfirmMessage": "이 기기를 포함해 로그인된 모든 기기에서 로그아웃됩니다.",
-    "photos": "내 사진",
-    "managePhotos": "사진 관리",
-    "phoneNumber": "휴대폰",
-    "birthDate": "생년월일",
-    "address": "거주지"
+    "managePhotos": "사진 관리"
   },
   "settings": {
     "title": "설정",
@@ -127,8 +115,7 @@
   },
   "state": {
     "loadFailed": "정보를 불러오지 못했습니다.",
-    "empty": "표시할 내용이 없습니다.",
-    "loading": "불러오는 중…"
+    "empty": "표시할 내용이 없습니다."
   },
   "account": {
     "password": {
@@ -146,14 +133,24 @@
     "withdraw": {
       "title": "회원 탈퇴",
       "notice1": "탈퇴하면 모든 기기에서 로그아웃되고 프로필이 더 이상 보이지 않습니다.",
-      "notice2": "정해진 기간 동안 같은 정보로 다시 가입할 수 없습니다.",
+      "notice2": "탈퇴 6개월 뒤 이름·연락처·프로필·사진·채팅이 삭제되며, 되돌릴 수 없습니다.",
       "password": "비밀번호 확인",
       "reason": "탈퇴 사유 (선택)",
       "reasonPlaceholder": "더 나은 서비스를 위해 알려 주세요.",
       "submit": "탈퇴하기",
       "confirmTitle": "정말 탈퇴할까요?",
       "confirmMessage": "탈퇴하면 되돌릴 수 없습니다.",
-      "done": "탈퇴가 완료되었습니다. 이용해 주셔서 감사합니다."
+      "done": "탈퇴가 완료되었습니다. 이용해 주셔서 감사합니다.",
+      "notice3": "탈퇴하고 6개월이 지나야 다시 가입할 수 있습니다.",
+      "notice4": "영구 정지됐거나 위반 점수가 남아 있으면 그 뒤에도 다시 가입할 수 없습니다."
     }
+  },
+  "file": {
+    "notAllowed": "올릴 수 없는 파일 형식입니다.",
+    "tooLarge": "파일 하나는 10MB까지 올릴 수 있습니다.",
+    "remove": "{{name}} 삭제",
+    "addPhoto": "사진 추가",
+    "addFile": "파일 추가",
+    "hint": "{{count}}/{{max}}개 · 하나에 10MB까지"
   }
 }

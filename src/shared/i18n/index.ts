@@ -22,19 +22,31 @@ import { localStore } from '@/shared/storage';
 import { setDateLocale } from '@/shared/utils/date';
 import { SUPPORTED_LANGUAGES, toSupportedLanguage, type Language } from './languages';
 import enAuth from './locales/en/auth.json';
+import enChat from './locales/en/chat.json';
 import enCommon from './locales/en/common.json';
+import enMember from './locales/en/member.json';
+import enSupport from './locales/en/support.json';
 import jaAuth from './locales/ja/auth.json';
+import jaChat from './locales/ja/chat.json';
 import jaCommon from './locales/ja/common.json';
+import jaMember from './locales/ja/member.json';
+import jaSupport from './locales/ja/support.json';
 import koAuth from './locales/ko/auth.json';
+import koChat from './locales/ko/chat.json';
 import koCommon from './locales/ko/common.json';
+import koMember from './locales/ko/member.json';
+import koSupport from './locales/ko/support.json';
 import zhAuth from './locales/zh/auth.json';
+import zhChat from './locales/zh/chat.json';
 import zhCommon from './locales/zh/common.json';
+import zhMember from './locales/zh/member.json';
+import zhSupport from './locales/zh/support.json';
 
 export const resources = {
-  ko: { common: koCommon, auth: koAuth },
-  en: { common: enCommon, auth: enAuth },
-  ja: { common: jaCommon, auth: jaAuth },
-  zh: { common: zhCommon, auth: zhAuth },
+  ko: { common: koCommon, auth: koAuth, member: koMember, chat: koChat, support: koSupport },
+  en: { common: enCommon, auth: enAuth, member: enMember, chat: enChat, support: enSupport },
+  ja: { common: jaCommon, auth: jaAuth, member: jaMember, chat: jaChat, support: jaSupport },
+  zh: { common: zhCommon, auth: zhAuth, member: zhMember, chat: zhChat, support: zhSupport },
 } satisfies Record<Language, Record<string, object>>;
 
 /** 사용자가 고른 언어를 저장하는 키 */

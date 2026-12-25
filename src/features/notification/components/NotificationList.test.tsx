@@ -1,0 +1,68 @@
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { http, HttpResponse } from 'msw';
+import { ok } from '@/test/msw/fixtures';
+import { API } from '@/test/msw/handlers';
+import { reply } from '@/test/msw/reply';
+import { JIWOO, notification } from '@/test/msw/samples';
+import { server } from '@/test/msw/server';
+import { renderWithProviders } from '@/test/render';
+import { NotificationList } from './NotificationList';
+
+const mockPush = jest.fn();
+jest.mock('expo-router', () => ({
+  ...jest.requireActual<object>('expo-router'),
+  useRouter: () => ({ push: mockPush }),
+}));
+
+const LIST = '/api/auth/v1/notifications';
+const READ = `${LIST}/read`;
+
+describe('NotificationList', () => {
+  it('모르는 종류는 건너뛰고, 가장 최근 번호까지 읽음 처리한다', async () => {
+    const read = reply('post', READ, null);
+    reply('get', LIST, {
+      notifications: [
+        notification(9, 'NEW_KIND_FROM_SERVER'),
+        notification(8, 'FRIEND_ACCEPTED', { member: JIWOO, referenceId: 7 }),
+      ],
+      unreadCount: 2,
+      nextBefore: null,
+    });
+    const { user } = await renderWithProviders(<NotificationList />);
+    await user.press(await screen.findByText('지우님과 친구가 되었습니다.'));
+    expect(mockPush).toHaveBeenCalledWith('/chats/7');
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+    await waitFor(() => expect(read.map(({ body }) => body)).toEqual([{ notificationId: 9 }]));
+  });
+
+  it('문의 답변 알림을 누르면 그 문의를 연다', async () => {
+    reply('get', LIST, {
+      notifications: [notification(3, 'INQUIRY_ANSWERED', { referenceId: 12 })],
+      unreadCount: 0,
+      nextBefore: null,
+    });
+    const { user } = await renderWithProviders(<NotificationList />);
+    await user.press(await screen.findByText('문의에 답변이 달렸습니다.'));
+    expect(mockPush).toHaveBeenCalledWith('/inquiries/12');
+  });
+
+  it('nextBefore 로 지난 알림을 이어 받는다', async () => {
+    server.use(
+      http.get(API(LIST), ({ request }) => {
+        const before = new URL(request.url).searchParams.get('before');
+        return HttpResponse.json(
+          ok({
+            notifications: [
+              before === null ? notification(20, 'SANCTIONED') : notification(4, 'SIGNUP_APPROVED'),
+            ],
+            unreadCount: 0,
+            nextBefore: before === null ? 20 : null,
+          }),
+        );
+      }),
+    );
+    await renderWithProviders(<NotificationList />);
+    await fireEvent(await screen.findByText(/이용 제재를 받았습니다/), 'endReached');
+    expect(await screen.findByText('가입이 승인되었습니다.')).toBeOnTheScreen();
+  });
+});

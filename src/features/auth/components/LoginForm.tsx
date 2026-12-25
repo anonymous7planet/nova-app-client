@@ -40,6 +40,8 @@ const INLINE_ERROR_CODES = new Set<string>([
   ErrorCode.LOGIN_FAILED,
   ErrorCode.USER_WITHDRAWN,
   ErrorCode.ACCOUNT_LOCKED,
+  ErrorCode.AUTH_USER_SUSPENDED,
+  ErrorCode.USER_SUSPENDED_UNTIL,
 ]);
 
 export function LoginForm() {

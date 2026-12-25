@@ -53,10 +53,13 @@ describe('i18n', () => {
 
   // 번역 누락 방지: 모든 언어가 한국어와 같은 키를 가져야 한다
   describe.each(['en', 'ja', 'zh'] as const)('%s 번역 파일', (language) => {
-    it.each(['common', 'auth'] as const)('%s 네임스페이스 키가 한국어와 같다', (ns) => {
-      expect(keyPaths(resources[language][ns]).toSorted()).toEqual(
-        keyPaths(resources.ko[ns]).toSorted(),
-      );
-    });
+    it.each(['common', 'auth', 'member', 'chat', 'support'] as const)(
+      '%s 네임스페이스 키가 한국어와 같다',
+      (ns) => {
+        expect(keyPaths(resources[language][ns]).toSorted()).toEqual(
+          keyPaths(resources.ko[ns]).toSorted(),
+        );
+      },
+    );
   });
 });

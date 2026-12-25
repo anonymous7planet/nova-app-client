@@ -19,7 +19,7 @@ import i18n from '@/shared/i18n';
 import { eventBus } from '@/shared/lib/eventBus';
 import { dialog } from '@/shared/ui/dialog/dialogStore';
 import { toast } from '@/shared/ui/toast/toastStore';
-import { isSessionEndedCode } from './errorCodes';
+import { ErrorCode, isSessionEndedCode } from './errorCodes';
 import { NovaApiError } from './NovaApiError';
 import { DisplayType } from './types';
 
@@ -31,6 +31,9 @@ export function handleApiError(rawError: unknown): void {
     toast.error(error.message || i18n.t('error.sessionExpired'), { id: 'session-expired' });
     return;
   }
+
+  // 승인 상태 화면이 이유를 보여 주므로 안내를 또 띄우지 않는다
+  if (error.code === ErrorCode.APPROVAL_REQUIRED) return;
 
   const description = error.traceId
     ? i18n.t('error.traceId', { traceId: error.traceId })

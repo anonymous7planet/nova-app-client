@@ -1,0 +1,25 @@
+{
+  "room": {
+    "empty": "还没有聊天。成为好友后会自动创建聊天室。",
+    "start": "开始聊天吧。",
+    "photo": "照片",
+    "firstMessage": "先打个招呼吧。",
+    "gone": "该聊天室已无法查看。",
+    "backToList": "返回聊天列表",
+    "notSendable": "你们已不是好友，无法发送消息，但可以查看以往记录。",
+    "openProfile": "查看资料"
+  },
+  "message": {
+    "read": "已读",
+    "photo": "发送的照片",
+    "openPhoto": "放大照片"
+  },
+  "composer": {
+    "label": "输入消息",
+    "placeholder": "输入消息",
+    "send": "发送",
+    "photo": "发送照片",
+    "photoType": "只能发送 JPEG、PNG 照片。",
+    "photoSize": "照片不能超过 10MB。"
+  }
+}

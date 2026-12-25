@@ -1,0 +1,188 @@
+{
+  "home": {
+    "title": "Today's introductions",
+    "subtitle": "We introduce people who may suit you every day.",
+    "empty": "No introductions today. Please check again tomorrow.",
+    "openPreference": "Set my preferences"
+  },
+  "card": {
+    "open": "View profile of {{nickname}}, {{age}}",
+    "photo": "Photo of {{nickname}}",
+    "score": "Compatibility",
+    "commonHobbies": "Shared interests"
+  },
+  "profile": {
+    "title": "Profile",
+    "hobbies": "Interests"
+  },
+  "friend": {
+    "tab": {
+      "friends": "Friends",
+      "received": "Received",
+      "sent": "Sent"
+    },
+    "empty": "No friends yet. Send a request to someone introduced today.",
+    "emptyReceived": "No requests received.",
+    "emptySent": "No requests sent.",
+    "since": "Friends since {{date}}",
+    "expiresAt": "Reply by {{date}}.",
+    "request": "Send friend request",
+    "requested": "Friend request sent.",
+    "nowFriends": "You are now friends and can start chatting.",
+    "alreadyRequested": "Already requested",
+    "accept": "Accept",
+    "reject": "Decline",
+    "cancel": "Cancel",
+    "cancelWaiting": "Waiting for reply · Cancel request",
+    "chat": "Chat",
+    "remove": "Remove",
+    "status": {
+      "PENDING": "Waiting",
+      "ACCEPTED": "Friends",
+      "ENDED": "Ended"
+    },
+    "rejectConfirm": {
+      "title": "Decline {{nickname}}'s request?",
+      "message": "They will not be told that you declined.",
+      "confirm": "Decline"
+    },
+    "cancelConfirm": {
+      "title": "Cancel your request to {{nickname}}?",
+      "message": "You cannot send another request to this person after cancelling.",
+      "confirm": "Cancel request"
+    },
+    "removeConfirm": {
+      "title": "Remove {{nickname}} from friends?",
+      "message": "You can no longer message each other or send another request.",
+      "confirm": "Remove friend"
+    }
+  },
+  "block": {
+    "title": "Blocked members",
+    "action": "Block",
+    "notice": "Unblocking does not restore your friendship.",
+    "empty": "No blocked members.",
+    "blockedAt": "Blocked on {{date}}",
+    "unblock": "Unblock",
+    "unblockLabel": "Unblock {{nickname}}",
+    "done": "{{nickname}} is blocked.",
+    "confirm": {
+      "title": "Block {{nickname}}?",
+      "message": "You will no longer be introduced, and your friendship and chat will disappear.",
+      "confirm": "Block"
+    }
+  },
+  "report": {
+    "title": "Report",
+    "notice1": "A report cannot be withdrawn.",
+    "notice2": "You will not be introduced again, and your friendship and chat will disappear.",
+    "notice3": "Up to 50 recent messages are shared with our staff for review.",
+    "reasonLabel": "Reason",
+    "reason": {
+      "SPAM": "Ads or spam",
+      "ABUSE": "Abusive language",
+      "THREAT": "Threats",
+      "SEXUAL_HARASSMENT": "Sexual harassment",
+      "FAKE_PROFILE": "Fake profile",
+      "OTHER": "Other"
+    },
+    "description": "Details",
+    "descriptionHint": "Required if you chose Other.",
+    "files": "Evidence",
+    "submit": "Report",
+    "done": "Your report has been received.",
+    "confirmTitle": "Submit this report?",
+    "confirmMessage": "It cannot be withdrawn, and you will no longer see this member.",
+    "error": {
+      "files": "Attach at least one file.",
+      "description": "Please describe the reason."
+    }
+  },
+  "preference": {
+    "title": "Preferences",
+    "notice": "We introduce people who match first. Leave blank for no preference.",
+    "applyNotice": "Today's introductions stay the same. Changes apply from the next ones.",
+    "any": "No preference",
+    "reset": "Clear all",
+    "saved": "Preferences saved.",
+    "error": {
+      "age": "Enter a number from 19 to 99.",
+      "height": "Enter a number from 50 to 250.",
+      "order": "Must not be less than the minimum."
+    },
+    "field": {
+      "minAge": "Min age",
+      "maxAge": "Max age",
+      "minHeight": "Min height (cm)",
+      "maxHeight": "Max height (cm)",
+      "cities": "Region (up to {{max}})",
+      "maritalStatuses": "Marital status",
+      "marriagePlans": "Marriage plans",
+      "bodyTypes": "Body type",
+      "mbtis": "MBTI",
+      "bloodTypes": "Blood type",
+      "educationLevels": "Education",
+      "jobCategories": "Occupation",
+      "incomeRanges": "Annual income",
+      "religions": "Religion",
+      "siblingOrders": "Birth order",
+      "hobbies": "Interests",
+      "smoker": "Smoker",
+      "drinker": "Drinker",
+      "hasChildren": "Has children"
+    }
+  },
+  "serviceMode": {
+    "title": "Service",
+    "FRIEND": {
+      "name": "Dating",
+      "desc": "Meet casually and start as friends."
+    },
+    "MATCH": {
+      "name": "Matchmaking",
+      "desc": "Serious meetings with marriage in mind."
+    },
+    "notice": "You are only introduced to members using the same service.",
+    "saved": "Service changed."
+  },
+  "approval": {
+    "title": "Sign-up approval",
+    "WAITING": {
+      "short": "In review",
+      "title": "We are reviewing your sign-up",
+      "message": "You will be logged out once approved. Log in again to receive introductions."
+    },
+    "REJECTED": {
+      "short": "Declined",
+      "title": "Your sign-up was declined",
+      "message": "Check the reason below, make changes, and apply again."
+    },
+    "APPROVED": {
+      "short": "Approved",
+      "title": "You are approved",
+      "message": "You can use every feature."
+    },
+    "reason": "Reason",
+    "editProfile": "Edit profile",
+    "editPhotos": "Change photos",
+    "request": "Apply again",
+    "requested": "You have applied again."
+  },
+  "sanction": {
+    "title": "Sanctions",
+    "empty": "You have no sanctions.",
+    "points": "Current violation points",
+    "type": {
+      "WARNING": "Warning",
+      "SUSPENSION": "Suspension",
+      "PERMANENT": "Permanent ban"
+    },
+    "reason": "Reason",
+    "point": "Points",
+    "startedAt": "Start",
+    "endsAt": "End",
+    "alertTitle": "You have a new sanction",
+    "alertMessage": "Please check the reason and points.",
+    "alertOpen": "View"
+  }
+}

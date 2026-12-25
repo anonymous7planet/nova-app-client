@@ -6,10 +6,12 @@
  *   <Input {...field} onChangeText={onChange} accessibilityLabel={t('login.email')} />
  * )} />
  */
+import type { ComponentRef, Ref } from 'react';
 import { TextInput, type TextInputProps } from 'react-native';
 import { cn } from '@/shared/utils/cn';
 
 export interface InputProps extends TextInputProps {
+  ref?: Ref<ComponentRef<typeof TextInput>>;
   /** 오류 상태 (빨간 테두리) */
   invalid?: boolean;
 }

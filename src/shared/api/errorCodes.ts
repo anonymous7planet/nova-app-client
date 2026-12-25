@@ -15,6 +15,10 @@ export const ErrorCode = {
   GATEWAY_USER_SUSPENDED: 'GATEWAY-403-04',
   /** 이용 정지 회원 (auth) → 안내 후 로그아웃 */
   AUTH_USER_SUSPENDED: 'AUTH-403-04',
+  /** 기간 정지 회원 (auth). 문구에 종료일과 사유가 들어 있어 그대로 보여 준다 */
+  USER_SUSPENDED_UNTIL: 'AUTH-403-06',
+  /** 가입 승인 전(대기·반려)이라 쓸 수 없음 → 승인 상태 화면으로 */
+  APPROVAL_REQUIRED: 'AUTH-403-08',
   /** 로그인 실패 (이메일 또는 비밀번호가 틀림). 가입 여부는 알려 주지 않는다 */
   LOGIN_FAILED: 'AUTH-400-03',
   /** 탈퇴한 회원 (비밀번호가 맞을 때만 알려 준다) */
@@ -51,6 +55,7 @@ export function isSessionEndedCode(code: string | null | undefined): boolean {
     code === ErrorCode.TOKEN_MISSING ||
     code === ErrorCode.GATEWAY_USER_SUSPENDED ||
     code === ErrorCode.AUTH_USER_SUSPENDED ||
+    code === ErrorCode.USER_SUSPENDED_UNTIL ||
     REFRESH_FAILED_CODES.has(code)
   );
 }

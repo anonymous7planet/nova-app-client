@@ -1,0 +1,25 @@
+{
+  "room": {
+    "empty": "まだチャットはありません。友だちになるとチャットができます。",
+    "start": "会話を始めましょう。",
+    "photo": "写真",
+    "firstMessage": "最初のあいさつを送ってみましょう。",
+    "gone": "このチャットは表示できません。",
+    "backToList": "チャット一覧へ",
+    "notSendable": "友だちではないため送信できません。過去の会話は見られます。",
+    "openProfile": "プロフィールを見る"
+  },
+  "message": {
+    "read": "既読",
+    "photo": "送られた写真",
+    "openPhoto": "写真を拡大"
+  },
+  "composer": {
+    "label": "メッセージ入力",
+    "placeholder": "メッセージを入力",
+    "send": "送信",
+    "photo": "写真を送る",
+    "photoType": "JPEG・PNGの写真のみ送信できます。",
+    "photoSize": "写真は10MBまで送信できます。"
+  }
+}

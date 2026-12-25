@@ -1,0 +1,25 @@
+{
+  "room": {
+    "empty": "No chats yet. A chat opens when you become friends.",
+    "start": "Start the conversation.",
+    "photo": "Photo",
+    "firstMessage": "Say hello first.",
+    "gone": "This chat is no longer available.",
+    "backToList": "Back to chats",
+    "notSendable": "You are no longer friends, so you cannot send messages. Past messages are still visible.",
+    "openProfile": "View profile"
+  },
+  "message": {
+    "read": "Read",
+    "photo": "Shared photo",
+    "openPhoto": "Enlarge photo"
+  },
+  "composer": {
+    "label": "Message",
+    "placeholder": "Type a message",
+    "send": "Send",
+    "photo": "Send photo",
+    "photoType": "Only JPEG and PNG photos can be sent.",
+    "photoSize": "Photos can be up to 10 MB."
+  }
+}

@@ -1,0 +1,33 @@
+/** 채팅 타입 (nova-api `ChatDto`) */
+import type { MemberCard } from '@/features/member';
+
+export interface ChatMessage {
+  /** 클수록 나중 대화 */
+  messageId: number;
+  mine: boolean;
+  /** 사진이면 null. 글자로만 보여 준다 */
+  content: string | null;
+  /** 글이면 null */
+  imageUrl: string | null;
+  sentAt: string;
+}
+
+export interface ChatRoom {
+  roomId: number;
+  member: MemberCard;
+  lastMessage: ChatMessage | null;
+  lastActiveAt: string;
+  unreadCount: number;
+  /** 친구를 끊었으면 false */
+  sendable: boolean;
+}
+
+export interface ChatMessages {
+  /** 항상 오래된 것부터 */
+  messages: ChatMessage[];
+  /** 요청한 방향(지난 대화 또는 새 대화)으로 더 있는지 */
+  hasMore: boolean;
+  /** 상대가 읽은 마지막 대화 번호. 없으면 0 */
+  partnerReadMessageId: number;
+  sendable: boolean;
+}

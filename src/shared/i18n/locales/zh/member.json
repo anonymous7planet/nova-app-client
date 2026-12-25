@@ -1,0 +1,188 @@
+{
+  "home": {
+    "title": "今日推荐",
+    "subtitle": "每天为您介绍可能合适的人。",
+    "empty": "今天没有可推荐的会员，请明天再来看看。",
+    "openPreference": "设置理想型"
+  },
+  "card": {
+    "open": "查看 {{nickname}}（{{age}} 岁）的资料",
+    "photo": "{{nickname}} 的照片",
+    "score": "契合度",
+    "commonHobbies": "共同爱好"
+  },
+  "profile": {
+    "title": "个人资料",
+    "hobbies": "兴趣"
+  },
+  "friend": {
+    "tab": {
+      "friends": "好友",
+      "received": "收到的",
+      "sent": "发出的"
+    },
+    "empty": "还没有好友。向今天推荐的人发送申请吧。",
+    "emptyReceived": "没有收到好友申请。",
+    "emptySent": "没有发出的好友申请。",
+    "since": "自 {{date}} 起成为好友",
+    "expiresAt": "请在 {{date}} 前回复。",
+    "request": "申请加好友",
+    "requested": "已发送好友申请。",
+    "nowFriends": "你们已成为好友，可以开始聊天了。",
+    "alreadyRequested": "已申请过该会员",
+    "accept": "接受",
+    "reject": "拒绝",
+    "cancel": "取消",
+    "cancelWaiting": "等待回复 · 取消申请",
+    "chat": "聊天",
+    "remove": "解除",
+    "status": {
+      "PENDING": "等待中",
+      "ACCEPTED": "已成为好友",
+      "ENDED": "已结束"
+    },
+    "rejectConfirm": {
+      "title": "拒绝 {{nickname}} 的申请吗？",
+      "message": "对方不会收到拒绝通知。",
+      "confirm": "拒绝"
+    },
+    "cancelConfirm": {
+      "title": "取消发给 {{nickname}} 的申请吗？",
+      "message": "取消后将无法再次向该会员发送申请。",
+      "confirm": "取消申请"
+    },
+    "removeConfirm": {
+      "title": "解除与 {{nickname}} 的好友关系吗？",
+      "message": "双方将无法发送消息，也不能再次申请。",
+      "confirm": "解除好友"
+    }
+  },
+  "block": {
+    "title": "已屏蔽的会员",
+    "action": "屏蔽",
+    "notice": "取消屏蔽后好友关系不会恢复。",
+    "empty": "没有已屏蔽的会员。",
+    "blockedAt": "{{date}} 屏蔽",
+    "unblock": "取消屏蔽",
+    "unblockLabel": "取消屏蔽 {{nickname}}",
+    "done": "已屏蔽 {{nickname}}。",
+    "confirm": {
+      "title": "屏蔽 {{nickname}} 吗？",
+      "message": "双方不再互相推荐，好友关系和聊天室也会消失。",
+      "confirm": "屏蔽"
+    }
+  },
+  "report": {
+    "title": "举报",
+    "notice1": "举报后无法撤销。",
+    "notice2": "被举报的会员不会再被推荐，好友关系和聊天室也会消失。",
+    "notice3": "为便于核实，最近最多 50 条聊天记录将提供给管理员。",
+    "reasonLabel": "举报原因",
+    "reason": {
+      "SPAM": "广告或垃圾信息",
+      "ABUSE": "辱骂或诽谤",
+      "THREAT": "威胁",
+      "SEXUAL_HARASSMENT": "性骚扰",
+      "FAKE_PROFILE": "虚假资料",
+      "OTHER": "其他"
+    },
+    "description": "详细说明",
+    "descriptionHint": "选择“其他”时必须填写。",
+    "files": "证据文件",
+    "submit": "举报",
+    "done": "举报已受理。",
+    "confirmTitle": "确认举报吗？",
+    "confirmMessage": "举报无法撤销，您将不再看到该会员。",
+    "error": {
+      "files": "请至少上传一个证据文件。",
+      "description": "选择其他原因时请填写说明。"
+    }
+  },
+  "preference": {
+    "title": "理想型",
+    "notice": "优先为您推荐符合条件的人。留空表示不限。",
+    "applyNotice": "今天的推荐不变，从下次推荐开始生效。",
+    "any": "不限",
+    "reset": "全部清空",
+    "saved": "理想型已保存。",
+    "error": {
+      "age": "请输入 19~99 之间的数字。",
+      "height": "请输入 50~250 之间的数字。",
+      "order": "不能小于最小值。"
+    },
+    "field": {
+      "minAge": "最小年龄",
+      "maxAge": "最大年龄",
+      "minHeight": "最低身高 (cm)",
+      "maxHeight": "最高身高 (cm)",
+      "cities": "地区（最多 {{max}} 个）",
+      "maritalStatuses": "婚姻状况",
+      "marriagePlans": "结婚计划",
+      "bodyTypes": "体型",
+      "mbtis": "MBTI",
+      "bloodTypes": "血型",
+      "educationLevels": "最高学历",
+      "jobCategories": "职业类别",
+      "incomeRanges": "年收入",
+      "religions": "宗教",
+      "siblingOrders": "兄弟姐妹排行",
+      "hobbies": "兴趣",
+      "smoker": "吸烟",
+      "drinker": "饮酒",
+      "hasChildren": "子女"
+    }
+  },
+  "serviceMode": {
+    "title": "使用的服务",
+    "FRIEND": {
+      "name": "交友",
+      "desc": "轻松认识，从朋友开始。"
+    },
+    "MATCH": {
+      "name": "相亲",
+      "desc": "以结婚为目的的认真交往。"
+    },
+    "notice": "只会推荐使用相同服务的会员。",
+    "saved": "已更改使用的服务。"
+  },
+  "approval": {
+    "title": "注册审核",
+    "WAITING": {
+      "short": "审核中",
+      "title": "正在审核您的注册",
+      "message": "审核通过后会自动退出登录，重新登录即可接收推荐。"
+    },
+    "REJECTED": {
+      "short": "未通过",
+      "title": "注册未通过审核",
+      "message": "请查看以下原因，修改后重新申请。"
+    },
+    "APPROVED": {
+      "short": "已通过",
+      "title": "注册已通过审核",
+      "message": "您可以使用全部功能。"
+    },
+    "reason": "未通过原因",
+    "editProfile": "修改资料",
+    "editPhotos": "更换照片",
+    "request": "重新申请",
+    "requested": "已重新申请。"
+  },
+  "sanction": {
+    "title": "处罚记录",
+    "empty": "没有处罚记录。",
+    "points": "当前违规分数",
+    "type": {
+      "WARNING": "警告",
+      "SUSPENSION": "暂停使用",
+      "PERMANENT": "永久封禁"
+    },
+    "reason": "原因",
+    "point": "违规分数",
+    "startedAt": "开始",
+    "endsAt": "结束",
+    "alertTitle": "您有新的处罚",
+    "alertMessage": "请查看原因和违规分数。",
+    "alertOpen": "查看"
+  }
+}
