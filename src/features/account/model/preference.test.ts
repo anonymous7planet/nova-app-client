@@ -1,5 +1,5 @@
 import { EMPTY_PREFERENCE } from '@/test/msw/samples';
-import { preferenceSchema, toPreference, toPreferenceForm } from './preference';
+import { countPreference, preferenceSchema, toPreference, toPreferenceForm } from './preference';
 
 const empty = toPreferenceForm({});
 const errorPaths = (change: object) =>
@@ -36,5 +36,21 @@ describe('이상형', () => {
     [{ minAge: '30' }, []],
   ])('%j → 오류 칸 %j', (change, expected) => {
     expect(errorPaths(change)).toEqual(expected);
+  });
+});
+
+describe('countPreference', () => {
+  it('비운 항목은 빼고, 나이와 키는 하나씩 센다', () => {
+    expect(countPreference({})).toBe(0);
+    expect(countPreference({ minAge: null, cities: [], smoker: null })).toBe(0);
+    expect(
+      countPreference({
+        minAge: 26,
+        maxAge: 34,
+        maxHeight: 180,
+        cities: ['서울특별시'],
+        smoker: 'N',
+      }),
+    ).toBe(4);
   });
 });

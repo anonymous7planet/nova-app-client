@@ -81,7 +81,9 @@
     "logoutAll": "从所有设备退出登录",
     "logoutAllConfirmTitle": "要从所有设备退出登录吗？",
     "logoutAllConfirmMessage": "包括此设备在内，所有已登录的设备都将退出登录。",
-    "managePhotos": "管理照片"
+    "managePhotos": "管理照片",
+    "profile": "我的资料",
+    "profileDesc": "介绍自己的信息"
   },
   "settings": {
     "title": "设置",

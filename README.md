@@ -98,6 +98,10 @@ npm run web
 - 새 회원은 친구찾기만 켜져 있습니다. 소개팅/맞선이 꺼져 있으면 홈에 소개 대신 켜기 안내가 보입니다.
 - `serviceMode`는 꺼져 있어도 값이 옵니다. 켜졌는지는 `datingEnabled`로 판단합니다.
 
+### 언어 국기
+
+설정의 국기는 `assets/images/flags/`에 언어 코드 이름으로 둡니다. [flag-icons](https://github.com/lipis/flag-icons)(MIT)의 그림이며, 바꿀 때는 `src/shared/ui/LanguageSelect.tsx`의 목록도 봅니다.
+
 ### 새 대화와 알림
 
 앱이 꺼져 있을 때 오는 푸시 알림은 없습니다. 앱을 보고 있는 동안은 웹소켓 연결(`src/features/chat/api/chatSocket.ts`)로 새 대화·읽음 신호를 바로 받습니다.

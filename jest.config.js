@@ -16,10 +16,11 @@ module.exports = {
     pattern.replace('(?!', `(?!(${ESM_PACKAGES})/|`),
   ),
   moduleNameMapper: {
+    // 먼저 적은 규칙이 이긴다. 프리셋의 `@/` 보다 앞에 둔다
+    '^@/assets/(.*)$': '<rootDir>/assets/$1',
     ...preset.moduleNameMapper,
     // 테스트에서는 스타일을 읽지 않는다
     '\\.css$': '<rootDir>/src/test/emptyModule.js',
-    '^@/assets/(.*)$': '<rootDir>/assets/$1',
     '^@/(.*)$': '<rootDir>/src/$1',
   },
 };

@@ -13,6 +13,7 @@ import { reply, replyError } from './msw/reply';
 import {
   chatMessage,
   DATE_MODES,
+  EMPTY_PREFERENCE,
   HARIN,
   JIWOO,
   MATCH_MODES,
@@ -233,6 +234,36 @@ describe('내 모드', () => {
   it('내 정보에 켜 둔 모드만 이름으로 보여 준다', async () => {
     await openApp(true, '/me');
     expect(await screen.findByText('친구찾기 · 소개팅')).toBeOnTheScreen();
+  });
+});
+
+describe('내 정보', () => {
+  const PREFERENCE = '/api/auth/v1/members/me/preference';
+
+  it('정한 조건 수를 보여 주고, 내 프로필·이상형·사진 관리로 간다', async () => {
+    reply('get', PREFERENCE, { ...EMPTY_PREFERENCE, minAge: 26, maxAge: 34, smoker: 'N' });
+    const press = await openApp(true, '/me');
+    await press.press(await screen.findByRole('button', { name: '내 이상형, 조건 2개' }));
+    await waitFor(() => expect(screen).toHavePathname('/preference'));
+    await act(() => router.dismissTo('/me'));
+    await press.press(await screen.findByRole('button', { name: '내 프로필' }));
+    await waitFor(() => expect(screen).toHavePathname('/profile-edit'));
+    await act(() => router.dismissTo('/me'));
+    await press.press(await screen.findByRole('button', { name: '사진 관리' }));
+    await waitFor(() => expect(screen).toHavePathname('/photos'));
+  });
+
+  it('이상형을 정하지 않았으면 정해 달라고 한다', async () => {
+    await openApp(true, '/me');
+    expect(await screen.findByText('정해 주세요')).toBeOnTheScreen();
+  });
+
+  it('친구찾기만 쓰는 회원에게는 이상형을 보여 주지 않는다', async () => {
+    reply('get', '/api/auth/v1/members/me/modes', NEW_MEMBER_MODES);
+    await openApp(true, '/me');
+    await screen.findByText('친구찾기');
+    expect(screen.getByRole('button', { name: '내 프로필' })).toBeOnTheScreen();
+    expect(screen.queryByText('내 이상형')).toBeNull();
   });
 });
 

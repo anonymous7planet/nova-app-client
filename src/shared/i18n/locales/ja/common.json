@@ -81,7 +81,9 @@
     "logoutAll": "すべての端末からログアウト",
     "logoutAllConfirmTitle": "すべての端末からログアウトしますか？",
     "logoutAllConfirmMessage": "この端末を含む、ログイン中のすべての端末からログアウトします。",
-    "managePhotos": "写真の管理"
+    "managePhotos": "写真の管理",
+    "profile": "マイプロフィール",
+    "profileDesc": "自分を紹介する情報"
   },
   "settings": {
     "title": "設定",

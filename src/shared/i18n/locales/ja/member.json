@@ -133,7 +133,11 @@
       "smoker": "喫煙",
       "drinker": "飲酒",
       "hasChildren": "子ども"
-    }
+    },
+    "mine": "理想のタイプ",
+    "mineDesc": "会いたい人",
+    "notSet": "設定してください",
+    "count": "条件{{count}}件"
   },
   "mode": {
     "title": "マイモード",
