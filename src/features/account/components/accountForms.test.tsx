@@ -1,14 +1,13 @@
-/** 계정 화면 폼: 비밀번호 변경, 탈퇴, 약관, 이용 서비스 */
+/** 계정 화면 폼: 비밀번호 변경, 탈퇴, 약관 */
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { useAuthStore } from '@/features/auth';
 import { tokenStore } from '@/shared/auth/tokenStore';
 import { tokenInfo } from '@/test/msw/fixtures';
 import { reply, replyError } from '@/test/msw/reply';
-import { FRIEND_MODE, MY_INFO } from '@/test/msw/samples';
+import { MY_INFO } from '@/test/msw/samples';
 import { renderWithProviders } from '@/test/render';
 import { AgreementSettings } from './AgreementSettings';
 import { PasswordChangeForm } from './PasswordChangeForm';
-import { ServiceModeForm } from './ServiceModeForm';
 import { WithdrawForm } from './WithdrawForm';
 
 const PASSWORD = '/api/auth/v1/members/me/password';
@@ -90,19 +89,5 @@ describe('AgreementSettings', () => {
     await waitFor(() =>
       expect(sent[0]?.body).toEqual({ isLocationAgreed: 'Y', isMarketingAgreed: 'Y' }),
     );
-  });
-});
-
-describe('ServiceModeForm', () => {
-  it('다른 서비스를 고르면 저장하고, 지금 서비스를 누르면 보내지 않는다', async () => {
-    const sent = reply('put', '/api/auth/v1/members/me/service-mode', {
-      ...FRIEND_MODE,
-      serviceMode: 'MATCH',
-    });
-    const { user } = await renderWithProviders(<ServiceModeForm info={FRIEND_MODE} />);
-    await user.press(screen.getByRole('radio', { name: '소개팅' }));
-    await user.press(screen.getByRole('radio', { name: '맞선' }));
-    expect(await screen.findByText('이용 서비스를 바꿨습니다.')).toBeOnTheScreen();
-    expect(sent.map(({ body }) => body)).toEqual([{ serviceMode: 'MATCH' }]);
   });
 });

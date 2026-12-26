@@ -1,10 +1,5 @@
 /** 테스트용 회원·대화·문의 데이터 (nova-api 응답 모양 그대로) */
-import type {
-  Approval,
-  Preference,
-  Sanctions,
-  ServiceModeInfo,
-} from '@/features/account/model/types';
+import type { Approval, Modes, Preference, Sanctions } from '@/features/account/model/types';
 import type { ChatMessage, ChatRoom } from '@/features/chat/model/types';
 import type { Displays } from '@/features/display/model/types';
 import type { MemberCard, MemberProfile } from '@/features/member/model/types';
@@ -121,11 +116,17 @@ export const MY_INFO: MyInfo = {
 };
 
 export const APPROVED: Approval = { approval: 'APPROVED', rejectedReason: null, rejectedAt: null };
-export const FRIEND_MODE: ServiceModeInfo = {
-  serviceMode: 'FRIEND',
-  selectable: ['FRIEND', 'MATCH'],
+/** 소개팅을 켜 둔 회원 */
+export const DATE_MODES: Modes = {
+  friendEnabled: true,
+  datingEnabled: true,
+  datingAvailable: true,
+  serviceMode: 'DATE',
+  selectable: ['DATE', 'MATCH'],
 };
-export const MATCH_MODE: ServiceModeInfo = { serviceMode: 'MATCH', selectable: ['MATCH'] };
+export const MATCH_MODES: Modes = { ...DATE_MODES, serviceMode: 'MATCH', selectable: ['MATCH'] };
+/** 새로 가입한 회원. 꺼져 있어도 `serviceMode` 는 온다 */
+export const NEW_MEMBER_MODES: Modes = { ...DATE_MODES, datingEnabled: false };
 export const NO_SANCTIONS: Sanctions = { currentPoints: 0, sanctions: [] };
 export const NO_DISPLAYS: Displays = { popups: [], banners: [] };
 

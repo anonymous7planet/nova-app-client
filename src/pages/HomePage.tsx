@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
-import { ApprovalGate, useSanctionAlert } from '@/features/account';
+import { ApprovalGate, useModes, useSanctionAlert } from '@/features/account';
 import { useAuthStore } from '@/features/auth';
 import { DisplayBanners, DisplayPopups } from '@/features/display';
 import { RecommendationCard, useRecommendations } from '@/features/member';
@@ -41,10 +41,11 @@ function TodayMembers() {
   const router = useRouter();
   const recommendations = useRecommendations();
   const survey = useTodaySurvey();
+  const modes = useModes();
 
-  // 하루 중간에도 소개가 늘고 설문이 새로 열린다. 맞선 회원이 아니면 설문은 부르지 않는다
+  // 하루 중간에도 소개가 늘고 설문이 새로 열린다. 맞선을 켜 둔 회원이 아니면 설문은 부르지 않는다
   const refresh = () =>
-    Promise.all([recommendations.refetch(), survey.isEnabled && survey.refetch()]);
+    Promise.all([modes.refetch(), recommendations.refetch(), survey.isEnabled && survey.refetch()]);
   useOnReturn(() => void refresh());
 
   return (
@@ -57,9 +58,25 @@ function TodayMembers() {
         </Text>
         <Text className="text-sm text-muted-foreground">{t('home.subtitle')}</Text>
       </View>
-      <QueryView query={recommendations}>
+      {/* 모드를 알기 전에 빈 목록 안내가 잠깐 보이지 않게 기다린다. 확인에 실패하면 소개를 그대로 보여 준다 */}
+      <QueryView
+        query={modes.isPending ? { ...recommendations, data: undefined } : recommendations}
+      >
         {(members) =>
-          members.length === 0 ? (
+          modes.data?.datingEnabled === false ? (
+            <EmptyState
+              icon="heart-circle-outline"
+              message={t(modes.data.datingAvailable ? 'home.datingOff' : 'mode.DATING.unavailable')}
+              action={
+                <Button
+                  disabled={!modes.data.datingAvailable}
+                  onPress={() => router.push('/modes')}
+                >
+                  {t('home.turnOnDating')}
+                </Button>
+              }
+            />
+          ) : members.length === 0 ? (
             <EmptyState
               icon="planet-outline"
               message={t('home.empty')}

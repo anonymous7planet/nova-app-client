@@ -66,7 +66,7 @@ npm run web
 - `src/features`: 기능
   - `auth` 로그인, `signup` 회원가입, `recovery` 비밀번호 찾기
   - `profile` 내 정보·프로필 수정, `photo` 프로필 사진
-  - `account` 비밀번호·약관·탈퇴·이상형·이용 서비스·가입 승인·제재
+  - `account` 비밀번호·약관·탈퇴·이상형·내 모드(친구찾기, 소개팅/맞선)·가입 승인·제재
   - `member` 소개·친구·차단·신고, `chat` 채팅, `survey` 맞선 설문
   - `notification` 알림, `support` 고객센터·공지, `display` 팝업·배너, `settings` 화면 테마
 - `src/shared`: 공통 코드 (`api`, `auth`, `storage`, `ui`, `hooks`, `i18n`, `theme`, `utils`)
@@ -91,6 +91,12 @@ npm run web
 - 가입하면 바로 로그인되고, 홈을 거쳐 사진 등록 화면이 열립니다.
 - 가입 승인을 기다리는 회원에게는 소개·친구·채팅 대신 승인 상태를 보여 줍니다(`ApprovalGate`).
 - 본인인증은 아직 업체와 연결하지 않았습니다. 개발 중에는 임시 값으로 통과하지만, **배포용 앱에서는 가입할 수 없습니다.** 업체가 정해지면 `src/features/signup/api/identityVerification.ts`를 바꿉니다.
+
+### 내 모드
+
+- 친구찾기와 소개팅/맞선을 따로 켜고 끕니다(`/modes`). 둘 중 하나는 켜 두어야 합니다.
+- 새 회원은 친구찾기만 켜져 있습니다. 소개팅/맞선이 꺼져 있으면 홈에 소개 대신 켜기 안내가 보입니다.
+- `serviceMode`는 꺼져 있어도 값이 옵니다. 켜졌는지는 `datingEnabled`로 판단합니다.
 
 ### 새 대화와 알림
 

@@ -2,10 +2,11 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { signInWithResponse, useAuthStore } from '@/features/auth';
 import { myInfoKeys, type MyInfo } from '@/features/profile';
 import { toYesNo } from '@/shared/api/codes';
+import { refreshRelations } from '@/shared/api/queryKeys';
 import { tokenStore } from '@/shared/auth/tokenStore';
 import { accountApi } from '../api/accountApi';
 import type { PasswordChangeFormValues, WithdrawFormValues } from '../model/schema';
-import type { Preference, ServiceMode } from '../model/types';
+import type { MemberMode, ModeChangeRequest, Preference } from '../model/types';
 
 /** 비밀번호 변경. 서버가 새 토큰을 주므로 이 기기는 로그인이 이어진다 */
 export function useChangePassword() {
@@ -49,21 +50,28 @@ export function useWithdraw() {
 }
 
 export const accountKeys = {
-  serviceMode: ['account', 'service-mode'] as const,
+  modes: ['account', 'modes'] as const,
   preference: ['account', 'preference'] as const,
   approval: ['account', 'approval'] as const,
   sanctions: ['account', 'sanctions'] as const,
 };
 
-export function useServiceMode() {
-  return useQuery({ queryKey: accountKeys.serviceMode, queryFn: accountApi.getServiceMode });
+export function useModes() {
+  return useQuery({ queryKey: accountKeys.modes, queryFn: accountApi.getModes });
 }
 
-export function useUpdateServiceMode() {
+export function useChangeMode() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (mode: ServiceMode) => accountApi.updateServiceMode(mode),
-    onSuccess: (info) => queryClient.setQueryData(accountKeys.serviceMode, info),
+    mutationFn: ({ mode, ...request }: ModeChangeRequest & { mode: MemberMode }) =>
+      accountApi.changeMode(mode, request),
+    onSuccess: (modes) => {
+      queryClient.setQueryData(accountKeys.modes, modes);
+      // 켜거나 끄면 오늘의 소개가 바로 달라진다
+      void refreshRelations(queryClient);
+    },
+    // 생일이나 성별이 바뀌어 거절됐을 수 있다. 고를 수 있는 것을 다시 받는다
+    onError: () => queryClient.invalidateQueries({ queryKey: accountKeys.modes }),
   });
 }
 

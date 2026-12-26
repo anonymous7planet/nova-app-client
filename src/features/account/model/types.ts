@@ -22,13 +22,27 @@ export interface AgreementsUpdateRequest {
   isMarketingAgreed: YesNo;
 }
 
-/** 이용 서비스 (FRIEND 소개팅, MATCH 맞선). 앱이 모르는 값이 오면 코드 그대로 보여 준다 */
-export type ServiceMode = 'FRIEND' | 'MATCH';
+/** 소개팅/맞선 모드에서 쓰는 서비스 (DATE 소개팅, MATCH 맞선) */
+export type ServiceMode = 'DATE' | 'MATCH';
+/** 따로 켜고 끄는 모드 (FRIEND 친구찾기, DATING 소개팅/맞선) */
+export type MemberMode = 'FRIEND' | 'DATING';
 
-export interface ServiceModeInfo {
+/** 내 모드 (`MemberModeDto.ModesResponse`) */
+export interface Modes {
+  friendEnabled: boolean;
+  datingEnabled: boolean;
+  /** 소개팅/맞선을 켤 수 있는지. 성별이 남성·여성이 아니면 false */
+  datingAvailable: boolean;
+  /** 꺼져 있어도 값이 온다. 켜졌는지는 `datingEnabled` 로 판단한다 */
   serviceMode: ServiceMode;
-  /** 내 나이에 고를 수 있는 서비스. 하나뿐이면 바꿀 수 없다 */
+  /** 내 나이에 고를 수 있는 서비스 */
   selectable: ServiceMode[];
+}
+
+export interface ModeChangeRequest {
+  enabled: boolean;
+  /** 소개팅/맞선을 켤 때만. 켜진 채로 보내면 서비스만 바뀐다 */
+  serviceMode?: ServiceMode;
 }
 
 /** 가입 승인 상태 */

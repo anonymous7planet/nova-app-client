@@ -1,5 +1,5 @@
 /**
- * 내 계정 API: 비밀번호·약관·탈퇴 (`AccountController`), 이용 서비스, 이상형, 가입 승인, 제재
+ * 내 계정 API: 비밀번호·약관·탈퇴 (`AccountController`), 내 모드, 이상형, 가입 승인, 제재
  */
 import type { LoginResponse } from '@/features/auth';
 import type { Agreements } from '@/features/profile';
@@ -7,11 +7,12 @@ import { http } from '@/shared/api/http';
 import type {
   AgreementsUpdateRequest,
   Approval,
+  MemberMode,
+  ModeChangeRequest,
+  Modes,
   PasswordChangeRequest,
   Preference,
   Sanctions,
-  ServiceMode,
-  ServiceModeInfo,
   WithdrawRequest,
 } from '../model/types';
 
@@ -19,7 +20,7 @@ export const ACCOUNT_API = {
   PASSWORD: '/api/auth/v1/members/me/password',
   AGREEMENTS: '/api/auth/v1/members/me/agreements',
   WITHDRAW: '/api/auth/v1/members/me/withdraw',
-  SERVICE_MODE: '/api/auth/v1/members/me/service-mode',
+  MODES: '/api/auth/v1/members/me/modes',
   PREFERENCE: '/api/auth/v1/members/me/preference',
   APPROVAL: '/api/auth/v1/members/me/approval',
   SANCTIONS: '/api/auth/v1/members/me/sanctions',
@@ -42,9 +43,9 @@ export const accountApi = {
     http.put<Agreements, AgreementsUpdateRequest>(ACCOUNT_API.AGREEMENTS, request),
   withdraw: (request: WithdrawRequest) =>
     http.post<null, WithdrawRequest>(ACCOUNT_API.WITHDRAW, request),
-  getServiceMode: () => http.get<ServiceModeInfo>(ACCOUNT_API.SERVICE_MODE),
-  updateServiceMode: (serviceMode: ServiceMode) =>
-    http.put<ServiceModeInfo>(ACCOUNT_API.SERVICE_MODE, { serviceMode }),
+  getModes: () => http.get<Modes>(ACCOUNT_API.MODES),
+  changeMode: (mode: MemberMode, request: ModeChangeRequest) =>
+    http.put<Modes, ModeChangeRequest>(`${ACCOUNT_API.MODES}/${mode}`, request),
   getPreference: () => http.get<Preference>(ACCOUNT_API.PREFERENCE),
   /** 전체 교체. 보내지 않은 조건은 "상관없음" 이 된다 */
   updatePreference: (preference: Preference) =>

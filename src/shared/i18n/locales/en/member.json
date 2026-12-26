@@ -3,7 +3,9 @@
     "title": "Today's introductions",
     "subtitle": "We introduce people who may suit you every day.",
     "empty": "No introductions today. Please check again tomorrow.",
-    "openPreference": "Set my preferences"
+    "openPreference": "Set my preferences",
+    "datingOff": "Dating / Matchmaking is off. Turn it on to meet someone new every day.",
+    "turnOnDating": "Turn on Dating / Matchmaking"
   },
   "card": {
     "open": "View profile of {{nickname}}, {{age}}",
@@ -133,9 +135,32 @@
       "hasChildren": "Has children"
     }
   },
-  "serviceMode": {
-    "title": "Service",
+  "mode": {
+    "title": "My modes",
+    "saved": "Your modes were updated.",
+    "choose": "Choose the kind of meeting you want.",
     "FRIEND": {
+      "name": "Find friends",
+      "desc": "Find friends to spend time with."
+    },
+    "DATING": {
+      "name": "Dating / Matchmaking",
+      "desc": "Get introduced to someone every day.",
+      "only": "Get introduced to someone every day. Only {{service}} is available at your age.",
+      "unavailable": "Dating / Matchmaking is only available to members registered as male or female."
+    },
+    "keepOne": {
+      "title": "Keep at least one mode on",
+      "message": "Turn on the other mode first, then turn this one off."
+    },
+    "offConfirm": {
+      "title": "Turn off {{mode}}?",
+      "message": "Only new introductions stop. Your friends and chats stay.",
+      "confirm": "Turn off"
+    }
+  },
+  "serviceMode": {
+    "DATE": {
       "name": "Dating",
       "desc": "Meet casually and start as friends."
     },
@@ -143,8 +168,7 @@
       "name": "Matchmaking",
       "desc": "Serious meetings with marriage in mind."
     },
-    "notice": "You are only introduced to members using the same service.",
-    "saved": "Service changed."
+    "notice": "Dating members are introduced to Dating members, and Matchmaking members to Matchmaking members."
   },
   "approval": {
     "title": "Sign-up approval",
