@@ -1,7 +1,7 @@
 /**
  * 채팅방 하나의 대화: 처음 받기, 지난 대화 더 받기, 새 대화 확인, 보내기, 읽음 처리
  *
- * - 서버가 밀어 주는 방식(웹소켓)이 없어, 화면이 보이는 동안 3초마다 새 대화를 물어본다.
+ * - 새 대화는 채팅 신호가 오면 확인한다(`useChatSignals`). 연결이 끊겨 있으면 화면이 보이는 동안 3초마다 물어본다.
  * - 대화는 조회 캐시 한 곳에 모으고, 새로 받은 것만 합친다.
  */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -16,14 +16,17 @@ import {
   lastMessageId,
   type Conversation,
 } from '../model/conversation';
+import { CONNECTED_POLL_MS, useChatConnection } from '../model/chatConnection';
 import type { ChatMessage } from '../model/types';
 import { CHAT_ROOMS_KEY } from './useChatRooms';
 
-/** 새 대화를 확인하는 간격 (nova-api 안내 값) */
-export const POLL_INTERVAL_MS = 3000;
+export const CHAT_POLL_KEY = ['chat-poll'] as const;
+/** 신호 연결이 끊겨 있을 때 새 대화를 확인하는 간격 (nova-api 안내 값) */
+const POLL_INTERVAL_MS = 3000;
 
 export function useConversation(roomId: number, isActive: boolean) {
   const queryClient = useQueryClient();
+  const isConnected = useChatConnection((s) => s.isConnected);
   const key = ['chat-messages', roomId] as const;
   const update = (change: (conversation: Conversation) => Conversation) =>
     queryClient.setQueryData<Conversation>(key, (current) => current && change(current));
@@ -41,7 +44,7 @@ export function useConversation(roomId: number, isActive: boolean) {
   });
 
   const poll = useQuery({
-    queryKey: ['chat-poll', roomId],
+    queryKey: [...CHAT_POLL_KEY, roomId],
     queryFn: async () => {
       let hasMore = true;
       while (hasMore) {
@@ -55,7 +58,7 @@ export function useConversation(roomId: number, isActive: boolean) {
       return Date.now();
     },
     enabled: isActive && conversation.isSuccess,
-    refetchInterval: POLL_INTERVAL_MS,
+    refetchInterval: isConnected ? CONNECTED_POLL_MS : POLL_INTERVAL_MS,
     staleTime: 0,
     gcTime: 0,
     retry: false,

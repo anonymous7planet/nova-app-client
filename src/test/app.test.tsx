@@ -1,12 +1,17 @@
 /** 앱 전체 흐름: 로그인 상태에 따라 열리는 화면이 바뀌는지, 화면끼리 이어지는지 검사한다 */
 import { act, screen, userEvent, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
+import { http, HttpResponse } from 'msw';
+import { AppState } from 'react-native';
 import { useAuthStore } from '@/features/auth';
 import { tokenStore } from '@/shared/auth/tokenStore';
 import { eventBus } from '@/shared/lib/eventBus';
-import { tokenInfo } from './msw/fixtures';
+import { FakeWebSocket } from './fakeWebSocket';
+import { ok, tokenInfo } from './msw/fixtures';
+import { API } from './msw/handlers';
 import { reply } from './msw/reply';
-import { HARIN, JIWOO, MATCH_MODE, onePage, TODAY_SURVEY } from './msw/samples';
+import { chatMessage, HARIN, JIWOO, MATCH_MODE, onePage, TODAY_SURVEY } from './msw/samples';
+import { server } from './msw/server';
 import { renderApp } from './renderApp';
 
 const user = { email: 'user@nova.com', name: '홍길동', gender: 'M' } as const;
@@ -192,6 +197,83 @@ describe('소개 새로 받기', () => {
     const before = calls.length;
     await act(() => router.dismissTo('/'));
     await waitFor(() => expect(calls.length).toBeGreaterThan(before));
+  });
+});
+
+describe('채팅 신호', () => {
+  const ROOMS = '/api/auth/v1/chat-rooms';
+
+  const openSocket = async () => {
+    await waitFor(() => expect(FakeWebSocket.instances).toHaveLength(1));
+    await act(() => FakeWebSocket.last.serverOpens());
+  };
+
+  it('보고 있는 방의 신호면 새 대화를 이어 받아 한 번만 보여 준다', async () => {
+    let hasNew = false;
+    const after: string[] = [];
+    server.use(
+      http.get(API(`${ROOMS}/:roomId/messages`), ({ request }) => {
+        const value = new URL(request.url).searchParams.get('after');
+        if (value) after.push(value);
+        const messages = value ? (hasNew ? [chatMessage(13)] : []) : [chatMessage(12)];
+        return HttpResponse.json(
+          ok({ messages, hasMore: false, partnerReadMessageId: 0, sendable: true }),
+        );
+      }),
+    );
+    await openApp(true, '/chats/7');
+    await screen.findByText('대화 12');
+    await openSocket();
+    await waitFor(() => expect(after.length).toBeGreaterThan(0));
+    hasNew = true;
+    await act(() => FakeWebSocket.last.serverSends({ type: 'NEW_MESSAGE', roomId: 7 }));
+    expect(await screen.findByText('대화 13', {}, { timeout: 2_000 })).toBeOnTheScreen();
+    await act(() => FakeWebSocket.last.serverSends({ type: 'READ', roomId: 7 }));
+    await waitFor(() => expect(after.at(-1)).toBe('13'));
+    expect(screen.getAllByText('대화 13')).toHaveLength(1);
+  });
+
+  it('보고 있지 않은 방의 신호면 채팅방 목록을 다시 받는다', async () => {
+    const calls = reply('get', ROOMS, []);
+    await openApp(true);
+    await screen.findByText('오늘의 소개');
+    await openSocket();
+    await waitFor(() => expect(calls.length).toBeGreaterThan(1));
+    const before = calls.length;
+    await act(() => FakeWebSocket.last.serverSends({ type: 'NEW_MESSAGE', roomId: 99 }));
+    await waitFor(() => expect(calls.length).toBe(before + 1));
+  });
+
+  it('앱이 뒤로 가면 끊고, 돌아오면 다시 연결하고, 로그아웃되면 끊는다', async () => {
+    // 테스트 환경의 AppState 는 가짜라, 등록된 함수를 직접 부른다
+    const listeners = jest.mocked(AppState.addEventListener);
+    listeners.mockClear();
+    await openApp(true);
+    await screen.findByText('오늘의 소개');
+    await openSocket();
+    const change = (state: 'active' | 'background') =>
+      act(() =>
+        listeners.mock.calls.forEach(([type, listener]) => type === 'change' && listener(state)),
+      );
+    const first = FakeWebSocket.last;
+    await change('background');
+    expect(first.close).toHaveBeenCalledTimes(1);
+    await change('active');
+    await waitFor(() => expect(FakeWebSocket.instances).toHaveLength(2));
+    await act(() => FakeWebSocket.last.serverOpens());
+    await act(() => eventBus.emit('auth:sessionExpired', {}));
+    expect(FakeWebSocket.last.close).toHaveBeenCalledTimes(1);
+  });
+
+  it('가입 승인 전이면 연결하지 않는다', async () => {
+    reply('get', '/api/auth/v1/members/me/approval', {
+      approval: 'WAITING',
+      rejectedReason: null,
+      rejectedAt: null,
+    });
+    await openApp(true);
+    await screen.findByText('가입을 확인하고 있어요');
+    expect(FakeWebSocket.instances).toHaveLength(0);
   });
 });
 
