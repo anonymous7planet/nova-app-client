@@ -19,7 +19,7 @@ export default function MemberPage() {
   const { userUuid } = useLocalSearchParams<{ userUuid: string }>();
   const profile = useMemberProfile(userUuid);
   const actions = useRelationActions();
-  const { data: rooms } = useChatRooms();
+  const { data: rooms } = useChatRooms('DATING');
   const nickname = profile.data?.summary.nickname ?? '';
 
   const openChat = () => {

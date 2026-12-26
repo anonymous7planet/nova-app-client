@@ -44,7 +44,6 @@ const GET_RESPONSES: Record<string, unknown> = {
   '/api/auth/v1/friends': [],
   '/api/auth/v1/friend-requests': [],
   '/api/auth/v1/blocks': [],
-  '/api/auth/v1/chat-rooms': [JIWOO_ROOM],
   '/api/auth/v1/chat-rooms/:roomId/messages': {
     messages: [chatMessage(11), chatMessage(12)],
     hasMore: false,
@@ -62,6 +61,12 @@ const GET_RESPONSES: Record<string, unknown> = {
 export const handlers = [
   ...Object.entries(GET_RESPONSES).map(([path, data]) =>
     http.get(API(path), () => HttpResponse.json(ok(data))),
+  ),
+  // 친구찾기 대화는 아직 없다
+  http.get(API('/api/auth/v1/chat-rooms'), ({ request }) =>
+    HttpResponse.json(
+      ok(new URL(request.url).searchParams.get('mode') === 'FRIEND' ? [] : [JIWOO_ROOM]),
+    ),
   ),
   http.post(API('/api/auth/v1/chat-rooms/:roomId/read'), () => HttpResponse.json(ok(null))),
   http.post(API('/api/auth/v1/notifications/read'), () => HttpResponse.json(ok(null))),

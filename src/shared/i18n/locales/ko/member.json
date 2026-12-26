@@ -59,7 +59,8 @@
       "title": "{{nickname}}님과 친구를 끊을까요?",
       "message": "서로 대화를 보낼 수 없고, 다시 친구를 요청할 수 없습니다.",
       "confirm": "친구 끊기"
-    }
+    },
+    "emptyFriend": "모임에서 만난 친구가 여기에 보여요."
   },
   "block": {
     "title": "차단한 회원",
@@ -209,7 +210,8 @@
         "BLOOD_TYPE": "혈액형",
         "UNKNOWN": "그 밖의 항목"
       }
-    }
+    },
+    "hasNew": "새 소식 있음"
   },
   "serviceMode": {
     "DATE": {

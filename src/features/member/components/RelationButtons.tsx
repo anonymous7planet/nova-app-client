@@ -1,4 +1,4 @@
-/** 프로필 화면 아래 버튼. 나와의 관계에 따라 요청·취소·수락·대화로 바뀐다 */
+/** 소개받은 회원의 프로필 화면 아래 버튼. 소개팅/맞선에서 나와의 관계에 따라 요청·취소·수락·대화로 바뀐다 */
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/shared/ui/Button';
 import { Spinner } from '@/shared/ui/Spinner';
@@ -15,9 +15,9 @@ export interface RelationButtonsProps {
 export function RelationButtons({ userUuid, nickname, onChat }: RelationButtonsProps) {
   const { t } = useTranslation('member');
   const actions = useRelationActions();
-  const friends = useFriends();
-  const received = useFriendRequests('RECEIVED');
-  const sent = useFriendRequests('SENT');
+  const friends = useFriends('DATING');
+  const received = useFriendRequests('DATING', 'RECEIVED');
+  const sent = useFriendRequests('DATING', 'SENT');
 
   // 관계를 모르는 동안 "친구 요청" 을 보여 주면 이미 보낸 사람이 또 누를 수 있다
   if ([friends, received, sent].some((query) => query.isPending)) return <Spinner />;

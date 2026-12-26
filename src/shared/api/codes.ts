@@ -36,3 +36,7 @@ export function toYesNo(value: boolean): YesNo {
 export function fromYesNo(value: string | null | undefined): boolean {
   return value === YesNoCode.YES.code;
 }
+
+/** 따로 켜고 끄는 모드 (FRIEND 친구찾기, DATING 소개팅/맞선). 친구·채팅·알림이 모드마다 따로 있다 */
+export const MEMBER_MODES = ['FRIEND', 'DATING'] as const;
+export type MemberMode = (typeof MEMBER_MODES)[number];

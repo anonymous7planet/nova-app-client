@@ -10,7 +10,8 @@ import { MemberRow } from './MemberRow';
 
 export interface RequestListProps {
   requests: readonly FriendRequest[];
-  onOpenMember: (userUuid: string) => void;
+  /** 없으면 프로필을 열 수 없다 (친구찾기) */
+  onOpenMember?: (userUuid: string) => void;
 }
 
 /** 받은 친구 요청: 수락·거절 */
@@ -22,9 +23,13 @@ export function ReceivedRequests({ requests, onOpenMember }: RequestListProps) {
   if (requests.length === 0) {
     return <EmptyState icon="mail-open-outline" message={t('friend.emptyReceived')} />;
   }
-  return requests.map(({ requestId, member, expiresAt }) => (
+  return requests.map(({ requestId, mode, member, expiresAt }) => (
     <Card key={requestId} className="p-4">
-      <MemberRow member={member} onPress={() => onOpenMember(member.userUuid)} />
+      <MemberRow
+        member={member}
+        isAgeHidden={mode === 'FRIEND'}
+        onPress={onOpenMember && (() => onOpenMember(member.userUuid))}
+      />
       <Text className="mb-3 text-xs text-muted-foreground">
         {t('friend.expiresAt', { date: format.dateTime(expiresAt) })}
       </Text>

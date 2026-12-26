@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, Text, View } from 'react-native';
+import { selectMode } from '@/features/mode';
 import { useFormatter } from '@/shared/hooks/useFormatter';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { Icon } from '@/shared/ui/Icon';
@@ -46,10 +47,16 @@ function NotificationRow({ notification }: { notification: AppNotification }) {
   const kind = notificationKind(notification);
   if (!kind) return null;
 
+  const open = () => {
+    // 친구·채팅 화면이 이 알림의 모드로 열리게 한다
+    if (notification.mode) selectMode(notification.mode);
+    router.push(kind.href(notification));
+  };
+
   return (
     <Pressable
       accessibilityRole="button"
-      onPress={() => router.push(kind.href(notification))}
+      onPress={open}
       className={cn(
         'min-h-20 flex-row items-center gap-3 border-b border-border px-4 py-3 active:bg-muted',
         !notification.read && 'bg-primary/5',

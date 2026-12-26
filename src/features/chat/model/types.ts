@@ -1,5 +1,6 @@
 /** 채팅 타입 (nova-api `ChatDto`) */
 import type { MemberCard } from '@/features/member';
+import type { MemberMode } from '@/shared/api/codes';
 
 export interface ChatMessage {
   /** 클수록 나중 대화 */
@@ -13,7 +14,9 @@ export interface ChatMessage {
 }
 
 export interface ChatRoom {
+  /** 같은 회원과 모드마다 방이 따로 있어, 방은 회원이 아니라 이 번호로 구분한다 */
   roomId: number;
+  mode: MemberMode;
   member: MemberCard;
   lastMessage: ChatMessage | null;
   lastActiveAt: string;

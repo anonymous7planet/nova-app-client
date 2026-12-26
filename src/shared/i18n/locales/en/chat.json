@@ -7,7 +7,8 @@
     "gone": "This chat is no longer available.",
     "backToList": "Back to chats",
     "notSendable": "You are no longer friends, so you cannot send messages. Past messages are still visible.",
-    "openProfile": "View profile"
+    "openProfile": "View profile",
+    "emptyFriend": "Chats with friends you meet at gatherings will appear here."
   },
   "message": {
     "read": "Read",

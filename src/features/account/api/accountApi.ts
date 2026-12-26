@@ -3,12 +3,12 @@
  */
 import type { LoginResponse } from '@/features/auth';
 import type { Agreements } from '@/features/profile';
+import type { MemberMode } from '@/shared/api/codes';
 import { http } from '@/shared/api/http';
 import type { toPreferencePatch } from '../model/preference';
 import type {
   AgreementsUpdateRequest,
   Approval,
-  MemberMode,
   ModeChangeRequest,
   Modes,
   PasswordChangeRequest,

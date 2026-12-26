@@ -59,7 +59,8 @@
       "title": "Remove {{nickname}} from friends?",
       "message": "You can no longer message each other or send another request.",
       "confirm": "Remove friend"
-    }
+    },
+    "emptyFriend": "Friends you meet at gatherings will appear here."
   },
   "block": {
     "title": "Blocked members",
@@ -209,7 +210,8 @@
         "BLOOD_TYPE": "Blood type",
         "UNKNOWN": "Other items"
       }
-    }
+    },
+    "hasNew": "New activity"
   },
   "serviceMode": {
     "DATE": {

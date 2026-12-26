@@ -1,5 +1,6 @@
 /** 친구 요청·취소·끊기·차단처럼 되돌리기 어려운 동작을 확인 창과 함께 묶는다 */
 import { useTranslation } from 'react-i18next';
+import type { MemberMode } from '@/shared/api/codes';
 import { dialog } from '@/shared/ui/dialog/dialogStore';
 import { toast } from '@/shared/ui/toast/toastStore';
 import {
@@ -42,8 +43,8 @@ export function useRelationActions() {
     cancel: async (requestId: number, nickname: string) => {
       if (await confirm('friend.cancelConfirm', nickname)) cancel.mutate(requestId);
     },
-    remove: async (userUuid: string, nickname: string) => {
-      if (await confirm('friend.removeConfirm', nickname)) remove.mutate(userUuid);
+    remove: async (userUuid: string, nickname: string, mode: MemberMode) => {
+      if (await confirm('friend.removeConfirm', nickname)) remove.mutate({ userUuid, mode });
     },
     /** 차단했으면 `onBlocked` 를 부른다 (더 볼 수 없는 화면을 닫을 때 쓴다) */
     block: async (userUuid: string, nickname: string, onBlocked?: () => void) => {

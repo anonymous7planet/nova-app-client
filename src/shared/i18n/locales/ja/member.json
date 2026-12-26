@@ -59,7 +59,8 @@
       "title": "{{nickname}}さんとの友だちを解除しますか？",
       "message": "お互いにメッセージを送れなくなり、再申請もできません。",
       "confirm": "解除する"
-    }
+    },
+    "emptyFriend": "集まりで出会った友だちがここに表示されます。"
   },
   "block": {
     "title": "ブロックした会員",
@@ -209,7 +210,8 @@
         "BLOOD_TYPE": "血液型",
         "UNKNOWN": "その他の項目"
       }
-    }
+    },
+    "hasNew": "新着あり"
   },
   "serviceMode": {
     "DATE": {

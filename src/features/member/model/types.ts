@@ -1,5 +1,7 @@
 /** 다른 회원: 소개·친구·차단·신고 타입 (nova-api `RecommendationDto`, `FriendDto`, `BlockDto`, `ReportDto`) */
 
+import type { MemberMode } from '@/shared/api/codes';
+
 export interface MemberImage {
   imageId: number;
   url: string;
@@ -28,6 +30,7 @@ export interface MemberProfile {
 }
 
 export interface Friend {
+  mode: MemberMode;
   member: MemberCard;
   friendsSince: string;
 }
@@ -38,6 +41,7 @@ export type FriendRequestStatus = 'PENDING' | 'ACCEPTED' | 'ENDED';
 
 export interface FriendRequest {
   requestId: number;
+  mode: MemberMode;
   member: MemberCard;
   status: FriendRequestStatus;
   requestedAt: string;
