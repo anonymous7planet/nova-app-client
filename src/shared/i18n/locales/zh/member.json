@@ -73,7 +73,7 @@
     "done": "已屏蔽 {{nickname}}。",
     "confirm": {
       "title": "屏蔽 {{nickname}} 吗？",
-      "message": "双方不再互相推荐，好友关系和聊天室也会消失。",
+      "message": "两种模式的好友关系和聊天都会结束。双方不再互相推荐。",
       "confirm": "屏蔽"
     }
   },
@@ -97,7 +97,7 @@
     "submit": "举报",
     "done": "举报已受理。",
     "confirmTitle": "确认举报吗？",
-    "confirmMessage": "举报无法撤销，您将不再看到该会员。",
+    "confirmMessage": "两种模式的好友关系和聊天都会结束。举报后无法撤销。",
     "error": {
       "files": "请至少上传一个证据文件。",
       "description": "选择其他原因时请填写说明。"

@@ -6,6 +6,7 @@ import { useAuthStore } from '@/features/auth';
 import { selectMode } from '@/features/mode';
 import type { MemberMode } from '@/shared/api/codes';
 import { tokenStore } from '@/shared/auth/tokenStore';
+import { pickImages } from '@/shared/files';
 import { ok, tokenInfo } from './msw/fixtures';
 import { API } from './msw/handlers';
 import { reply, replyError } from './msw/reply';
@@ -20,6 +21,11 @@ import {
 } from './msw/samples';
 import { server } from './msw/server';
 import { renderApp } from './renderApp';
+
+jest.mock('@/shared/files', () => ({
+  ...jest.requireActual<object>('@/shared/files'),
+  pickImages: jest.fn(),
+}));
 
 const MODES = '/api/auth/v1/members/me/modes';
 const FRIENDS = '/api/auth/v1/friends';
@@ -136,12 +142,61 @@ describe('모드별 친구·채팅', () => {
   it.each([
     ['친구찾기', 20, '하린', 0],
     ['소개팅/맞선', 7, '지우', 1],
-  ])('%s 채팅방의 이름을 찾고, 프로필 버튼은 소개팅/맞선에만 있다', async (_, id, name, count) => {
+  ])(
+    '%s 채팅방의 이름을 찾고, 프로필 보기는 소개팅/맞선 메뉴에만 있다',
+    async (_, id, name, count) => {
+      replyByMode(ROOMS, { DATING: [JIWOO_ROOM], FRIEND: [HARIN_ROOM] });
+      const user = await openApp(`/chats/${id}`);
+      // 상단 제목은 글자가 아니라 네이티브 헤더의 속성으로 들어간다
+      await waitFor(() => expect(JSON.stringify(screen.toJSON())).toContain(`"title":"${name}"`));
+      await user.press(await screen.findByRole('button', { name: '더보기' }));
+      expect(await screen.findByRole('button', { name: '신고하기' })).toBeOnTheScreen();
+      expect(screen.queryAllByRole('button', { name: '프로필 보기' })).toHaveLength(count);
+    },
+  );
+});
+
+describe('채팅방 메뉴', () => {
+  const openMenu = async (roomId: number) => {
     replyByMode(ROOMS, { DATING: [JIWOO_ROOM], FRIEND: [HARIN_ROOM] });
-    await openApp(`/chats/${id}`);
-    // 상단 제목은 글자가 아니라 네이티브 헤더의 속성으로 들어간다
-    await waitFor(() => expect(JSON.stringify(screen.toJSON())).toContain(`"title":"${name}"`));
-    expect(screen.queryAllByRole('button', { name: '프로필 보기' })).toHaveLength(count);
+    const user = await openApp(`/chats/${roomId}`);
+    await user.press(await screen.findByRole('button', { name: '더보기' }));
+    return user;
+  };
+
+  it('친구찾기 친구를 확인한 뒤 차단하고 채팅 목록으로 간다', async () => {
+    const sent = reply('post', '/api/auth/v1/blocks', null);
+    const user = await openMenu(20);
+    await user.press(await screen.findByRole('button', { name: '차단하기' }));
+    expect(await screen.findByText(/두 모드의 친구와 대화가 모두 끝나요/)).toBeOnTheScreen();
+    expect(sent).toHaveLength(0);
+    await user.press(screen.getByRole('button', { name: '차단하기' }));
+    await waitFor(() => expect(sent[0]?.body).toEqual({ userUuid: HARIN.userUuid }));
+    await waitFor(() => expect(screen).toHavePathname('/chats'));
+  });
+
+  it('신고를 마치면 채팅 목록으로 간다', async () => {
+    const sent = reply('post', '/api/auth/v1/reports', null);
+    jest.mocked(pickImages).mockResolvedValue([
+      {
+        uri: 'file:///a.jpg',
+        name: 'a.jpg',
+        type: 'image/jpeg',
+        size: 3,
+        file: new File(['abc'], 'a.jpg', { type: 'image/jpeg' }),
+      },
+    ]);
+    const user = await openMenu(20);
+    await user.press(await screen.findByRole('button', { name: '신고하기' }));
+    await user.press(await screen.findByRole('button', { name: '신고 사유' }));
+    await user.press(await screen.findByRole('radio', { name: '협박' }));
+    await user.press(screen.getByRole('button', { name: '사진 추가' }));
+    await user.press(screen.getAllByRole('button', { name: '신고하기' }).at(-1)!);
+    expect(await screen.findByText(/두 모드의 친구와 대화가 모두 끝나요/)).toBeOnTheScreen();
+    await user.press(screen.getAllByRole('button', { name: '신고하기' }).at(-1)!);
+    await waitFor(() => expect(screen).toHavePathname('/chats'));
+    const form = sent[0]?.body as FormData;
+    expect(form.get('reportedUserUuid')).toBe(HARIN.userUuid);
   });
 });
 

@@ -73,7 +73,7 @@
     "done": "{{nickname}} is blocked.",
     "confirm": {
       "title": "Block {{nickname}}?",
-      "message": "You will no longer be introduced, and your friendship and chat will disappear.",
+      "message": "Friendships and chats in both modes will end. You will no longer be introduced to each other.",
       "confirm": "Block"
     }
   },
@@ -97,7 +97,7 @@
     "submit": "Report",
     "done": "Your report has been received.",
     "confirmTitle": "Submit this report?",
-    "confirmMessage": "It cannot be withdrawn, and you will no longer see this member.",
+    "confirmMessage": "Friendships and chats in both modes will end. A report cannot be withdrawn.",
     "error": {
       "files": "Attach at least one file.",
       "description": "Please describe the reason."
