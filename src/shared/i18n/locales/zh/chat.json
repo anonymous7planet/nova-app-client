@@ -8,7 +8,8 @@
     "backToList": "返回聊天列表",
     "notSendable": "你们已不是好友，无法发送消息，但可以查看以往记录。",
     "openProfile": "查看资料",
-    "emptyFriend": "与聚会中认识的朋友的聊天会显示在这里。"
+    "emptyFriend": "与聚会中认识的朋友的聊天会显示在这里。",
+    "menu": "更多"
   },
   "message": {
     "read": "已读",

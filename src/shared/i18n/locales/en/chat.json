@@ -8,7 +8,8 @@
     "backToList": "Back to chats",
     "notSendable": "You are no longer friends, so you cannot send messages. Past messages are still visible.",
     "openProfile": "View profile",
-    "emptyFriend": "Chats with friends you meet at gatherings will appear here."
+    "emptyFriend": "Chats with friends you meet at gatherings will appear here.",
+    "menu": "More"
   },
   "message": {
     "read": "Read",
