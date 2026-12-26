@@ -133,7 +133,11 @@
       "smoker": "吸烟",
       "drinker": "饮酒",
       "hasChildren": "子女"
-    }
+    },
+    "mine": "我的理想型",
+    "mineDesc": "想认识的人",
+    "notSet": "请设置",
+    "count": "{{count}}个条件"
   },
   "mode": {
     "title": "我的模式",

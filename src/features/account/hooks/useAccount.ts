@@ -5,6 +5,7 @@ import { toYesNo } from '@/shared/api/codes';
 import { refreshRelations } from '@/shared/api/queryKeys';
 import { tokenStore } from '@/shared/auth/tokenStore';
 import { accountApi } from '../api/accountApi';
+import { countPreference } from '../model/preference';
 import type { PasswordChangeFormValues, WithdrawFormValues } from '../model/schema';
 import type { MemberMode, ModeChangeRequest, Preference } from '../model/types';
 
@@ -52,6 +53,7 @@ export function useWithdraw() {
 export const accountKeys = {
   modes: ['account', 'modes'] as const,
   preference: ['account', 'preference'] as const,
+  preferenceCount: ['account', 'preference-count'] as const,
   approval: ['account', 'approval'] as const,
   sanctions: ['account', 'sanctions'] as const,
 };
@@ -85,11 +87,25 @@ export function usePreference() {
   });
 }
 
+/** 정해 둔 이상형 조건의 수. 수정 폼의 처음 값과 섞이지 않게 따로 받는다 */
+export function usePreferenceCount() {
+  return useQuery({
+    queryKey: accountKeys.preferenceCount,
+    queryFn: accountApi.getPreference,
+    select: countPreference,
+    // 메뉴의 부가 정보라 실패해도 오류창을 띄우지 않는다
+    meta: { skipGlobalErrorHandler: true },
+  });
+}
+
 export function useUpdatePreference() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (preference: Preference) => accountApi.updatePreference(preference),
-    onSuccess: (saved) => queryClient.setQueryData(accountKeys.preference, saved),
+    onSuccess: (saved) => {
+      queryClient.setQueryData(accountKeys.preference, saved);
+      queryClient.setQueryData(accountKeys.preferenceCount, saved);
+    },
     meta: { skipGlobalErrorHandler: true },
   });
 }

@@ -81,7 +81,9 @@
     "logoutAll": "Log out of all devices",
     "logoutAllConfirmTitle": "Log out of all devices?",
     "logoutAllConfirmMessage": "You will be logged out on every device, including this one.",
-    "managePhotos": "Manage photos"
+    "managePhotos": "Manage photos",
+    "profile": "My profile",
+    "profileDesc": "How you introduce yourself"
   },
   "settings": {
     "title": "Settings",

@@ -133,7 +133,11 @@
       "smoker": "Smoker",
       "drinker": "Drinker",
       "hasChildren": "Has children"
-    }
+    },
+    "mine": "My preferences",
+    "mineDesc": "Who you want to meet",
+    "notSet": "Not set yet",
+    "count": "Conditions: {{count}}"
   },
   "mode": {
     "title": "My modes",
