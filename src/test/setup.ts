@@ -11,6 +11,8 @@ import i18n from '@/shared/i18n';
 import { eventBus } from '@/shared/lib/eventBus';
 import { useDialogStore } from '@/shared/ui/dialog/dialogStore';
 import { useToastStore } from '@/shared/ui/toast/toastStore';
+import { useChatConnection } from '@/features/chat/model/chatConnection';
+import { FakeWebSocket } from './fakeWebSocket';
 import { mockKeyValues, mockSecureValues } from './mockStorage';
 import { server } from './msw/server';
 
@@ -61,10 +63,17 @@ beforeAll(async () => {
   await i18n.changeLanguage('ko');
 });
 
+// MSW 가 웹소켓을 바꿔 놓은 뒤에 넣는다
+beforeEach(() => {
+  FakeWebSocket.instances = [];
+  Object.assign(globalThis, { WebSocket: FakeWebSocket });
+});
+
 afterEach(async () => {
   server.resetHandlers();
   tokenStore.clear();
   eventBus.clear();
+  useChatConnection.setState({ isConnected: false });
   useDialogStore.setState({ queue: [] });
   useToastStore.getState().toasts.forEach(({ id }) => useToastStore.getState().dismiss(id));
   mockKeyValues.clear();

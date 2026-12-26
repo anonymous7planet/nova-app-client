@@ -54,7 +54,7 @@ apiClient.interceptors.request.use(async (config) => {
   // 그대로 두면 axios 가 FormData 를 JSON 문자열로 바꿔 보내고, 지우면 네트워크 모듈이 multipart 경계(boundary)를 붙인다.
   if (config.data instanceof FormData) config.headers.delete('Content-Type');
   if (config.skipAuth) return config;
-  if (!tokenStore.getAccessToken() && tokenStore.getRefreshToken()) await refreshOrExpire();
+  if (!tokenStore.getAccessToken() && tokenStore.getRefreshToken()) await refreshSession();
   const token = tokenStore.getAccessToken();
   if (token) config.headers.set(HEADER.AUTHORIZATION, `Bearer ${token}`);
   return config;
@@ -74,7 +74,7 @@ apiClient.interceptors.response.use(undefined, async (rawError: AxiosError) => {
     // 만료 응답이 늦게 와서 그사이 다른 요청이 이미 새 토큰을 받았으면, 또 재발급하지 않고 새 토큰으로 다시 보낸다
     const isAlreadyRefreshed =
       config.headers.get(HEADER.AUTHORIZATION) !== `Bearer ${tokenStore.getAccessToken()}`;
-    if (!isAlreadyRefreshed) await refreshOrExpire();
+    if (!isAlreadyRefreshed) await refreshSession();
     config._retried = true;
     return apiClient.request(config);
   }
@@ -105,7 +105,7 @@ apiClient.interceptors.response.use(undefined, async (rawError: AxiosError) => {
 });
 
 /** 토큰을 재발급한다. 서버가 거절했을 때만 세션을 끝내고, 연결 문제면 로그인을 유지한 채 오류만 던진다 */
-async function refreshOrExpire(): Promise<void> {
+export async function refreshSession(): Promise<void> {
   try {
     await refreshTokens();
   } catch (refreshError) {

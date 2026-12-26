@@ -10,7 +10,7 @@ export interface Conversation {
   sendable: boolean;
 }
 
-/** 번호로 중복을 없애고 순서를 맞춘다. 보내기 응답과 3초 확인이 같은 대화를 함께 가져올 수 있다 */
+/** 번호로 중복을 없애고 순서를 맞춘다. 보내기 응답과 새 대화 확인이 같은 대화를 함께 가져올 수 있다 */
 function mergeMessages(current: ChatMessage[], incoming: readonly ChatMessage[]): ChatMessage[] {
   if (incoming.length === 0) return current;
   const byId = new Map([...current, ...incoming].map((message) => [message.messageId, message]));

@@ -20,6 +20,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuthBootstrap } from '@/features/auth';
 import { AppEventListener } from '@/providers/AppEventListener';
 import { AppProviders } from '@/providers/AppProviders';
+import { ChatSignalListener } from '@/providers/ChatSignalListener';
 import { startThemeSync, useThemeColors } from '@/shared/theme';
 import { PageLoading } from '@/shared/ui/PageLoading';
 
@@ -32,6 +33,7 @@ export default function RootLayout() {
     <AppProviders>
       <RootNavigator />
       <AppEventListener />
+      <ChatSignalListener />
     </AppProviders>
   );
 }
