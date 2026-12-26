@@ -7,6 +7,7 @@ import { Badge } from '@/shared/ui/Badge';
 import { Card } from '@/shared/ui/Card';
 import type { MemberProfile } from '../model/types';
 import { MatchScore } from './MatchScore';
+import { SimilarCategories } from './SimilarCategories';
 
 /** 화면 양쪽 여백 16씩을 뺀 폭. 넓은 화면에서는 `Screen` 의 최대 폭(512)에 맞춘다 */
 const usePhotoWidth = () => Math.min(useWindowDimensions().width, 512) - 32;
@@ -47,6 +48,7 @@ export function MemberProfileView({ profile }: { profile: MemberProfile }) {
         </Text>
         {summary.city && <Text className="text-base text-muted-foreground">{summary.city}</Text>}
         <MatchScore score={summary.score} />
+        <SimilarCategories categories={summary.similarCategories} />
       </View>
 
       {hobbies.length > 0 && (

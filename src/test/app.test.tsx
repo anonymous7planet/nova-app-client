@@ -1,11 +1,12 @@
 /** 앱 전체 흐름: 로그인 상태에 따라 열리는 화면이 바뀌는지, 화면끼리 이어지는지 검사한다 */
 import { act, screen, userEvent, waitFor } from '@testing-library/react-native';
+import { router } from 'expo-router';
 import { useAuthStore } from '@/features/auth';
 import { tokenStore } from '@/shared/auth/tokenStore';
 import { eventBus } from '@/shared/lib/eventBus';
 import { tokenInfo } from './msw/fixtures';
 import { reply } from './msw/reply';
-import { HARIN, JIWOO } from './msw/samples';
+import { HARIN, JIWOO, MATCH_MODE, onePage, TODAY_SURVEY } from './msw/samples';
 import { renderApp } from './renderApp';
 
 const user = { email: 'user@nova.com', name: '홍길동', gender: 'M' } as const;
@@ -138,6 +139,59 @@ describe('소개와 친구', () => {
     await press.press(await screen.findByRole('button', { name: '수락' }));
     expect(await screen.findByText(/친구가 되었습니다/)).toBeOnTheScreen();
     expect(accepted).toHaveLength(1);
+  });
+});
+
+describe('맞선 설문', () => {
+  const TODAY = '/api/auth/v1/surveys/today';
+
+  it('맞선 회원에게 한 번 열어 주고, 닫으면 홈 카드로 다시 연다', async () => {
+    reply('get', '/api/auth/v1/members/me/service-mode', MATCH_MODE);
+    reply('get', TODAY, TODAY_SURVEY);
+    const press = await openApp(true);
+    await press.press(await screen.findByRole('button', { name: '나중에 하기' }));
+    await waitFor(() => expect(screen).toHavePathname('/'));
+    await press.press(await screen.findByRole('button', { name: /오늘의 맞선 질문/ }));
+    await waitFor(() => expect(screen).toHavePathname('/survey'));
+  });
+
+  it('소개팅 회원이면 설문을 부르지 않는다', async () => {
+    const calls = reply('get', TODAY, TODAY_SURVEY);
+    await openApp(true, '/survey');
+    expect(await screen.findByText(/지금은 답할 질문이 없습니다/)).toBeOnTheScreen();
+    expect(calls).toHaveLength(0);
+  });
+
+  it('내 답변 화면을 연다', async () => {
+    reply('get', '/api/auth/v1/surveys/answers', onePage([]));
+    await openApp(true, '/survey-answers');
+    expect(await screen.findByText('아직 답한 질문이 없습니다.')).toBeOnTheScreen();
+  });
+});
+
+describe('소개 새로 받기', () => {
+  it('4명 이상도 모두 보여 주고, 생각이 비슷한 분류를 보여 준다', async () => {
+    const members = Array.from({ length: 5 }, (_, i) => ({
+      ...JIWOO,
+      userUuid: `uuid-${i}`,
+      nickname: `회원${i}`,
+      similarCategories: i === 0 ? ['MONEY', 'NEW_CATEGORY'] : [],
+    }));
+    reply('get', '/api/auth/v1/recommendations', members);
+    await openApp(true);
+    expect(await screen.findAllByRole('button', { name: /프로필 보기/ })).toHaveLength(5);
+    expect(screen.getAllByText('생각이 비슷해요')).toHaveLength(1);
+    expect(screen.getByText('돈')).toBeOnTheScreen();
+  });
+
+  it('홈으로 돌아오면 다시 받는다', async () => {
+    const calls = reply('get', '/api/auth/v1/recommendations', [JIWOO]);
+    const press = await openApp(true);
+    await press.press(await screen.findByRole('button', { name: '지우, 29세 프로필 보기' }));
+    await screen.findByText('주말이면 새로운 카페를 찾아다녀요.');
+    const before = calls.length;
+    await act(() => router.dismissTo('/'));
+    await waitFor(() => expect(calls.length).toBeGreaterThan(before));
   });
 });
 

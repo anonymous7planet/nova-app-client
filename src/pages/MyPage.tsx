@@ -44,6 +44,14 @@ export default function MyPage() {
       value: tMember(`serviceMode.${serviceMode.serviceMode}.name`),
     });
   }
+  // 맞선에서 소개팅으로 바꾼 회원도 지난 답변을 볼 수 있다
+  if (serviceMode?.selectable.includes('MATCH')) {
+    profileMenu.push({
+      icon: 'chatbubbles-outline',
+      label: tMember('survey.myAnswers'),
+      href: '/survey-answers',
+    });
+  }
   if (approval && approval.approval !== 'APPROVED') {
     profileMenu.push({
       icon: 'hourglass-outline',

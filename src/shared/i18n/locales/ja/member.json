@@ -9,7 +9,8 @@
     "open": "{{nickname}}、{{age}}歳のプロフィールを見る",
     "photo": "{{nickname}}の写真",
     "score": "相性",
-    "commonHobbies": "共通の趣味"
+    "commonHobbies": "共通の趣味",
+    "similarThoughts": "考え方が似ています"
   },
   "profile": {
     "title": "プロフィール",
@@ -184,5 +185,32 @@
     "alertTitle": "新しい制裁があります",
     "alertMessage": "理由と違反点数をご確認ください。",
     "alertOpen": "確認する"
+  },
+  "survey": {
+    "title": "今日の質問",
+    "invite": "質問{{count}}個に答えると、考え方の似た方を見つけやすくなります。",
+    "description": "選んだ答えは他の会員には表示されません。",
+    "later": "あとで",
+    "submit": "提出する",
+    "confirm": {
+      "title": "回答を提出しますか？",
+      "message": "提出すると変更できません。"
+    },
+    "done": "回答を提出しました。",
+    "empty": "今は答える質問がありません。新しい質問は毎日、韓国時間の午後1時に公開されます。",
+    "myAnswers": "自分の回答",
+    "noAnswers": "まだ答えた質問がありません。",
+    "category": {
+      "MARRIAGE": "結婚観",
+      "DATING": "恋愛",
+      "MONEY": "お金",
+      "FAMILY": "家族と子ども",
+      "CONFLICT": "けんかと話し合い",
+      "LIFESTYLE": "生活習慣",
+      "LEISURE": "余暇と趣味",
+      "WORK": "仕事と目標",
+      "PERSONALITY": "性格と気持ち",
+      "LIFE": "送りたい人生"
+    }
   }
 }

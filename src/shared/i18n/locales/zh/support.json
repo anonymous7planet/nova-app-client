@@ -10,7 +10,8 @@
       "SIGNUP_APPROVED": "您的注册已通过审核。",
       "SIGNUP_REJECTED": "您的注册未通过，请查看原因。",
       "SANCTIONED": "您受到了处罚，请查看详情。",
-      "INQUIRY_ANSWERED": "您的咨询已有回复。"
+      "INQUIRY_ANSWERED": "您的咨询已有回复。",
+      "NEW_RECOMMENDATION": "为您介绍了新会员 {{nickname}}。"
     }
   },
   "inquiry": {

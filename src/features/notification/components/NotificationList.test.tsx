@@ -46,6 +46,17 @@ describe('NotificationList', () => {
     expect(mockPush).toHaveBeenCalledWith('/inquiries/12');
   });
 
+  it('새 소개 알림을 누르면 소개된 회원의 프로필을 연다', async () => {
+    reply('get', LIST, {
+      notifications: [notification(5, 'NEW_RECOMMENDATION', { member: JIWOO })],
+      unreadCount: 0,
+      nextBefore: null,
+    });
+    const { user } = await renderWithProviders(<NotificationList />);
+    await user.press(await screen.findByText('새로운 회원 지우님이 소개됐어요.'));
+    expect(mockPush).toHaveBeenCalledWith('/members/uuid-jiwoo');
+  });
+
   it('nextBefore 로 지난 알림을 이어 받는다', async () => {
     server.use(
       http.get(API(LIST), ({ request }) => {

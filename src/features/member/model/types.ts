@@ -16,6 +16,8 @@ export interface MemberCard {
   commonHobbies: string[] | null;
   /** 잘 맞는 정도 (0~100). 확률이 아니다 */
   score: number | null;
+  /** 맞선 설문에서 생각이 비슷한 분류 코드 (최대 3개, 비슷한 것부터) */
+  similarCategories: string[] | null;
 }
 
 export interface MemberProfile {

@@ -5,7 +5,7 @@ export interface AppNotification {
   notificationId: number;
   /** 서버에 종류가 늘어날 수 있어 글자로 받는다 */
   type: string;
-  /** 친구 알림에만 있다 */
+  /** 친구·새 소개 알림에만 있다 */
   member: MemberCard | null;
   /** 친구 요청·채팅방·제재·문의 번호 */
   referenceId: number | null;

@@ -73,6 +73,11 @@ function RootNavigator() {
           <Stack.Screen name="photos" options={{ title: tAuth('photo.title') }} />
           <Stack.Screen name="preference" options={{ title: tMember('preference.title') }} />
           <Stack.Screen name="service-mode" options={{ title: tMember('serviceMode.title') }} />
+          <Stack.Screen
+            name="survey"
+            options={{ title: tMember('survey.title'), presentation: 'modal' }}
+          />
+          <Stack.Screen name="survey-answers" options={{ title: tMember('survey.myAnswers') }} />
           <Stack.Screen name="approval" options={{ title: tMember('approval.title') }} />
           <Stack.Screen name="sanctions" options={{ title: tMember('sanction.title') }} />
           <Stack.Screen name="blocks" options={{ title: tMember('block.title') }} />

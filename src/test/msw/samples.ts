@@ -11,6 +11,7 @@ import type { MemberCard, MemberProfile } from '@/features/member/model/types';
 import type { AppNotification } from '@/features/notification/model/types';
 import type { MyInfo } from '@/features/profile/model/types';
 import type { InquiryDetail, NoticeDetail } from '@/features/support/model/types';
+import type { SurveyQuestion, TodaySurvey } from '@/features/survey/model/types';
 
 export const JIWOO: MemberCard = {
   userUuid: 'uuid-jiwoo',
@@ -20,6 +21,7 @@ export const JIWOO: MemberCard = {
   mainImage: { imageId: 1, url: '/api/auth/v1/profile-images/1' },
   commonHobbies: ['TRAVEL', 'CAFE'],
   score: 87,
+  similarCategories: ['MONEY', 'FAMILY'],
 };
 export const HARIN: MemberCard = {
   userUuid: 'uuid-harin',
@@ -29,6 +31,7 @@ export const HARIN: MemberCard = {
   mainImage: null,
   commonHobbies: ['MOVIE'],
   score: 74,
+  similarCategories: [],
 };
 export const SEOJUN: MemberCard = {
   userUuid: 'uuid-seojun',
@@ -38,6 +41,7 @@ export const SEOJUN: MemberCard = {
   mainImage: null,
   commonHobbies: [],
   score: null,
+  similarCategories: [],
 };
 
 export const JIWOO_PROFILE: MemberProfile = {
@@ -121,6 +125,7 @@ export const FRIEND_MODE: ServiceModeInfo = {
   serviceMode: 'FRIEND',
   selectable: ['FRIEND', 'MATCH'],
 };
+export const MATCH_MODE: ServiceModeInfo = { serviceMode: 'MATCH', selectable: ['MATCH'] };
 export const NO_SANCTIONS: Sanctions = { currentPoints: 0, sanctions: [] };
 export const NO_DISPLAYS: Displays = { popups: [], banners: [] };
 
@@ -180,6 +185,30 @@ export const NOTICE: NoticeDetail = {
   pinned: true,
   publishAt: '2026-12-20 09:00:00',
   content: '12월 31일은 오후 3시까지 운영합니다.',
+};
+
+const surveyQuestion = (
+  questionId: number,
+  category: string,
+  question: string,
+  choices: string[],
+): SurveyQuestion => ({
+  questionId,
+  category,
+  question,
+  choices: choices.map((text, index) => ({ choiceNo: index + 1, text })),
+});
+export const TODAY_SURVEY: TodaySurvey = {
+  submitted: false,
+  nextOpensAt: '2026-12-25 13:00:00',
+  questions: [
+    surveyQuestion(1, 'LEISURE', '주말은 어떻게 보내고 싶나요?', ['집에서 쉬기', '밖에서 놀기']),
+    surveyQuestion(2, 'MONEY', '결혼하면 돈 관리는 어떻게 하고 싶나요?', [
+      '함께 관리하기',
+      '각자 관리하기',
+      '한 사람이 맡기',
+    ]),
+  ],
 };
 
 /** 한 페이지짜리 목록 응답 */

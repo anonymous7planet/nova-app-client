@@ -9,7 +9,8 @@
     "open": "查看 {{nickname}}（{{age}} 岁）的资料",
     "photo": "{{nickname}} 的照片",
     "score": "契合度",
-    "commonHobbies": "共同爱好"
+    "commonHobbies": "共同爱好",
+    "similarThoughts": "想法相近"
   },
   "profile": {
     "title": "个人资料",
@@ -184,5 +185,32 @@
     "alertTitle": "您有新的处罚",
     "alertMessage": "请查看原因和违规分数。",
     "alertOpen": "查看"
+  },
+  "survey": {
+    "title": "今日问题",
+    "invite": "回答 {{count}} 个问题，有助于找到想法相近的人。",
+    "description": "其他会员看不到您的答案。",
+    "later": "以后再说",
+    "submit": "提交",
+    "confirm": {
+      "title": "要提交答案吗？",
+      "message": "提交后无法修改。"
+    },
+    "done": "答案已提交。",
+    "empty": "现在没有要回答的问题。新问题每天韩国时间下午 1 点开放。",
+    "myAnswers": "我的问卷答案",
+    "noAnswers": "还没有回答过问题。",
+    "category": {
+      "MARRIAGE": "婚姻观",
+      "DATING": "恋爱",
+      "MONEY": "金钱",
+      "FAMILY": "家庭与子女",
+      "CONFLICT": "矛盾与沟通",
+      "LIFESTYLE": "生活习惯",
+      "LEISURE": "休闲与爱好",
+      "WORK": "工作与目标",
+      "PERSONALITY": "性格与内心",
+      "LIFE": "想过的生活"
+    }
   }
 }

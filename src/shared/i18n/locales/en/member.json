@@ -9,7 +9,8 @@
     "open": "View profile of {{nickname}}, {{age}}",
     "photo": "Photo of {{nickname}}",
     "score": "Compatibility",
-    "commonHobbies": "Shared interests"
+    "commonHobbies": "Shared interests",
+    "similarThoughts": "You think alike on"
   },
   "profile": {
     "title": "Profile",
@@ -184,5 +185,32 @@
     "alertTitle": "You have a new sanction",
     "alertMessage": "Please check the reason and points.",
     "alertOpen": "View"
+  },
+  "survey": {
+    "title": "Today's questions",
+    "invite": "Answer today's questions ({{count}}) to help us find people who think like you.",
+    "description": "Other members cannot see your answers.",
+    "later": "Later",
+    "submit": "Submit",
+    "confirm": {
+      "title": "Submit your answers?",
+      "message": "You cannot change them after submitting."
+    },
+    "done": "Your answers have been submitted.",
+    "empty": "There are no questions right now. New ones open every day at 1 PM Korea time.",
+    "myAnswers": "My survey answers",
+    "noAnswers": "You have not answered any questions yet.",
+    "category": {
+      "MARRIAGE": "Marriage",
+      "DATING": "Dating",
+      "MONEY": "Money",
+      "FAMILY": "Family and children",
+      "CONFLICT": "Conflict and communication",
+      "LIFESTYLE": "Lifestyle",
+      "LEISURE": "Leisure and hobbies",
+      "WORK": "Work and goals",
+      "PERSONALITY": "Personality and feelings",
+      "LIFE": "The life I want"
+    }
   }
 }
