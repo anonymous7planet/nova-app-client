@@ -109,8 +109,25 @@
   },
   "profile": {
     "title": "编辑资料",
-    "hint": "邮箱、姓名、手机、出生日期和性别不可修改。",
-    "saved": "资料已保存。"
+    "saved": "资料已保存。",
+    "group": {
+      "basic": "基本信息",
+      "hobby": "兴趣",
+      "introduction": "自我介绍",
+      "appearance": "外貌·性格",
+      "job": "职业·收入",
+      "lifestyle": "生活习惯",
+      "education": "学历",
+      "family": "婚姻·家庭",
+      "occupation": "职业",
+      "income": "年收入"
+    },
+    "empty": "尚未填写",
+    "missing": "还差{{count}}项",
+    "missingTotal": "{{service}}还需填写{{count}}项。全部填写后才能收到推荐。",
+    "forMatch": "使用相亲时需要",
+    "forDating": "开启约会/相亲时需要",
+    "fixed": "无法更改的信息"
   },
   "password": {
     "show": "显示密码"
@@ -154,5 +171,10 @@
     "addPhoto": "添加照片",
     "addFile": "添加文件",
     "hint": "{{count}}/{{max}} 个 · 每个不超过 10MB"
+  },
+  "leave": {
+    "title": "不保存就离开吗？",
+    "message": "修改的内容将会丢失。",
+    "confirm": "离开"
   }
 }

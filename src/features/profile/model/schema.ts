@@ -1,5 +1,5 @@
 /**
- * 프로필 수정 폼 도우미. 검사 규칙은 회원가입과 같다 (`profileSchema`, features/signup).
+ * 프로필 수정 폼 도우미. 검사 규칙은 features/signup 의 `profileGroupSchema` 에 있다.
  */
 import type { ProfileFormValues } from '@/features/signup';
 import { YesNoCode } from '@/shared/api/codes';
@@ -13,13 +13,17 @@ const amountText = (value: number | null | undefined) => (value ? String(value) 
  *
  * - `null` 은 빈 글자로 바꾼다
  * - 흡연·음주가 "아니오" 면 상세 칸은 비운다
- * - 자기소개가 없으면 빈 칸 1개를 둔다 (최소 1개)
+ * - 자기소개가 없고 꼭 써야 하면 빈 칸 1개를 둔다
  *
  * @example
- * useForm({ defaultValues: toProfileFormValues(myInfo) });
+ * useForm({ defaultValues: toProfileFormValues(myInfo, true) });
  */
-export function toProfileFormValues(info: MyInfo): ProfileFormValues {
+export function toProfileFormValues(
+  info: MyInfo,
+  isIntroductionRequired: boolean,
+): ProfileFormValues {
   const smoker = info.isSmoker === YesNoCode.YES.code;
+  const introductions = info.introductions ?? [];
   const drinker = info.isDrinker === YesNoCode.YES.code;
 
   return {
@@ -52,8 +56,8 @@ export function toProfileFormValues(info: MyInfo): ProfileFormValues {
     siblingOrder: info.siblingOrder ?? '',
     hobbies: [...(info.hobbies ?? [])],
     introductions:
-      info.introductions && info.introductions.length > 0
-        ? info.introductions.map(({ title, content }) => ({ title, content }))
-        : [{ title: '', content: '' }],
+      introductions.length === 0 && isIntroductionRequired
+        ? [{ title: '', content: '' }]
+        : introductions.map(({ title, content }) => ({ title, content })),
   };
 }

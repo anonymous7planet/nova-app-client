@@ -103,11 +103,9 @@
     }
   },
   "preference": {
-    "title": "Preferences",
-    "notice": "We introduce people who match first. Leave blank for no preference.",
+    "notice": "The more details you set, the sooner you can meet someone close to your ideal. Leave a field blank for no preference.",
     "applyNotice": "Today's introductions stay the same. Changes apply from the next ones.",
     "any": "No preference",
-    "reset": "Clear all",
     "saved": "Preferences saved.",
     "error": {
       "age": "Enter a number from 19 to 99.",
@@ -138,7 +136,26 @@
     "mine": "My preferences",
     "mineDesc": "Who you want to meet",
     "notSet": "Not set yet",
-    "count": "Conditions: {{count}}"
+    "count": "Conditions: {{count}}",
+    "group": {
+      "basic": "Age, height & region",
+      "hobby": "Interests",
+      "appearance": "Appearance & personality",
+      "career": "Job, income & education",
+      "lifestyle": "Lifestyle",
+      "family": "Marriage & family",
+      "careerWithoutIncome": "Job & education"
+    },
+    "range": {
+      "age": "Age {{range}}",
+      "height": "{{range}}cm"
+    },
+    "clear": "Set all to No preference",
+    "clearConfirm": {
+      "title": "Clear all conditions?",
+      "message": "All of your preferences will be set to No preference."
+    },
+    "required": "You haven't saved your preferences yet. Save at least one section, or tap 'Set all to No preference' if you have no conditions."
   },
   "mode": {
     "title": "My modes",

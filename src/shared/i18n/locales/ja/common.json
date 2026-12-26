@@ -109,8 +109,25 @@
   },
   "profile": {
     "title": "プロフィール編集",
-    "hint": "メールアドレス・氏名・携帯電話・生年月日・性別は変更できません。",
-    "saved": "プロフィールを保存しました。"
+    "saved": "プロフィールを保存しました。",
+    "group": {
+      "basic": "基本情報",
+      "hobby": "趣味・関心",
+      "introduction": "自己紹介",
+      "appearance": "外見・性格",
+      "job": "職業・収入",
+      "lifestyle": "生活習慣",
+      "education": "学歴",
+      "family": "結婚・家族",
+      "occupation": "職業",
+      "income": "年収"
+    },
+    "empty": "まだ入力していません",
+    "missing": "残り{{count}}件",
+    "missingTotal": "{{service}}に必要な項目が残り{{count}}件です。すべて入力すると紹介を受けられます。",
+    "forMatch": "お見合いを利用するときに必要です",
+    "forDating": "出会い・お見合いをオンにするときに必要です",
+    "fixed": "変更できない情報"
   },
   "password": {
     "show": "パスワードを表示"
@@ -154,5 +171,10 @@
     "addPhoto": "写真を追加",
     "addFile": "ファイルを追加",
     "hint": "{{count}}/{{max}}件 · 1つ10MBまで"
+  },
+  "leave": {
+    "title": "保存せずに戻りますか？",
+    "message": "変更した内容は失われます。",
+    "confirm": "戻る"
   }
 }

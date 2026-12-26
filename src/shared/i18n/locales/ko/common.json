@@ -109,8 +109,25 @@
   },
   "profile": {
     "title": "프로필 수정",
-    "hint": "이메일·이름·휴대폰·생년월일·성별은 바꿀 수 없습니다.",
-    "saved": "프로필을 저장했습니다."
+    "saved": "프로필을 저장했습니다.",
+    "group": {
+      "basic": "기본 정보",
+      "hobby": "관심사",
+      "introduction": "자기소개",
+      "appearance": "외모·성향",
+      "job": "직업·소득",
+      "lifestyle": "생활 습관",
+      "education": "학력",
+      "family": "결혼·가족",
+      "occupation": "직업",
+      "income": "연 소득"
+    },
+    "empty": "아직 입력하지 않았어요",
+    "missing": "{{count}}개 남음",
+    "missingTotal": "{{service}}에 필요한 항목이 {{count}}개 남았어요. 다 채워야 소개를 받을 수 있어요.",
+    "forMatch": "맞선을 이용할 때 필요해요",
+    "forDating": "소개팅·맞선을 켤 때 필요해요",
+    "fixed": "바꿀 수 없는 정보"
   },
   "password": {
     "show": "비밀번호 보기"
@@ -154,5 +171,10 @@
     "addPhoto": "사진 추가",
     "addFile": "파일 추가",
     "hint": "{{count}}/{{max}}개 · 하나에 10MB까지"
+  },
+  "leave": {
+    "title": "저장하지 않고 나갈까요?",
+    "message": "고친 내용이 사라집니다.",
+    "confirm": "나가기"
   }
 }

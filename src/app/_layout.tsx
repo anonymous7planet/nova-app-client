@@ -71,9 +71,11 @@ function RootNavigator() {
           <Stack.Screen name="report/[userUuid]" options={{ title: tMember('report.title') }} />
           <Stack.Screen name="chats/[roomId]" options={{ title: '' }} />
           <Stack.Screen name="notifications" options={{ title: tSupport('notification.title') }} />
-          <Stack.Screen name="profile-edit" options={{ title: t('profile.title') }} />
+          <Stack.Screen name="profile-edit/index" options={{ title: t('profile.title') }} />
+          <Stack.Screen name="profile-edit/[group]" options={{ title: '' }} />
           <Stack.Screen name="photos" options={{ title: tAuth('photo.title') }} />
-          <Stack.Screen name="preference" options={{ title: tMember('preference.title') }} />
+          <Stack.Screen name="preference/index" options={{ title: tMember('preference.mine') }} />
+          <Stack.Screen name="preference/[group]" options={{ title: '' }} />
           <Stack.Screen name="modes" options={{ title: tMember('mode.title') }} />
           <Stack.Screen
             name="survey"

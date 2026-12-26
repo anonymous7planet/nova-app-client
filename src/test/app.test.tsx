@@ -405,7 +405,7 @@ describe('메뉴 화면', () => {
     ['/me', '길동이'],
     ['/chats', '내일 카페 어때요?'],
     ['/chats/7', '대화 12'],
-    ['/preference', '최소 나이'],
+    ['/preference', '모두 상관없음으로'],
     ['/modes', '소개팅/맞선'],
     ['/approval', '가입이 승인되었어요'],
     ['/sanctions', '받은 제재가 없습니다.'],
@@ -413,7 +413,7 @@ describe('메뉴 화면', () => {
     ['/notifications', '받은 알림이 없습니다.'],
     ['/inquiries', '사진이 올라가지 않아요'],
     ['/inquiries/3', 'JPEG 사진으로 다시 올려 주세요.'],
-    ['/profile-edit', '거주지'],
+    ['/profile-edit', '연 소득'],
     ['/photos', '아직 올린 사진이 없습니다.'],
     ['/settings', '마케팅 정보 수신'],
   ])('%s 를 연다', async (url, text) => {

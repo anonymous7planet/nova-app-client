@@ -24,7 +24,7 @@ import { RequiredItems } from './RequiredItems';
 export interface ModeFormProps {
   modes: Modes;
   /** 모자란 항목을 채우는 화면 열기 */
-  onOpen: (place: RequiredPlace) => void;
+  onOpen: (place: RequiredPlace, service: ServiceMode) => void;
 }
 
 export function ModeForm({ modes, onOpen }: ModeFormProps) {
@@ -137,7 +137,7 @@ export function ModeForm({ modes, onOpen }: ModeFormProps) {
                 : t('mode.required.title', { service: t(`serviceMode.${target}.name`) })
             }
             codes={missing}
-            onOpen={onOpen}
+            onOpen={(place) => onOpen(place, target)}
           />
         )}
       </Card>

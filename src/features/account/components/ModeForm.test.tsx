@@ -105,7 +105,7 @@ describe('ModeForm', () => {
     expect(isSwitchOn('소개팅/맞선')).toBe(false);
     expect(dating).toHaveLength(0);
     await user.press(screen.getByRole('button', { name: '내 프로필, 소득, 그 밖의 항목' }));
-    expect(onOpen).toHaveBeenLastCalledWith('profile');
+    expect(onOpen).toHaveBeenLastCalledWith('profile', 'MATCH');
   });
 
   it('쓰던 서비스를 바꿀 때 모자라면 원래 서비스를 그대로 둔다', async () => {

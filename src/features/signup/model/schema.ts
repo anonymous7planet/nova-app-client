@@ -42,7 +42,7 @@ function optionalAmount(integer = false) {
 const serverCodeField = () => z.string().min(1, 'validation.select');
 
 /** 글자 수 제한이 있는 선택 칸 */
-const optionalText = (max: number) => z.string().trim().max(max, 'validation.tooLong');
+export const optionalText = (max: number) => z.string().trim().max(max, 'validation.tooLong');
 
 /** 닉네임: 2~10자, 한글·영문·숫자 (서버 `@Size(min=2,max=10)`, `@Pattern`) */
 export const NICKNAME_REGEX = /^[가-힣a-zA-Z0-9]{2,10}$/;
@@ -52,7 +52,7 @@ export const HOBBY_RANGE = { min: 1, max: 5 } as const;
 /** 자기소개 개수와 글자 수 (서버 `@Size(min=1, max=3)`, 제목 100자, 내용 1000자) */
 export const INTRODUCTION_LIMIT = { min: 1, max: 3, title: 100, content: 1000 } as const;
 
-const introductionSchema = z.object({
+export const introductionSchema = z.object({
   title: rules.required().max(INTRODUCTION_LIMIT.title, 'validation.tooLong'),
   content: rules.required().max(INTRODUCTION_LIMIT.content, 'validation.tooLong'),
 });
@@ -63,11 +63,10 @@ const requiredAgreement = z.boolean().refine(Boolean, 'auth:signup.validation.ag
 /**
  * 프로필 칸 규칙. 회원가입과 프로필 수정이 함께 쓴다.
  *
- * nova-api `MemberProfileDto.ProfileUpdateRequest` 와 같은 항목이다
+ * nova-api `MemberProfileDto` 와 같은 항목이다
  * (생년월일·성별·계정 정보는 가입 때만 받고 바꿀 수 없다).
  *
- * @example
- * const profileSchema = z.object(profileShape);
+ * 수정할 때는 묶음별로 나눠 쓴다 (`profileGroupSchema`).
  */
 export const profileShape = {
   city: codeField(KoreaCityCode),
@@ -110,11 +109,8 @@ export const profileShape = {
     .max(INTRODUCTION_LIMIT.max),
 };
 
-/** 프로필 수정 폼 검사 규칙 */
-export const profileSchema = z.object(profileShape);
-
-/** 프로필 수정 폼 값 */
-export type ProfileFormValues = z.infer<typeof profileSchema>;
+/** 프로필 폼 값 */
+export type ProfileFormValues = z.infer<z.ZodObject<typeof profileShape>>;
 
 export const signupSchema = z
   .object({
@@ -297,6 +293,17 @@ export function findStepIndex(field: string): number {
   return SIGNUP_STEPS.findIndex((step) => (step.fields as readonly string[]).includes(root));
 }
 
+/**
+ * 프로필 묶음 저장 오류의 필드 이름 → 폼 필드 이름. 앞에 붙은 묶음 이름을 뗀다.
+ *
+ * @example toProfileField('introduction.introductions[0].title'); // 'introductions.0.title'
+ */
+export function toProfileField(serverField: string): string {
+  const name = toSignupField(serverField);
+  const [first = '', ...rest] = name.split('.');
+  return rest.length > 0 && !(first in profileShape) ? rest.join('.') : name;
+}
+
 /** 빈 글자는 null 로 */
 const emptyToNull = (value: string) => (value === '' ? null : value);
 
@@ -341,7 +348,7 @@ export function toSignupRequest(values: SignupFormValues): SignupRequest {
  * - 관심사는 같은 값을 한 번만, 자기소개는 앞뒤 공백 제거
  *
  * @example
- * profileApi.update(toProfileRequest(values));
+ * signupApi.signup({ ...account, ...toProfileRequest(values) });
  */
 export function toProfileRequest(values: ProfileFormValues): ProfileRequest {
   const smoker = values.isSmoker === YesNoCode.YES.code;

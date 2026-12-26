@@ -9,30 +9,40 @@ import { Section } from './Section';
 import { SignupCodeField } from './SignupCodeField';
 import { SignupTextField } from './SignupTextField';
 
-/** `isEditing`: 프로필 수정 화면. 바꿀 수 없는 생년월일·성별을 숨긴다 */
-export function BasicStep({ isEditing = false }: { isEditing?: boolean }) {
+export function BasicStep() {
   const { t } = useTranslation('auth');
   return (
     <Section title={t('signup.section.basic')}>
-      <SignupTextField name="nickname" maxLength={10} hint={t('signup.hint.nickname')} required />
-      {!isEditing && (
-        <>
-          <SignupTextField
-            name="birthDate"
-            keyboardType="number-pad"
-            placeholder="1995-03-21"
-            maxLength={10}
-            format={toDateInput}
-            required
-          />
-          <GenderField />
-        </>
-      )}
+      <NicknameField />
+      <SignupTextField
+        name="birthDate"
+        keyboardType="number-pad"
+        placeholder="1995-03-21"
+        maxLength={10}
+        format={toDateInput}
+        required
+      />
+      <GenderField />
+      <AppearanceFields />
+    </Section>
+  );
+}
+
+export function NicknameField() {
+  const { t } = useTranslation('auth');
+  return (
+    <SignupTextField name="nickname" maxLength={10} hint={t('signup.hint.nickname')} required />
+  );
+}
+
+export function AppearanceFields() {
+  return (
+    <>
       <SignupTextField name="height" keyboardType="decimal-pad" maxLength={5} required />
       <SignupCodeField name="bodyType" />
       <SignupCodeField name="mbti" />
       <SignupCodeField name="bloodType" />
-    </Section>
+    </>
   );
 }
 
