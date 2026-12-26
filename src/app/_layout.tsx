@@ -74,7 +74,7 @@ function RootNavigator() {
           <Stack.Screen name="profile-edit" options={{ title: t('profile.title') }} />
           <Stack.Screen name="photos" options={{ title: tAuth('photo.title') }} />
           <Stack.Screen name="preference" options={{ title: tMember('preference.title') }} />
-          <Stack.Screen name="service-mode" options={{ title: tMember('serviceMode.title') }} />
+          <Stack.Screen name="modes" options={{ title: tMember('mode.title') }} />
           <Stack.Screen
             name="survey"
             options={{ title: tMember('survey.title'), presentation: 'modal' }}

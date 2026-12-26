@@ -3,7 +3,9 @@
     "title": "今日推荐",
     "subtitle": "每天为您介绍可能合适的人。",
     "empty": "今天没有可推荐的会员，请明天再来看看。",
-    "openPreference": "设置理想型"
+    "openPreference": "设置理想型",
+    "datingOff": "约会/相亲已关闭。开启后，每天为您推荐合适的人。",
+    "turnOnDating": "开启约会/相亲"
   },
   "card": {
     "open": "查看 {{nickname}}（{{age}} 岁）的资料",
@@ -133,18 +135,40 @@
       "hasChildren": "子女"
     }
   },
-  "serviceMode": {
-    "title": "使用的服务",
+  "mode": {
+    "title": "我的模式",
+    "saved": "已更改模式。",
+    "choose": "请选择您想要的交往方式。",
     "FRIEND": {
-      "name": "交友",
+      "name": "找朋友",
+      "desc": "寻找可以一起玩的朋友。"
+    },
+    "DATING": {
+      "name": "约会/相亲",
+      "desc": "每天为您推荐异性。",
+      "only": "每天为您推荐异性。您的年龄只能使用{{service}}。",
+      "unavailable": "约会/相亲仅限性别为男性或女性的会员使用。"
+    },
+    "keepOne": {
+      "title": "至少要开启一个模式",
+      "message": "请先开启另一个模式，再关闭此模式。"
+    },
+    "offConfirm": {
+      "title": "要关闭{{mode}}模式吗？",
+      "message": "只会停止新的推荐，好友和聊天会保留。",
+      "confirm": "关闭"
+    }
+  },
+  "serviceMode": {
+    "DATE": {
+      "name": "约会",
       "desc": "轻松认识，从朋友开始。"
     },
     "MATCH": {
       "name": "相亲",
       "desc": "以结婚为目的的认真交往。"
     },
-    "notice": "只会推荐使用相同服务的会员。",
-    "saved": "已更改使用的服务。"
+    "notice": "约会会员只会与约会会员互相推荐，相亲会员只会与相亲会员互相推荐。"
   },
   "approval": {
     "title": "注册审核",

@@ -16,8 +16,9 @@ let openedSurvey: string | null = null;
 export function SurveyInvite({ onOpen }: { onOpen: () => void }) {
   const { t } = useTranslation('member');
   const isFocused = useIsFocused();
-  const { data } = useTodaySurvey();
-  const survey = data && data.questions.length > 0 ? data.nextOpensAt : null;
+  const { data, isEnabled } = useTodaySurvey();
+  // 맞선을 끄면 전에 받아 둔 설문이 남아 있어도 보여 주지 않는다
+  const survey = isEnabled && data && data.questions.length > 0 ? data.nextOpensAt : null;
 
   const openOnce = useEffectEvent((nextOpensAt: string) => {
     if (openedSurvey === nextOpensAt) return;

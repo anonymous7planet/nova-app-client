@@ -1,6 +1,6 @@
 import { screen, waitFor } from '@testing-library/react-native';
 import { reply, replyError } from '@/test/msw/reply';
-import { MATCH_MODE, onePage, TODAY_SURVEY } from '@/test/msw/samples';
+import { MATCH_MODES, onePage, TODAY_SURVEY } from '@/test/msw/samples';
 import { renderWithProviders } from '@/test/render';
 import { SurveyAnswerList } from './SurveyAnswerList';
 import { SurveyForm } from './SurveyForm';
@@ -9,7 +9,7 @@ const TODAY = '/api/auth/v1/surveys/today';
 const onClose = jest.fn();
 
 async function openForm() {
-  reply('get', '/api/auth/v1/members/me/service-mode', MATCH_MODE);
+  reply('get', '/api/auth/v1/members/me/modes', MATCH_MODES);
   const { user } = await renderWithProviders(
     <SurveyForm questions={TODAY_SURVEY.questions} onClose={onClose} />,
   );

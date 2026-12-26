@@ -2,7 +2,7 @@
 import { useRouter, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
-import { useApproval, useServiceMode } from '@/features/account';
+import { useApproval, useModes } from '@/features/account';
 import { useAuthStore, useLogout } from '@/features/auth';
 import { PhotoStrip } from '@/features/photo';
 import { useMyInfo } from '@/features/profile';
@@ -26,7 +26,7 @@ export default function MyPage() {
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
   const { data: info } = useMyInfo();
-  const { data: serviceMode } = useServiceMode();
+  const { data: modes } = useModes();
   const { data: approval } = useApproval();
   const logout = useLogout();
 
@@ -35,17 +35,20 @@ export default function MyPage() {
     { icon: 'images-outline', label: t('me.managePhotos'), href: '/photos' },
     { icon: 'heart-outline', label: tMember('preference.title'), href: '/preference' },
   ];
-  // 고를 수 있는 서비스가 하나뿐이면 바꿀 것이 없다
-  if (serviceMode && serviceMode.selectable.length > 1) {
+  if (modes) {
+    const enabled = [
+      modes.friendEnabled && tMember('mode.FRIEND.name'),
+      modes.datingEnabled && tMember(`serviceMode.${modes.serviceMode}.name`),
+    ];
     profileMenu.push({
       icon: 'swap-horizontal-outline',
-      label: tMember('serviceMode.title'),
-      href: '/service-mode',
-      value: tMember(`serviceMode.${serviceMode.serviceMode}.name`),
+      label: tMember('mode.title'),
+      href: '/modes',
+      value: enabled.filter(Boolean).join(' · '),
     });
   }
   // 맞선에서 소개팅으로 바꾼 회원도 지난 답변을 볼 수 있다
-  if (serviceMode?.selectable.includes('MATCH')) {
+  if (modes?.selectable.includes('MATCH')) {
     profileMenu.push({
       icon: 'chatbubbles-outline',
       label: tMember('survey.myAnswers'),

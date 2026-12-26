@@ -1,5 +1,5 @@
 /** 앱 전체 흐름: 로그인 상태에 따라 열리는 화면이 바뀌는지, 화면끼리 이어지는지 검사한다 */
-import { act, screen, userEvent, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, userEvent, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { http, HttpResponse } from 'msw';
 import { AppState } from 'react-native';
@@ -9,8 +9,17 @@ import { eventBus } from '@/shared/lib/eventBus';
 import { FakeWebSocket } from './fakeWebSocket';
 import { ok, tokenInfo } from './msw/fixtures';
 import { API } from './msw/handlers';
-import { reply } from './msw/reply';
-import { chatMessage, HARIN, JIWOO, MATCH_MODE, onePage, TODAY_SURVEY } from './msw/samples';
+import { reply, replyError } from './msw/reply';
+import {
+  chatMessage,
+  DATE_MODES,
+  HARIN,
+  JIWOO,
+  MATCH_MODES,
+  NEW_MEMBER_MODES,
+  onePage,
+  TODAY_SURVEY,
+} from './msw/samples';
 import { server } from './msw/server';
 import { renderApp } from './renderApp';
 
@@ -151,7 +160,7 @@ describe('맞선 설문', () => {
   const TODAY = '/api/auth/v1/surveys/today';
 
   it('맞선 회원에게 한 번 열어 주고, 닫으면 홈 카드로 다시 연다', async () => {
-    reply('get', '/api/auth/v1/members/me/service-mode', MATCH_MODE);
+    reply('get', '/api/auth/v1/members/me/modes', MATCH_MODES);
     reply('get', TODAY, TODAY_SURVEY);
     const press = await openApp(true);
     await press.press(await screen.findByRole('button', { name: '나중에 하기' }));
@@ -167,10 +176,63 @@ describe('맞선 설문', () => {
     expect(calls).toHaveLength(0);
   });
 
+  it('맞선을 꺼 두었으면 설문을 부르지 않는다', async () => {
+    reply('get', '/api/auth/v1/members/me/modes', { ...MATCH_MODES, datingEnabled: false });
+    const calls = reply('get', TODAY, TODAY_SURVEY);
+    await openApp(true);
+    await screen.findByRole('button', { name: '소개팅/맞선 켜기' });
+    expect(calls).toHaveLength(0);
+  });
+
   it('내 답변 화면을 연다', async () => {
     reply('get', '/api/auth/v1/surveys/answers', onePage([]));
     await openApp(true, '/survey-answers');
     expect(await screen.findByText('아직 답한 질문이 없습니다.')).toBeOnTheScreen();
+  });
+});
+
+describe('내 모드', () => {
+  const MODES = '/api/auth/v1/members/me/modes';
+
+  it('새 회원은 홈의 안내로 소개팅을 켜면 바로 소개를 받는다', async () => {
+    let modes = NEW_MEMBER_MODES;
+    server.use(
+      http.get(API(MODES), () => HttpResponse.json(ok(modes))),
+      http.get(API('/api/auth/v1/recommendations'), () =>
+        HttpResponse.json(ok(modes.datingEnabled ? [JIWOO] : [])),
+      ),
+      http.put(API(`${MODES}/DATING`), () => {
+        modes = DATE_MODES;
+        return HttpResponse.json(ok(modes));
+      }),
+    );
+    const press = await openApp(true);
+    await press.press(await screen.findByRole('button', { name: '소개팅/맞선 켜기' }));
+    await fireEvent(await screen.findByLabelText('소개팅/맞선'), 'valueChange', true);
+    await press.press(await screen.findByRole('radio', { name: '소개팅' }));
+    await screen.findByText('내 모드를 바꿨습니다.');
+    await act(() => router.dismissTo('/'));
+    expect(await screen.findByRole('button', { name: '지우, 29세 프로필 보기' })).toBeOnTheScreen();
+  });
+
+  it('성별 때문에 켤 수 없으면 홈에 이유를 보여 주고 버튼을 막는다', async () => {
+    reply('get', MODES, { ...NEW_MEMBER_MODES, datingAvailable: false });
+    await openApp(true);
+    expect(await screen.findByText(/성별이 남성 또는 여성인 회원만/)).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: '소개팅/맞선 켜기' })).toBeDisabled();
+  });
+
+  it('모드 조회에 실패해도 소개는 보여 준다', async () => {
+    replyError('get', MODES, 500, { code: 'COMMON-500-01' });
+    await openApp(true);
+    expect(
+      await screen.findByRole('button', { name: '지우, 29세 프로필 보기' }, { timeout: 5_000 }),
+    ).toBeOnTheScreen();
+  });
+
+  it('내 정보에 켜 둔 모드만 이름으로 보여 준다', async () => {
+    await openApp(true, '/me');
+    expect(await screen.findByText('친구찾기 · 소개팅')).toBeOnTheScreen();
   });
 });
 
@@ -283,7 +345,7 @@ describe('메뉴 화면', () => {
     ['/chats', '내일 카페 어때요?'],
     ['/chats/7', '대화 12'],
     ['/preference', '최소 나이'],
-    ['/service-mode', '맞선'],
+    ['/modes', '소개팅/맞선'],
     ['/approval', '가입이 승인되었어요'],
     ['/sanctions', '받은 제재가 없습니다.'],
     ['/blocks', '차단한 회원이 없습니다.'],

@@ -10,8 +10,8 @@ import { fail, ok, tokenInfo } from './fixtures';
 import {
   APPROVED,
   chatMessage,
+  DATE_MODES,
   EMPTY_PREFERENCE,
-  FRIEND_MODE,
   INQUIRY,
   JIWOO,
   JIWOO_PROFILE,
@@ -36,7 +36,7 @@ const GET_RESPONSES: Record<string, unknown> = {
   '/api/auth/v1/members/me': MY_INFO,
   '/api/auth/v1/members/me/profile-images': [],
   '/api/auth/v1/members/me/approval': APPROVED,
-  '/api/auth/v1/members/me/service-mode': FRIEND_MODE,
+  '/api/auth/v1/members/me/modes': DATE_MODES,
   '/api/auth/v1/members/me/preference': EMPTY_PREFERENCE,
   '/api/auth/v1/members/me/sanctions': NO_SANCTIONS,
   '/api/auth/v1/recommendations': [JIWOO],
