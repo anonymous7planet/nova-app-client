@@ -4,6 +4,7 @@
 import type { LoginResponse } from '@/features/auth';
 import type { Agreements } from '@/features/profile';
 import { http } from '@/shared/api/http';
+import type { toPreferencePatch } from '../model/preference';
 import type {
   AgreementsUpdateRequest,
   Approval,
@@ -15,6 +16,8 @@ import type {
   Sanctions,
   WithdrawRequest,
 } from '../model/types';
+
+type PreferencePatch = ReturnType<typeof toPreferencePatch>;
 
 export const ACCOUNT_API = {
   PASSWORD: '/api/auth/v1/members/me/password',
@@ -49,6 +52,9 @@ export const accountApi = {
   changeMode: (mode: MemberMode, request: ModeChangeRequest) =>
     http.put<Modes, ModeChangeRequest>(`${ACCOUNT_API.MODES}/${mode}`, request),
   getPreference: () => http.get<Preference>(ACCOUNT_API.PREFERENCE),
+  /** 보낸 묶음만 바꾼다. 묶음 안에서 뺀 조건은 "상관없음" 이 된다 */
+  patchPreference: (request: PreferencePatch) =>
+    http.patch<Preference, PreferencePatch>(ACCOUNT_API.PREFERENCE, request),
   /** 전체 교체. 보내지 않은 조건은 "상관없음" 이 된다 */
   updatePreference: (preference: Preference) =>
     http.put<Preference, Preference>(ACCOUNT_API.PREFERENCE, preference),

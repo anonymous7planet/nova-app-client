@@ -3,11 +3,11 @@
  *
  * @example
  * const { data: info, isPending } = useMyInfo();
- * const update = useUpdateProfile();
- * await update.mutateAsync(values);
+ * const patch = usePatchProfile();
+ * await patch.mutateAsync({ group: 'job', values });
  */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { toProfileRequest, type ProfileFormValues } from '@/features/signup';
+import { toProfilePatch, type ProfileFormValues, type ProfileGroup } from '@/features/signup';
 import { profileApi } from '../api/profileApi';
 
 /** 내 정보 캐시 키. 로그아웃하면 공통 로직이 캐시를 모두 지운다 */
@@ -20,11 +20,12 @@ export function useMyInfo() {
   return useQuery({ queryKey: myInfoKeys.me, queryFn: profileApi.getMe });
 }
 
-/** 프로필 수정. 성공하면 서버가 준 새 내 정보로 캐시를 바꾼다 */
-export function useUpdateProfile() {
+/** 프로필 묶음 하나 수정. 성공하면 서버가 준 새 내 정보로 캐시를 바꾼다 */
+export function usePatchProfile() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (values: ProfileFormValues) => profileApi.update(toProfileRequest(values)),
+    mutationFn: ({ group, values }: { group: ProfileGroup; values: ProfileFormValues }) =>
+      profileApi.patch(toProfilePatch(group, values)),
     onSuccess: (info) => queryClient.setQueryData(myInfoKeys.me, info),
     meta: { skipGlobalErrorHandler: true },
   });

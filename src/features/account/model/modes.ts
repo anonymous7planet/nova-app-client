@@ -51,3 +51,15 @@ export function groupByPlace(
     items: items.filter((item) => placeOf(item) === place),
   })).filter((group) => group.items.length > 0);
 }
+
+/**
+ * 어느 서비스의 필수 항목을 볼지. 켜려다 막혀서 왔으면 그 서비스, 아니면 켜 둔 서비스다.
+ * 친구찾기만 쓰면 없다.
+ */
+export function toDatingService(
+  requested: string | undefined,
+  modes: Modes | undefined,
+): ServiceMode | null {
+  if (requested === 'DATE' || requested === 'MATCH') return requested;
+  return modes?.datingEnabled ? modes.serviceMode : null;
+}

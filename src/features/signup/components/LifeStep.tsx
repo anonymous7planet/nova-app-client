@@ -8,49 +8,66 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { fromYesNo, YesNoCode } from '@/shared/api/codes';
 import { FormChoiceField } from '@/shared/ui/form';
+import { useIsRequired } from './requiredFields';
 import { Section } from './Section';
 import { SignupCodeField } from './SignupCodeField';
 import { SignupTextField } from './SignupTextField';
 
 export function LifeStep() {
   const { t } = useTranslation('auth');
-  const isSmoker = fromYesNo(useWatch({ name: 'isSmoker' }) as string);
-  const isDrinker = fromYesNo(useWatch({ name: 'isDrinker' }) as string);
-
   return (
     <View className="gap-8">
       <Section title={t('signup.section.lifestyle')}>
-        <SignupCodeField name="religion" />
-        <YesNoField name="isSmoker" />
-        {isSmoker && (
-          <>
-            <SignupTextField name="smokingAmount" keyboardType="number-pad" maxLength={3} />
-            <SignupTextField
-              name="smokeType"
-              placeholder={t('signup.placeholder.smokeType')}
-              maxLength={50}
-            />
-          </>
-        )}
-        <YesNoField name="isDrinker" />
-        {isDrinker && (
-          <>
-            <SignupTextField name="drinkingAmount" keyboardType="decimal-pad" maxLength={4} />
-            <SignupTextField
-              name="drinkingType"
-              placeholder={t('signup.placeholder.drinkingType')}
-              maxLength={50}
-            />
-          </>
-        )}
+        <LifestyleFields />
       </Section>
       <Section title={t('signup.section.family')}>
-        <SignupCodeField name="maritalStatus" />
-        <YesNoField name="hasChildren" />
-        <SignupCodeField name="marriagePlan" />
-        <SignupCodeField name="siblingOrder" />
+        <FamilyFields />
       </Section>
     </View>
+  );
+}
+
+export function LifestyleFields() {
+  const { t } = useTranslation('auth');
+  const isSmoker = fromYesNo(useWatch({ name: 'isSmoker' }) as string);
+  const isDrinker = fromYesNo(useWatch({ name: 'isDrinker' }) as string);
+  return (
+    <>
+      <SignupCodeField name="religion" />
+      <YesNoField name="isSmoker" />
+      {isSmoker && (
+        <>
+          <SignupTextField name="smokingAmount" keyboardType="number-pad" maxLength={3} />
+          <SignupTextField
+            name="smokeType"
+            placeholder={t('signup.placeholder.smokeType')}
+            maxLength={50}
+          />
+        </>
+      )}
+      <YesNoField name="isDrinker" />
+      {isDrinker && (
+        <>
+          <SignupTextField name="drinkingAmount" keyboardType="decimal-pad" maxLength={4} />
+          <SignupTextField
+            name="drinkingType"
+            placeholder={t('signup.placeholder.drinkingType')}
+            maxLength={50}
+          />
+        </>
+      )}
+    </>
+  );
+}
+
+export function FamilyFields() {
+  return (
+    <>
+      <SignupCodeField name="maritalStatus" />
+      <YesNoField name="hasChildren" />
+      <SignupCodeField name="marriagePlan" />
+      <SignupCodeField name="siblingOrder" />
+    </>
   );
 }
 
@@ -63,7 +80,7 @@ function YesNoField({ name }: { name: string }) {
       kind="chips"
       label={t(`signup.field.${name}`)}
       options={YesNoCode.options(tCommon)}
-      required
+      required={useIsRequired(name)}
     />
   );
 }

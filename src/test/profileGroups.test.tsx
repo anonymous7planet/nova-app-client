@@ -1,0 +1,157 @@
+/** 프로필·이상형을 묶음별로 고치는 흐름 */
+import { act, screen, userEvent, waitFor } from '@testing-library/react-native';
+import { router } from 'expo-router';
+import { useAuthStore } from '@/features/auth';
+import { tokenStore } from '@/shared/auth/tokenStore';
+import { tokenInfo } from './msw/fixtures';
+import { reply, replyError } from './msw/reply';
+import { DATE_MODES, EMPTY_PREFERENCE, MY_INFO, NEW_MEMBER_MODES } from './msw/samples';
+import { renderApp } from './renderApp';
+
+const ME = '/api/auth/v1/members/me';
+
+async function openApp(url: string) {
+  useAuthStore.setState({
+    user: { email: 'user@nova.com', name: '홍길동', gender: 'M' },
+    status: 'checking',
+    isNewMember: false,
+  });
+  tokenStore.setTokens(tokenInfo('saved'));
+  await renderApp(url);
+  return userEvent.setup();
+}
+const row = (name: RegExp) => screen.findByRole('button', { name });
+const save = () => screen.getByRole('button', { name: '저장' });
+
+describe('프로필 묶음', () => {
+  it('묶음 하나만 저장하고 목록에서 바뀐 값을 보여 준다', async () => {
+    const sent = reply('patch', `${ME}/profile`, { ...MY_INFO, jobDetail: '의사' });
+    const user = await openApp('/profile-edit');
+    await user.press(await row(/직업.*개발자/));
+    const input = await screen.findByLabelText('상세 직업·직장');
+    await user.clear(input);
+    await user.type(input, '의사');
+    await user.press(save());
+    // 저장했으니 나갈지 묻지 않는다
+    expect(await row(/직업.*의사/)).toBeOnTheScreen();
+    expect(screen).toHavePathname('/profile-edit');
+    expect(screen.queryByText('저장하지 않고 나갈까요?')).toBeNull();
+    expect(sent[0]?.body).toEqual({
+      job: { jobCategory: 'OFFICE', jobDetail: '의사', incomeRange: 'PRIVATE' },
+    });
+  });
+
+  it('소개팅 회원은 연 소득을 따로 고치고, 직업이 비어 있어도 저장된다', async () => {
+    reply('get', ME, { ...MY_INFO, jobCategory: null, jobDetail: null });
+    const sent = reply('patch', `${ME}/profile`, MY_INFO);
+    const user = await openApp('/profile-edit');
+    await user.press(await row(/연 소득/));
+    await screen.findByText(/연 소득/);
+    expect(screen.queryByLabelText('상세 직업·직장')).toBeNull();
+    await user.press(await screen.findByRole('button', { name: '저장' }));
+    await waitFor(() =>
+      expect(sent[0]?.body).toEqual({
+        job: { jobCategory: null, jobDetail: null, incomeRange: 'PRIVATE' },
+      }),
+    );
+  });
+
+  it('고치고 저장하지 않은 채 나가면 한 번 묻는다', async () => {
+    const user = await openApp('/profile-edit');
+    await user.press(await row(/직업/));
+    await user.type(await screen.findByLabelText('상세 직업·직장'), '!');
+    await act(() => router.back());
+    await user.press(await screen.findByRole('button', { name: '취소' }));
+    expect(screen).toHavePathname('/profile-edit/job');
+    await act(() => router.back());
+    await user.press(await screen.findByRole('button', { name: '나가기' }));
+    await waitFor(() => expect(screen).toHavePathname('/profile-edit'));
+  });
+
+  it('남은 필수 항목 수를 묶음과 내 정보에 보여 준다', async () => {
+    reply('get', `${ME}/modes`, {
+      ...DATE_MODES,
+      requirements: [{ serviceMode: 'DATE', missingItems: ['PHOTO', 'JOB', 'SMOKING'] }],
+    });
+    const user = await openApp('/me');
+    await user.press(await screen.findByRole('button', { name: '내 프로필, 2개 남음' }));
+    expect(await screen.findByText(/소개팅에 필요한 항목이 2개 남았어요/)).toBeOnTheScreen();
+    expect(await row(/생활 습관.*1개 남음/)).toBeOnTheScreen();
+  });
+
+  it('켜려다 막힌 서비스의 필수 항목을 보여 준다', async () => {
+    reply('get', `${ME}/modes`, {
+      ...NEW_MEMBER_MODES,
+      requirements: [{ serviceMode: 'MATCH', missingItems: ['INCOME'] }],
+    });
+    await openApp('/profile-edit?service=MATCH');
+    expect(await screen.findByText(/맞선에 필요한 항목이 1개/)).toBeOnTheScreen();
+  });
+
+  it('서버가 거절하면 문구를 보여 주고 화면에 남는다', async () => {
+    replyError('patch', `${ME}/profile`, 400, {
+      code: 'AUTH-400-27',
+      message: '필수 항목은 비울 수 없습니다.',
+    });
+    const user = await openApp('/profile-edit/hobby');
+    await user.press(await screen.findByRole('checkbox', { name: '독서' }));
+    await user.press(save());
+    expect(await screen.findByText('필수 항목은 비울 수 없습니다.')).toBeOnTheScreen();
+    expect(screen).toHavePathname('/profile-edit/hobby');
+  });
+
+  it('없는 묶음 주소면 목록으로 보낸다', async () => {
+    await openApp('/profile-edit/nothing');
+    await waitFor(() => expect(screen).toHavePathname('/profile-edit'));
+  });
+});
+
+describe('이상형 묶음', () => {
+  it('묶음 하나만 저장하고 목록에 요약을 보여 준다', async () => {
+    const saved = { ...EMPTY_PREFERENCE, minAge: 27, maxAge: 33 };
+    const sent = reply('patch', `${ME}/preference`, saved);
+    const user = await openApp('/preference');
+    await user.press(await row(/나이·키·지역.*상관없음/));
+    await user.type(await screen.findByLabelText('최소 나이'), '27');
+    await user.type(screen.getByLabelText('최대 나이'), '33');
+    await user.press(save());
+    expect(await row(/나이·키·지역.*27~33세/)).toBeOnTheScreen();
+    expect(sent[0]?.body).toEqual({
+      basic: { minAge: 27, maxAge: 33, minHeight: null, maxHeight: null, cities: [] },
+    });
+  });
+
+  it('범위 순서 오류를 묶음 이름이 붙은 채로 받아도 칸 아래에 보여 준다', async () => {
+    replyError('patch', `${ME}/preference`, 400, {
+      code: 'COMMON-400-01',
+      message: '입력값 오류',
+      violations: [{ field: 'basic.ageOrdered', message: '순서가 바뀌었습니다.' }],
+    });
+    const user = await openApp('/preference/basic');
+    await user.type(await screen.findByLabelText('최소 나이'), '27');
+    await user.press(save());
+    expect(await screen.findByText('순서가 바뀌었습니다.')).toBeOnTheScreen();
+  });
+
+  it('모두 상관없음으로 바꾸면 한 번 묻고 전체를 비운다', async () => {
+    reply('get', `${ME}/preference`, { ...EMPTY_PREFERENCE, smoker: 'N' });
+    const sent = reply('put', `${ME}/preference`, EMPTY_PREFERENCE);
+    const user = await openApp('/preference');
+    expect(await row(/생활 습관.*흡연 아니오/)).toBeOnTheScreen();
+    await user.press(await row(/^모두 상관없음으로$/));
+    expect(sent).toHaveLength(0);
+    await user.press(await screen.findByRole('button', { name: '확인' }));
+    expect(await row(/생활 습관.*상관없음/)).toBeOnTheScreen();
+    expect(sent[0]?.body).toEqual(EMPTY_PREFERENCE);
+  });
+
+  it('소개팅 회원에게는 결혼·가족과 연 소득을 보여 주지 않는다', async () => {
+    const user = await openApp('/preference');
+    await user.press(await row(/직업·학력/));
+    expect(await screen.findByText('최종 학력')).toBeOnTheScreen();
+    expect(screen.queryByText('연 소득')).toBeNull();
+    await act(() => router.back());
+    expect(await row(/생활 습관/)).toBeOnTheScreen();
+    expect(screen.queryByText('결혼·가족')).toBeNull();
+  });
+});

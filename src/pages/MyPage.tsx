@@ -2,11 +2,18 @@
 import { useRouter, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
-import { useApproval, useModes, usePreferenceCount } from '@/features/account';
+import {
+  missingItemsOf,
+  useApproval,
+  useModes,
+  usePreferenceCount,
+  type ServiceMode,
+} from '@/features/account';
 import { useAuthStore, useLogout } from '@/features/auth';
 import { useMyProfileImages } from '@/features/photo';
-import { useMyInfo } from '@/features/profile';
+import { countMissing, useMyInfo } from '@/features/profile';
 import { fromYesNo } from '@/shared/api/codes';
+import { useOnReturn } from '@/shared/hooks/useScreenActive';
 import { AuthImage } from '@/shared/ui/AuthImage';
 import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
@@ -29,7 +36,12 @@ export default function MyPage() {
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
   const { data: info } = useMyInfo();
-  const { data: modes, isError: isModesFailed } = useModes();
+  const { data: modes, isError: isModesFailed, refetch: refetchModes } = useModes();
+  // 프로필을 채우고 돌아오면 남은 항목 수가 줄어야 한다
+  useOnReturn(() => void refetchModes());
+  const missingCount = modes?.datingEnabled
+    ? countMissing(missingItemsOf(modes, modes.serviceMode))
+    : 0;
   // 이상형은 소개팅/맞선에서만 쓴다. 모드를 확인하지 못했으면 감추지 않는다
   const isDatingOn = modes ? modes.datingEnabled : isModesFailed;
   const { data: photos } = useMyProfileImages();
@@ -102,9 +114,15 @@ export default function MyPage() {
           icon="person-circle-outline"
           title={t('me.profile')}
           description={t('me.profileDesc')}
+          status={missingCount > 0 ? t('profile.missing', { count: missingCount }) : undefined}
           onPress={() => router.push('/profile-edit')}
         />
-        {isDatingOn && <PreferenceCard onPress={() => router.push('/preference')} />}
+        {isDatingOn && (
+          <PreferenceCard
+            service={modes?.serviceMode ?? null}
+            onPress={() => router.push('/preference')}
+          />
+        )}
       </View>
       {[profileMenu, supportMenu]
         .filter((menu) => menu.length > 0)
@@ -122,9 +140,14 @@ export default function MyPage() {
   );
 }
 
-function PreferenceCard({ onPress }: { onPress: () => void }) {
+interface PreferenceCardProps {
+  service: ServiceMode | null;
+  onPress: () => void;
+}
+
+function PreferenceCard({ service, onPress }: PreferenceCardProps) {
   const { t } = useTranslation('member');
-  const { data: count } = usePreferenceCount();
+  const { data: count } = usePreferenceCount(service);
   const status = count === 0 ? t('preference.notSet') : t('preference.count', { count });
   return (
     <ProfileCard

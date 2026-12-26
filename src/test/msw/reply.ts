@@ -4,7 +4,7 @@ import { fail, ok } from './fixtures';
 import { API } from './handlers';
 import { server } from './server';
 
-type Method = 'get' | 'post' | 'put' | 'delete';
+type Method = 'get' | 'post' | 'put' | 'patch' | 'delete';
 interface ReceivedRequest {
   url: URL;
   /** JSON 이면 `{ body }` 안의 값, 파일이면 FormData */

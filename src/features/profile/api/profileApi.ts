@@ -4,13 +4,15 @@
  * | 이름 | 메서드·주소 | 응답 |
  * |---|---|---|
  * | getMe | `GET /api/auth/v1/members/me` | `MyInfo` |
- * | update | `PUT /api/auth/v1/members/me/profile` | `MyInfo` (바뀐 내 정보) |
+ * | patch | `PATCH /api/auth/v1/members/me/profile` | `MyInfo` (바뀐 내 정보) |
  *
- * 프로필 수정은 **전체 교체**다. 보내지 않은 선택 항목(학교 등)은 지워진다.
+ * 프로필 수정은 **보낸 묶음만** 바꾼다. 다만 보낸 묶음 안에서 뺀 항목은 지워진다.
  */
-import type { ProfileRequest } from '@/features/signup';
+import type { toProfilePatch } from '@/features/signup';
 import { http } from '@/shared/api/http';
 import type { MyInfo } from '../model/types';
+
+type ProfilePatch = ReturnType<typeof toProfilePatch>;
 
 export const PROFILE_API = {
   ME: '/api/auth/v1/members/me',
@@ -20,7 +22,6 @@ export const PROFILE_API = {
 export const profileApi = {
   /** 내 정보 보기 */
   getMe: () => http.get<MyInfo>(PROFILE_API.ME),
-  /** 프로필 수정 (전체 교체) */
-  update: (request: ProfileRequest) =>
-    http.put<MyInfo, ProfileRequest>(PROFILE_API.PROFILE, request),
+  /** 프로필 묶음별 수정 */
+  patch: (request: ProfilePatch) => http.patch<MyInfo, ProfilePatch>(PROFILE_API.PROFILE, request),
 };

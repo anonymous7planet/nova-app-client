@@ -1,5 +1,13 @@
 import { EMPTY_PREFERENCE } from '@/test/msw/samples';
-import { countPreference, preferenceSchema, toPreference, toPreferenceForm } from './preference';
+import {
+  countPreference,
+  preferenceFieldsOf,
+  preferenceGroupsOf,
+  preferenceSchema,
+  toPreference,
+  toPreferenceForm,
+  toPreferencePatch,
+} from './preference';
 
 const empty = toPreferenceForm({});
 const errorPaths = (change: object) =>
@@ -52,5 +60,23 @@ describe('countPreference', () => {
         smoker: 'N',
       }),
     ).toBe(4);
+  });
+});
+
+describe('서비스별 조건', () => {
+  it('연 소득과 결혼·가족은 소개팅에서 숨기고, 학력과 종교는 보여 준다', () => {
+    expect(preferenceGroupsOf('DATE')).not.toContain('family');
+    expect(preferenceFieldsOf('career', 'DATE')).toEqual(['jobCategories', 'educationLevels']);
+    expect(preferenceFieldsOf('lifestyle', 'DATE')).toContain('religions');
+    expect(preferenceGroupsOf('MATCH')).toContain('family');
+    expect(countPreference({ incomeRanges: ['PRIVATE'], hasChildren: 'N' }, 'DATE')).toBe(0);
+    expect(countPreference({ incomeRanges: ['PRIVATE'], hasChildren: 'N' }, 'MATCH')).toBe(2);
+  });
+
+  it('숨긴 연 소득 조건은 지우지 않고 그대로 보낸다', () => {
+    const values = toPreferenceForm({ incomeRanges: ['PRIVATE'] });
+    expect(toPreferencePatch('career', values)).toEqual({
+      career: { jobCategories: [], incomeRanges: ['PRIVATE'], educationLevels: [] },
+    });
   });
 });

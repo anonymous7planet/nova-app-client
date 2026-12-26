@@ -1,18 +1,18 @@
 /**
  * 이상형 폼 ↔ 서버 값
  *
- * 서버는 보낸 값으로 **모두** 바꾼다. 그래서 화면의 값을 전부 보내고, 비운 칸은 `null`·빈 목록으로 보낸다.
+ * 묶음별로 저장한다. 보낸 묶음 안에서 뺀 조건은 지워지므로, 비운 칸도 `null`·빈 목록으로 보낸다.
  */
 import { z } from 'zod';
 import type { YesNo } from '@/shared/api/codes';
-import type { Preference } from './types';
+import type { Preference, ServiceMode } from './types';
 
 export const AGE_RANGE = { min: 19, max: 99 } as const;
 export const HEIGHT_RANGE = { min: 50, max: 250 } as const;
 /** 고를 수 있는 시/도 수 */
 export const PREFERENCE_CITY_MAX = 3;
 
-/** 서버 코드 목록에서 고르는 조건 (폼 이름 → 서버 코드 이름). 화면에도 이 순서로 나온다 */
+/** 서버 코드 목록에서 고르는 조건 (폼 이름 → 서버 코드 이름) */
 export const PREFERENCE_CODES = {
   maritalStatuses: 'maritalStatus',
   marriagePlans: 'marriagePlan',
@@ -27,7 +27,42 @@ export const PREFERENCE_CODES = {
   hobbies: 'hobby',
 } as const satisfies Partial<Record<keyof Preference, string>>;
 type CodeListName = keyof typeof PREFERENCE_CODES;
-export const PREFERENCE_CODE_NAMES = Object.keys(PREFERENCE_CODES) as CodeListName[];
+const PREFERENCE_CODE_NAMES = Object.keys(PREFERENCE_CODES) as CodeListName[];
+
+/** 묶음마다 들어 있는 조건 (nova-api `PreferenceDto.PatchRequest`). 화면에도 이 순서로 나온다 */
+export const PREFERENCE_GROUP_FIELDS = {
+  basic: ['minAge', 'maxAge', 'minHeight', 'maxHeight', 'cities'],
+  hobby: ['hobbies'],
+  appearance: ['bodyTypes', 'mbtis', 'bloodTypes'],
+  career: ['jobCategories', 'incomeRanges', 'educationLevels'],
+  lifestyle: ['smoker', 'drinker', 'religions'],
+  family: ['maritalStatuses', 'hasChildren', 'marriagePlans', 'siblingOrders'],
+} as const satisfies Record<string, readonly (keyof Preference)[]>;
+export type PreferenceGroup = keyof typeof PREFERENCE_GROUP_FIELDS;
+const PREFERENCE_GROUPS = Object.keys(PREFERENCE_GROUP_FIELDS) as PreferenceGroup[];
+
+/** 맞선에서만 보여 주는 조건: 연 소득과 결혼·가족 묶음 */
+const MATCH_ONLY = new Set<keyof Preference>(['incomeRanges', ...PREFERENCE_GROUP_FIELDS.family]);
+
+/** 묶음에서 이 서비스에 보여 줄 조건. 숨긴 조건도 저장할 때는 원래 값을 함께 보낸다 */
+export function preferenceFieldsOf(
+  group: PreferenceGroup,
+  service: ServiceMode | null,
+): (keyof Preference)[] {
+  return PREFERENCE_GROUP_FIELDS[group].filter(
+    (name) => service !== 'DATE' || !MATCH_ONLY.has(name),
+  );
+}
+
+/** 묶음 이름의 번역 키 (`member:preference.group.*`). 연 소득을 숨기면 이름에서도 뺀다 */
+export function preferenceGroupName(group: PreferenceGroup, service: ServiceMode | null) {
+  return group === 'career' && service === 'DATE' ? 'careerWithoutIncome' : group;
+}
+
+/** 이 서비스에 보여 줄 묶음 */
+export function preferenceGroupsOf(service: ServiceMode | null): PreferenceGroup[] {
+  return PREFERENCE_GROUPS.filter((group) => preferenceFieldsOf(group, service).length > 0);
+}
 
 const optionalNumber = ({ min, max }: { min: number; max: number }) =>
   z
@@ -93,9 +128,17 @@ export function toPreferenceForm(preference: Partial<Preference>): PreferenceFor
   };
 }
 
-/** 정해 둔 조건의 수. 나이와 키는 최소·최대를 묶어 하나로 센다 */
-export function countPreference(preference: Partial<Preference>): number {
-  const { minAge, maxAge, minHeight, maxHeight, ...rest } = preference;
+/** 정해 둔 조건 중 이 서비스에 보여 주는 것의 수. 나이와 키는 최소·최대를 묶어 하나로 센다 */
+export function countPreference(
+  preference: Partial<Preference>,
+  service: ServiceMode | null = null,
+): number {
+  const visible = preferenceGroupsOf(service)
+    .flatMap((group) => preferenceFieldsOf(group, service))
+    .map((name) => [name, preference[name]]);
+  const { minAge, maxAge, minHeight, maxHeight, ...rest } = Object.fromEntries(
+    visible,
+  ) as Partial<Preference>;
   const ranges = [minAge ?? maxAge, minHeight ?? maxHeight];
   return [...ranges, ...Object.values(rest)].filter((value) =>
     Array.isArray(value) ? value.length > 0 : value != null,
@@ -113,4 +156,11 @@ export function toPreference(values: PreferenceFormValues): Preference {
     drinker: toYesNoOrNull(values.drinker),
     hasChildren: toYesNoOrNull(values.hasChildren),
   };
+}
+
+/** 이 묶음만 담은 요청 */
+export function toPreferencePatch(group: PreferenceGroup, values: PreferenceFormValues) {
+  const preference = toPreference(values);
+  const entries = PREFERENCE_GROUP_FIELDS[group].map((name) => [name, preference[name]]);
+  return { [group]: Object.fromEntries(entries) as Partial<Preference> };
 }

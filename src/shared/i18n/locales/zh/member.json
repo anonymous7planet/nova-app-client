@@ -103,11 +103,9 @@
     }
   },
   "preference": {
-    "title": "理想型",
-    "notice": "优先为您推荐符合条件的人。留空表示不限。",
+    "notice": "条件设置得越详细，就越能优先遇到接近理想型的人。留空表示不限。",
     "applyNotice": "今天的推荐不变，从下次推荐开始生效。",
     "any": "不限",
-    "reset": "全部清空",
     "saved": "理想型已保存。",
     "error": {
       "age": "请输入 19~99 之间的数字。",
@@ -138,7 +136,26 @@
     "mine": "我的理想型",
     "mineDesc": "想认识的人",
     "notSet": "请设置",
-    "count": "{{count}}个条件"
+    "count": "{{count}}个条件",
+    "group": {
+      "basic": "年龄·身高·地区",
+      "hobby": "兴趣",
+      "appearance": "外貌·性格",
+      "career": "职业·收入·学历",
+      "lifestyle": "生活习惯",
+      "family": "婚姻·家庭",
+      "careerWithoutIncome": "职业·学历"
+    },
+    "range": {
+      "age": "{{range}}岁",
+      "height": "{{range}}cm"
+    },
+    "clear": "全部设为不限",
+    "clearConfirm": {
+      "title": "要清除所有条件吗？",
+      "message": "已设置的条件将全部变为不限。"
+    },
+    "required": "您还没有保存理想型。请至少保存一组，如果没有条件，请点击“全部设为不限”。"
   },
   "mode": {
     "title": "我的模式",
