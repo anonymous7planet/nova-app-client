@@ -1,14 +1,16 @@
-/** 내 정보 화면 (`/me`): 내 사진·이름과 계정 메뉴 */
+/** 내 정보 화면 (`/me`): 내 사진·이름, 내 프로필·이상형, 계정 메뉴 */
 import { useRouter, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
-import { useApproval, useModes } from '@/features/account';
+import { Pressable, Text, View } from 'react-native';
+import { useApproval, useModes, usePreferenceCount } from '@/features/account';
 import { useAuthStore, useLogout } from '@/features/auth';
-import { PhotoStrip } from '@/features/photo';
+import { useMyProfileImages } from '@/features/photo';
 import { useMyInfo } from '@/features/profile';
+import { fromYesNo } from '@/shared/api/codes';
+import { AuthImage } from '@/shared/ui/AuthImage';
 import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
-import type { IconProps } from '@/shared/ui/Icon';
+import { Icon, type IconProps } from '@/shared/ui/Icon';
 import { ListItem } from '@/shared/ui/ListItem';
 import { Screen } from '@/shared/ui/Screen';
 
@@ -22,19 +24,20 @@ interface MenuItem {
 export default function MyPage() {
   const { t } = useTranslation();
   const { t: tMember } = useTranslation('member');
+  const { t: tAuth } = useTranslation('auth');
   const { t: tSupport } = useTranslation('support');
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
   const { data: info } = useMyInfo();
-  const { data: modes } = useModes();
+  const { data: modes, isError: isModesFailed } = useModes();
+  // 이상형은 소개팅/맞선에서만 쓴다. 모드를 확인하지 못했으면 감추지 않는다
+  const isDatingOn = modes ? modes.datingEnabled : isModesFailed;
+  const { data: photos } = useMyProfileImages();
+  const mainPhoto = photos?.find(({ isMain }) => fromYesNo(isMain)) ?? photos?.[0];
   const { data: approval } = useApproval();
   const logout = useLogout();
 
-  const profileMenu: MenuItem[] = [
-    { icon: 'create-outline', label: t('profile.title'), href: '/profile-edit' },
-    { icon: 'images-outline', label: t('me.managePhotos'), href: '/photos' },
-    { icon: 'heart-outline', label: tMember('preference.title'), href: '/preference' },
-  ];
+  const profileMenu: MenuItem[] = [];
   if (modes) {
     const enabled = [
       modes.friendEnabled && tMember('mode.FRIEND.name'),
@@ -73,23 +76,87 @@ export default function MyPage() {
 
   return (
     <Screen hasTabBar>
-      <View>
-        <Text accessibilityRole="header" className="text-2xl font-bold text-foreground">
-          {info?.nickname ?? user?.name}
-        </Text>
-        <Text className="text-sm text-muted-foreground">{user?.email}</Text>
+      <View className="flex-row items-center gap-3">
+        <AuthImage
+          url={mainPhoto?.url}
+          label={tAuth('photo.main')}
+          className="h-16 w-16 rounded-full"
+        />
+        <View className="flex-1">
+          <Text accessibilityRole="header" className="text-2xl font-bold text-foreground">
+            {info?.nickname ?? user?.name}
+          </Text>
+          <Text className="text-sm text-muted-foreground">{user?.email}</Text>
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('me.managePhotos')}
+          onPress={() => router.push('/photos')}
+          className="h-12 w-12 items-center justify-center active:opacity-60"
+        >
+          <Icon name="images-outline" className="text-primary" />
+        </Pressable>
       </View>
-      <PhotoStrip />
-      {[profileMenu, supportMenu].map((menu, index) => (
-        <Card key={index} className="px-5 py-2">
-          {menu.map(({ href, ...item }) => (
-            <ListItem key={item.label} {...item} onPress={() => router.push(href)} />
-          ))}
-        </Card>
-      ))}
+      <View className="flex-row gap-3">
+        <ProfileCard
+          icon="person-circle-outline"
+          title={t('me.profile')}
+          description={t('me.profileDesc')}
+          onPress={() => router.push('/profile-edit')}
+        />
+        {isDatingOn && <PreferenceCard onPress={() => router.push('/preference')} />}
+      </View>
+      {[profileMenu, supportMenu]
+        .filter((menu) => menu.length > 0)
+        .map((menu, index) => (
+          <Card key={index} className="px-5 py-2">
+            {menu.map(({ href, ...item }) => (
+              <ListItem key={item.label} {...item} onPress={() => router.push(href)} />
+            ))}
+          </Card>
+        ))}
       <Button variant="outline" loading={logout.isPending} onPress={() => logout.mutate()}>
         {t('nav.logout')}
       </Button>
     </Screen>
+  );
+}
+
+function PreferenceCard({ onPress }: { onPress: () => void }) {
+  const { t } = useTranslation('member');
+  const { data: count } = usePreferenceCount();
+  const status = count === 0 ? t('preference.notSet') : t('preference.count', { count });
+  return (
+    <ProfileCard
+      icon="heart-circle-outline"
+      title={t('preference.mine')}
+      description={t('preference.mineDesc')}
+      status={count === undefined ? undefined : status}
+      onPress={onPress}
+    />
+  );
+}
+
+interface ProfileCardProps {
+  icon: IconProps['name'];
+  title: string;
+  description: string;
+  status?: string;
+  onPress: () => void;
+}
+
+function ProfileCard({ icon, title, description, status, onPress }: ProfileCardProps) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={status ? `${title}, ${status}` : title}
+      onPress={onPress}
+      className="flex-1 gap-1 rounded-xl border border-border bg-card p-4 active:opacity-60"
+    >
+      <Icon name={icon} size={28} className="text-primary" />
+      <Text className="text-base font-semibold text-foreground">{title}</Text>
+      <Text className="text-sm text-muted-foreground">{description}</Text>
+      {status && <Text className="text-sm font-semibold text-primary">{status}</Text>}
+    </Pressable>
   );
 }

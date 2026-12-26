@@ -11,6 +11,7 @@ export {
   useIsApproved,
   useModes,
   usePreference,
+  usePreferenceCount,
   useSanctions,
 } from './hooks/useAccount';
 export { useSanctionAlert } from './hooks/useSanctionAlert';

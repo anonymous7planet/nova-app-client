@@ -81,7 +81,9 @@
     "logoutAll": "모든 기기에서 로그아웃",
     "logoutAllConfirmTitle": "모든 기기에서 로그아웃할까요?",
     "logoutAllConfirmMessage": "이 기기를 포함해 로그인된 모든 기기에서 로그아웃됩니다.",
-    "managePhotos": "사진 관리"
+    "managePhotos": "사진 관리",
+    "profile": "내 프로필",
+    "profileDesc": "나를 소개하는 정보"
   },
   "settings": {
     "title": "설정",

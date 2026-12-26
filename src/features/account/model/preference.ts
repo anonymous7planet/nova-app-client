@@ -93,6 +93,15 @@ export function toPreferenceForm(preference: Partial<Preference>): PreferenceFor
   };
 }
 
+/** 정해 둔 조건의 수. 나이와 키는 최소·최대를 묶어 하나로 센다 */
+export function countPreference(preference: Partial<Preference>): number {
+  const { minAge, maxAge, minHeight, maxHeight, ...rest } = preference;
+  const ranges = [minAge ?? maxAge, minHeight ?? maxHeight];
+  return [...ranges, ...Object.values(rest)].filter((value) =>
+    Array.isArray(value) ? value.length > 0 : value != null,
+  ).length;
+}
+
 export function toPreference(values: PreferenceFormValues): Preference {
   return {
     ...values,

@@ -133,7 +133,11 @@
       "smoker": "흡연",
       "drinker": "음주",
       "hasChildren": "자녀"
-    }
+    },
+    "mine": "내 이상형",
+    "mineDesc": "만나고 싶은 사람",
+    "notSet": "정해 주세요",
+    "count": "조건 {{count}}개"
   },
   "mode": {
     "title": "내 모드",
