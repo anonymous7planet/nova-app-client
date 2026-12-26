@@ -14,4 +14,5 @@ export {
   usePreferenceCount,
   useSanctions,
 } from './hooks/useAccount';
+export { isDatingPaused, type RequiredPlace } from './model/modes';
 export { useSanctionAlert } from './hooks/useSanctionAlert';

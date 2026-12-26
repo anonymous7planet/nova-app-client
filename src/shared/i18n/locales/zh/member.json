@@ -5,7 +5,8 @@
     "empty": "今天没有可推荐的会员，请明天再来看看。",
     "openPreference": "设置理想型",
     "datingOff": "约会/相亲已关闭。开启后，每天为您推荐合适的人。",
-    "turnOnDating": "开启约会/相亲"
+    "turnOnDating": "开启约会/相亲",
+    "fillRequired": "填写缺少的项目"
   },
   "card": {
     "open": "查看 {{nickname}}（{{age}} 岁）的资料",
@@ -161,6 +162,36 @@
       "title": "要关闭{{mode}}模式吗？",
       "message": "只会停止新的推荐，好友和聊天会保留。",
       "confirm": "关闭"
+    },
+    "required": {
+      "title": "要使用{{service}}，请填写以下项目。",
+      "paused": "由于缺少必填项目，推荐已暂停。全部填写后将恢复推荐。",
+      "place": {
+        "photos": "个人照片",
+        "profile": "我的资料",
+        "preference": "我的理想型"
+      },
+      "item": {
+        "PHOTO": "3张照片",
+        "HOBBY": "兴趣",
+        "INTRODUCTION": "自我介绍",
+        "HEIGHT": "身高",
+        "JOB": "职业",
+        "SMOKING": "吸烟",
+        "DRINKING": "饮酒",
+        "PREFERENCE": "保存一次（可以留空）",
+        "EDUCATION": "学历",
+        "INCOME": "收入",
+        "BODY_TYPE": "体型",
+        "RELIGION": "宗教",
+        "MARITAL_STATUS": "婚姻状况",
+        "CHILDREN": "子女",
+        "MARRIAGE_PLAN": "结婚计划",
+        "SIBLING": "兄弟姐妹",
+        "MBTI": "MBTI",
+        "BLOOD_TYPE": "血型",
+        "UNKNOWN": "其他项目"
+      }
     }
   },
   "serviceMode": {

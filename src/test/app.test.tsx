@@ -223,6 +223,36 @@ describe('내 모드', () => {
     expect(screen.getByRole('button', { name: '소개팅/맞선 켜기' })).toBeDisabled();
   });
 
+  it('항목이 모자라 소개가 멈췄으면 채우러 가고, 채우고 돌아오면 안내가 사라진다', async () => {
+    let missingItems = ['PREFERENCE'];
+    server.use(
+      http.get(API(MODES), () =>
+        HttpResponse.json(
+          ok({ ...DATE_MODES, requirements: [{ serviceMode: 'DATE', missingItems }] }),
+        ),
+      ),
+    );
+    reply('get', '/api/auth/v1/recommendations', []);
+    const press = await openApp(true);
+    await press.press(await screen.findByRole('button', { name: '모자란 항목 채우기' }));
+    await press.press(await screen.findByRole('button', { name: /^내 이상형, 한 번 저장/ }));
+    await waitFor(() => expect(screen).toHavePathname('/preference'));
+    missingItems = [];
+    await act(() => router.dismissTo('/modes'));
+    await waitFor(() => expect(screen.queryByText(/소개가 멈췄어요/)).toBeNull());
+  });
+
+  it('소개팅/맞선을 켠 회원에게는 사진을 3장부터라고 안내한다', async () => {
+    await openApp(true, '/photos');
+    expect(await screen.findByText(/사진을 3~5장/)).toBeOnTheScreen();
+  });
+
+  it('친구찾기만 쓰는 회원에게는 1장부터라고 안내한다', async () => {
+    reply('get', MODES, NEW_MEMBER_MODES);
+    await openApp(true, '/photos');
+    expect(await screen.findByText(/사진을 1~5장.*켜려면 3장이 필요/)).toBeOnTheScreen();
+  });
+
   it('모드 조회에 실패해도 소개는 보여 준다', async () => {
     replyError('get', MODES, 500, { code: 'COMMON-500-01' });
     await openApp(true);

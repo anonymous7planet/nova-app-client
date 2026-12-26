@@ -2,15 +2,32 @@ import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { reply, replyError } from '@/test/msw/reply';
 import { DATE_MODES, MATCH_MODES, NEW_MEMBER_MODES } from '@/test/msw/samples';
 import { renderWithProviders } from '@/test/render';
-import type { Modes } from '../model/types';
+import { useModes } from '../hooks/useAccount';
+import type { Modes, ServiceMode } from '../model/types';
 import { ModeForm } from './ModeForm';
 
 const MODES = '/api/auth/v1/members/me/modes';
 
+const onOpen = jest.fn();
+
+/** 실제 화면처럼 서버에서 다시 받은 내 모드로 그린다 */
+function TestForm({ initial }: { initial: Modes }) {
+  const { data } = useModes();
+  return <ModeForm modes={data ?? initial} onOpen={onOpen} />;
+}
+
+const missing = (serviceMode: ServiceMode, ...missingItems: string[]) => [
+  { serviceMode, missingItems },
+];
+
+/** 테스트 환경의 Android 스위치는 켜짐을 `on` 으로 갖는다 */
+const isSwitchOn = (name: string) => screen.getByLabelText(name).props.on;
+
 async function openForm(modes: Modes) {
+  reply('get', MODES, modes);
   const friend = reply('put', `${MODES}/FRIEND`, modes);
   const dating = reply('put', `${MODES}/DATING`, modes);
-  const { user } = await renderWithProviders(<ModeForm modes={modes} />);
+  const { user } = await renderWithProviders(<TestForm initial={modes} />);
   const toggle = (name: string, isOn: boolean) =>
     fireEvent(screen.getByLabelText(name), 'valueChange', isOn);
   return { user, friend, dating, toggle };
@@ -33,7 +50,7 @@ describe('ModeForm', () => {
     const { dating, toggle } = await openForm({ ...MATCH_MODES, datingEnabled: false });
     expect(screen.getByText(/맞선만 이용할 수 있어요/)).toBeOnTheScreen();
     await toggle('소개팅/맞선', true);
-    await waitFor(() => expect(dating[0]?.body).toEqual({ enabled: true }));
+    await waitFor(() => expect(dating[0]?.body).toEqual({ enabled: true, serviceMode: 'MATCH' }));
   });
 
   it('켜 둔 채로 서비스를 바꾸고, 지금 서비스를 누르면 보내지 않는다', async () => {
@@ -75,5 +92,63 @@ describe('ModeForm', () => {
     await toggle('소개팅/맞선', true);
     await user.press(screen.getByRole('radio', { name: '맞선' }));
     expect(await screen.findByText('나이에 맞지 않는 서비스입니다.')).toBeOnTheScreen();
+  });
+
+  it('항목이 모자라면 켜지 않고, 채울 화면을 열어 준다', async () => {
+    const { user, dating, toggle } = await openForm({
+      ...NEW_MEMBER_MODES,
+      requirements: missing('MATCH', 'PHOTO', 'INCOME', 'NEW_ITEM'),
+    });
+    await toggle('소개팅/맞선', true);
+    await user.press(screen.getByRole('radio', { name: '맞선' }));
+    expect(screen.getByText('맞선을 이용하려면 아래 항목을 채워 주세요.')).toBeOnTheScreen();
+    expect(isSwitchOn('소개팅/맞선')).toBe(false);
+    expect(dating).toHaveLength(0);
+    await user.press(screen.getByRole('button', { name: '내 프로필, 소득, 그 밖의 항목' }));
+    expect(onOpen).toHaveBeenLastCalledWith('profile');
+  });
+
+  it('쓰던 서비스를 바꿀 때 모자라면 원래 서비스를 그대로 둔다', async () => {
+    const { user, dating } = await openForm({
+      ...DATE_MODES,
+      requirements: missing('MATCH', 'INCOME'),
+    });
+    await user.press(screen.getByRole('radio', { name: '맞선' }));
+    expect(screen.getByRole('button', { name: '내 프로필, 소득' })).toBeOnTheScreen();
+    expect(screen.getByRole('radio', { name: '소개팅' })).toBeChecked();
+    expect(dating).toHaveLength(0);
+  });
+
+  it('이미 켰는데 모자라면 소개가 멈췄다고 알린다', async () => {
+    await openForm({ ...DATE_MODES, requirements: missing('DATE', 'PREFERENCE') });
+    expect(screen.getByText(/소개가 멈췄어요/)).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: /^내 이상형/ })).toBeOnTheScreen();
+  });
+
+  it('서버가 항목이 모자라다고 거절하면 다시 받아 보여 주고 꺼진 상태로 둔다', async () => {
+    const { user, toggle } = await openForm(NEW_MEMBER_MODES);
+    await toggle('소개팅/맞선', true);
+    replyError('put', `${MODES}/DATING`, 400, {
+      code: 'AUTH-400-25',
+      message: '항목이 모자랍니다.',
+    });
+    reply('get', MODES, { ...NEW_MEMBER_MODES, requirements: missing('DATE', 'HOBBY') });
+    await user.press(screen.getByRole('radio', { name: '소개팅' }));
+    expect(await screen.findByRole('button', { name: '내 프로필, 관심사' })).toBeOnTheScreen();
+    expect(isSwitchOn('소개팅/맞선')).toBe(false);
+  });
+
+  it('다른 기기에서 먼저 꺼서 거절되면 이유를 알리고 켜진 상태로 돌아온다', async () => {
+    const { user, toggle } = await openForm(DATE_MODES);
+    replyError('put', `${MODES}/FRIEND`, 400, {
+      code: 'AUTH-400-26',
+      message: '하나는 켜 두어야 합니다.',
+    });
+    reply('get', MODES, NEW_MEMBER_MODES);
+    await toggle('친구찾기', false);
+    await user.press(await screen.findByRole('button', { name: '끄기' }));
+    expect(await screen.findByText('하나는 켜 두어야 합니다.')).toBeOnTheScreen();
+    await waitFor(() => expect(isSwitchOn('소개팅/맞선')).toBe(false));
+    expect(isSwitchOn('친구찾기')).toBe(true);
   });
 });
