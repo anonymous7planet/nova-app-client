@@ -37,6 +37,8 @@ export interface Modes {
   serviceMode: ServiceMode;
   /** 내 나이에 고를 수 있는 서비스 */
   selectable: ServiceMode[];
+  /** 고를 수 있는 서비스마다 더 채워야 하는 항목. 앱이 모르는 항목 코드가 올 수 있다 */
+  requirements: { serviceMode: ServiceMode; missingItems: string[] }[];
 }
 
 export interface ModeChangeRequest {

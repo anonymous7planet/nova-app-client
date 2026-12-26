@@ -72,7 +72,7 @@ export function useChangeMode() {
       // 켜거나 끄면 오늘의 소개가 바로 달라진다
       void refreshRelations(queryClient);
     },
-    // 생일이나 성별이 바뀌어 거절됐을 수 있다. 고를 수 있는 것을 다시 받는다
+    // 필수 항목이 모자라거나 다른 기기에서 바꿔 거절됐을 수 있다. 지금 상태를 다시 받는다
     onError: () => queryClient.invalidateQueries({ queryKey: accountKeys.modes }),
   });
 }

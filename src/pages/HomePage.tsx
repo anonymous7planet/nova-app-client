@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
-import { ApprovalGate, useModes, useSanctionAlert } from '@/features/account';
+import { ApprovalGate, isDatingPaused, useModes, useSanctionAlert } from '@/features/account';
 import { useAuthStore } from '@/features/auth';
 import { DisplayBanners, DisplayPopups } from '@/features/display';
 import { RecommendationCard, useRecommendations } from '@/features/member';
@@ -74,6 +74,14 @@ function TodayMembers() {
                 >
                   {t('home.turnOnDating')}
                 </Button>
+              }
+            />
+          ) : members.length === 0 && modes.data && isDatingPaused(modes.data) ? (
+            <EmptyState
+              icon="alert-circle-outline"
+              message={t('mode.required.paused')}
+              action={
+                <Button onPress={() => router.push('/modes')}>{t('home.fillRequired')}</Button>
               }
             />
           ) : members.length === 0 ? (

@@ -5,7 +5,8 @@
     "empty": "No introductions today. Please check again tomorrow.",
     "openPreference": "Set my preferences",
     "datingOff": "Dating / Matchmaking is off. Turn it on to meet someone new every day.",
-    "turnOnDating": "Turn on Dating / Matchmaking"
+    "turnOnDating": "Turn on Dating / Matchmaking",
+    "fillRequired": "Fill in missing items"
   },
   "card": {
     "open": "View profile of {{nickname}}, {{age}}",
@@ -161,6 +162,36 @@
       "title": "Turn off {{mode}}?",
       "message": "Only new introductions stop. Your friends and chats stay.",
       "confirm": "Turn off"
+    },
+    "required": {
+      "title": "To use {{service}}, please fill in the items below.",
+      "paused": "Introductions are paused because required items are missing. They resume once everything is filled in.",
+      "place": {
+        "photos": "Profile photos",
+        "profile": "My profile",
+        "preference": "My preferences"
+      },
+      "item": {
+        "PHOTO": "3 photos",
+        "HOBBY": "Interests",
+        "INTRODUCTION": "Introduction",
+        "HEIGHT": "Height",
+        "JOB": "Job",
+        "SMOKING": "Smoking",
+        "DRINKING": "Drinking",
+        "PREFERENCE": "Save once (you can leave it blank)",
+        "EDUCATION": "Education",
+        "INCOME": "Income",
+        "BODY_TYPE": "Body type",
+        "RELIGION": "Religion",
+        "MARITAL_STATUS": "Marital status",
+        "CHILDREN": "Children",
+        "MARRIAGE_PLAN": "Marriage plans",
+        "SIBLING": "Siblings",
+        "MBTI": "MBTI",
+        "BLOOD_TYPE": "Blood type",
+        "UNKNOWN": "Other items"
+      }
     }
   },
   "serviceMode": {

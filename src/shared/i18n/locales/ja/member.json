@@ -5,7 +5,8 @@
     "empty": "今日ご紹介できる会員はいません。明日またご確認ください。",
     "openPreference": "理想のタイプを設定",
     "datingOff": "出会い・お見合いがオフになっています。オンにすると、毎日相性の良い方をご紹介します。",
-    "turnOnDating": "出会い・お見合いをオンにする"
+    "turnOnDating": "出会い・お見合いをオンにする",
+    "fillRequired": "足りない項目を入力"
   },
   "card": {
     "open": "{{nickname}}、{{age}}歳のプロフィールを見る",
@@ -161,6 +162,36 @@
       "title": "{{mode}}をオフにしますか？",
       "message": "新しい紹介だけが止まり、友だちとチャットは残ります。",
       "confirm": "オフにする"
+    },
+    "required": {
+      "title": "{{service}}を利用するには、以下の項目を入力してください。",
+      "paused": "必須項目が足りないため、紹介が止まっています。すべて入力すると再開します。",
+      "place": {
+        "photos": "プロフィール写真",
+        "profile": "マイプロフィール",
+        "preference": "理想のタイプ"
+      },
+      "item": {
+        "PHOTO": "写真3枚",
+        "HOBBY": "趣味・関心",
+        "INTRODUCTION": "自己紹介",
+        "HEIGHT": "身長",
+        "JOB": "職業",
+        "SMOKING": "喫煙",
+        "DRINKING": "飲酒",
+        "PREFERENCE": "一度保存する（空欄でもかまいません）",
+        "EDUCATION": "学歴",
+        "INCOME": "収入",
+        "BODY_TYPE": "体型",
+        "RELIGION": "宗教",
+        "MARITAL_STATUS": "婚姻状況",
+        "CHILDREN": "子ども",
+        "MARRIAGE_PLAN": "結婚の予定",
+        "SIBLING": "兄弟姉妹",
+        "MBTI": "MBTI",
+        "BLOOD_TYPE": "血液型",
+        "UNKNOWN": "その他の項目"
+      }
     }
   },
   "serviceMode": {

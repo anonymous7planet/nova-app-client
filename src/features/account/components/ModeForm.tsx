@@ -2,10 +2,12 @@
  * 친구찾기와 소개팅/맞선을 켜고 끈다. 둘 중 하나는 켜 두어야 한다.
  *
  * 소개팅과 맞선 중 무엇을 고를 수 있는지는 서버가 나이를 보고 정한다. 둘 다 되는 나이면 골라야 켜진다.
+ * 필수 항목이 모자라면 켜지 않고, 무엇을 채워야 하는지 보여 준다.
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
+import { isNovaApiError } from '@/shared/api/NovaApiError';
 import { Card } from '@/shared/ui/Card';
 import { dialog } from '@/shared/ui/dialog/dialogStore';
 import { Icon } from '@/shared/ui/Icon';
@@ -13,27 +15,54 @@ import { Notice } from '@/shared/ui/Notice';
 import { SwitchRow } from '@/shared/ui/SwitchRow';
 import { toast } from '@/shared/ui/toast/toastStore';
 import { cn } from '@/shared/utils/cn';
+import { ACCOUNT_ERROR } from '../api/accountApi';
 import { useChangeMode } from '../hooks/useAccount';
+import { missingItemsOf, type RequiredPlace } from '../model/modes';
 import type { MemberMode, Modes, ServiceMode } from '../model/types';
+import { RequiredItems } from './RequiredItems';
 
-export function ModeForm({ modes }: { modes: Modes }) {
+export interface ModeFormProps {
+  modes: Modes;
+  /** 모자란 항목을 채우는 화면 열기 */
+  onOpen: (place: RequiredPlace) => void;
+}
+
+export function ModeForm({ modes, onOpen }: ModeFormProps) {
   const { t } = useTranslation('member');
   const change = useChangeMode();
   /** 켜기를 눌렀지만 소개팅·맞선을 아직 고르지 않음 */
   const [isChoosing, setIsChoosing] = useState(false);
+  /** 켜거나 바꾸려 했지만 항목이 모자라 못 한 서비스 */
+  const [blocked, setBlocked] = useState<ServiceMode | null>(null);
   const { friendEnabled, datingEnabled, datingAvailable, serviceMode, selectable } = modes;
   const canChoose = selectable.length > 1;
 
-  const turnOn = (mode: MemberMode, selected?: ServiceMode) =>
+  const turnOnFriend = () =>
     change.mutate(
-      { mode, enabled: true, serviceMode: selected },
+      { mode: 'FRIEND', enabled: true },
+      { onSuccess: () => toast.success(t('mode.saved')) },
+    );
+
+  const turnOnDating = (selected: ServiceMode) => {
+    setIsChoosing(false);
+    if (missingItemsOf(modes, selected).length > 0) {
+      setBlocked(selected);
+      return;
+    }
+    setBlocked(null);
+    change.mutate(
+      { mode: 'DATING', enabled: true, serviceMode: selected },
       {
-        onSuccess: () => {
-          setIsChoosing(false);
-          toast.success(t('mode.saved'));
+        onSuccess: () => toast.success(t('mode.saved')),
+        // 그사이 항목이 비었을 수 있다. 다시 받은 내 모드로 모자란 항목을 보여 준다
+        onError: (error) => {
+          if (isNovaApiError(error) && error.code === ACCOUNT_ERROR.DATING_ITEMS_MISSING) {
+            setBlocked(selected);
+          }
         },
       },
     );
+  };
 
   const turnOff = async (mode: MemberMode) => {
     if (!friendEnabled || !datingEnabled) {
@@ -50,8 +79,9 @@ export function ModeForm({ modes }: { modes: Modes }) {
   };
 
   const toggleDating = (isOn: boolean) => {
+    setBlocked(null);
     if (isOn && canChoose) setIsChoosing(true);
-    else if (isOn) turnOn('DATING');
+    else if (isOn) turnOnDating(serviceMode);
     else if (isChoosing) setIsChoosing(false);
     else void turnOff('DATING');
   };
@@ -61,6 +91,11 @@ export function ModeForm({ modes }: { modes: Modes }) {
     ? t('mode.DATING.desc')
     : t('mode.DATING.only', { service: t(`serviceMode.${serviceMode}.name`) });
 
+  // 바꾸려던 서비스가 먼저다. 없으면 이미 켠 서비스의 모자란 항목을 보여 준다
+  const target = blocked ?? (datingEnabled ? serviceMode : null);
+  const missing = target ? missingItemsOf(modes, target) : [];
+  const isPaused = datingEnabled && target === serviceMode;
+
   return (
     <View className="gap-4">
       <Card className="px-5 py-3">
@@ -69,7 +104,7 @@ export function ModeForm({ modes }: { modes: Modes }) {
           description={t('mode.FRIEND.desc')}
           value={friendEnabled}
           disabled={change.isPending}
-          onValueChange={(isOn) => (isOn ? turnOn('FRIEND') : void turnOff('FRIEND'))}
+          onValueChange={(isOn) => (isOn ? turnOnFriend() : void turnOff('FRIEND'))}
         />
       </Card>
       <Card className="gap-3 px-5 py-3">
@@ -90,9 +125,20 @@ export function ModeForm({ modes }: { modes: Modes }) {
               options={selectable}
               selected={datingEnabled ? serviceMode : null}
               disabled={change.isPending}
-              onSelect={(selected) => turnOn('DATING', selected)}
+              onSelect={turnOnDating}
             />
           </>
+        )}
+        {target && missing.length > 0 && (
+          <RequiredItems
+            title={
+              isPaused
+                ? t('mode.required.paused')
+                : t('mode.required.title', { service: t(`serviceMode.${target}.name`) })
+            }
+            codes={missing}
+            onOpen={onOpen}
+          />
         )}
       </Card>
       <Notice items={[t('serviceMode.notice')]} />

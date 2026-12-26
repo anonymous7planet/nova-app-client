@@ -123,6 +123,10 @@ export const DATE_MODES: Modes = {
   datingAvailable: true,
   serviceMode: 'DATE',
   selectable: ['DATE', 'MATCH'],
+  requirements: [
+    { serviceMode: 'DATE', missingItems: [] },
+    { serviceMode: 'MATCH', missingItems: [] },
+  ],
 };
 export const MATCH_MODES: Modes = { ...DATE_MODES, serviceMode: 'MATCH', selectable: ['MATCH'] };
 /** 새로 가입한 회원. 꺼져 있어도 `serviceMode` 는 온다 */

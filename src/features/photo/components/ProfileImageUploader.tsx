@@ -1,5 +1,5 @@
 /**
- * 프로필 사진 3~5장 고르기 → 순서 바꾸기 → 올리기
+ * 프로필 사진 고르기 → 순서 바꾸기 → 올리기
  *
  * 전체 교체라서 지금 사진 중 일부만 남길 수는 없다. 첫 장이 대표 사진이 된다.
  */
@@ -12,14 +12,27 @@ import { Badge } from '@/shared/ui/Badge';
 import { Button } from '@/shared/ui/Button';
 import { Icon, type IconProps } from '@/shared/ui/Icon';
 import { useUploadProfileImages } from '../hooks/useProfileImages';
-import { moveItem, PROFILE_IMAGE_RULE, validateProfileImages } from '../model/profileImage';
+import {
+  minProfileImages,
+  moveItem,
+  PROFILE_IMAGE_MAX,
+  validateProfileImages,
+} from '../model/profileImage';
 
-export function ProfileImageUploader({ onUploaded }: { onUploaded: () => void }) {
+export interface ProfileImageUploaderProps {
+  /** 소개팅/맞선을 켠 회원은 사진이 더 많이 필요하다 */
+  isDatingEnabled: boolean;
+  onUploaded: () => void;
+}
+
+export function ProfileImageUploader({ isDatingEnabled, onUploaded }: ProfileImageUploaderProps) {
   const { t } = useTranslation('auth');
   const upload = useUploadProfileImages();
   const [files, setFiles] = useState<PickedFile[]>([]);
-  const error = files.length > 0 ? validateProfileImages(files) : null;
-  const remaining = PROFILE_IMAGE_RULE.max - files.length;
+  const min = minProfileImages(isDatingEnabled);
+  const range = { min, max: PROFILE_IMAGE_MAX };
+  const error = files.length > 0 ? validateProfileImages(files, min) : null;
+  const remaining = PROFILE_IMAGE_MAX - files.length;
 
   const add = async () => {
     const picked = await pickImages(remaining);
@@ -38,7 +51,8 @@ export function ProfileImageUploader({ onUploaded }: { onUploaded: () => void })
   return (
     <View className="gap-3">
       <Text className="text-sm leading-5 text-muted-foreground">
-        {t('photo.hint', PROFILE_IMAGE_RULE)}
+        {t('photo.hint', range)}
+        {!isDatingEnabled && ` ${t('photo.datingHint', { min: minProfileImages(true) })}`}
       </Text>
 
       {files.map((file, index) => {
@@ -91,14 +105,14 @@ export function ProfileImageUploader({ onUploaded }: { onUploaded: () => void })
         >
           <Icon name="images-outline" className="text-primary" />
           <Text className="text-sm text-muted-foreground">
-            {t('photo.add')} ({files.length}/{PROFILE_IMAGE_RULE.max})
+            {t('photo.add')} ({files.length}/{PROFILE_IMAGE_MAX})
           </Text>
         </Pressable>
       )}
 
       {error && (
         <Text role="alert" className="text-sm text-danger">
-          {t(`photo.error.${error}`, PROFILE_IMAGE_RULE)}
+          {t(`photo.error.${error}`, range)}
         </Text>
       )}
       <Button
