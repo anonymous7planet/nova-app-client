@@ -1,17 +1,19 @@
 import { useTranslation } from 'react-i18next';
 import { FlatList, Text, View } from 'react-native';
 import { MemberRow } from '@/features/member';
+import type { MemberMode } from '@/shared/api/codes';
 import { useFormatter } from '@/shared/hooks/useFormatter';
 import { Badge } from '@/shared/ui/Badge';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import type { ChatRoom } from '../model/types';
 
 export interface ChatRoomListProps {
+  mode: MemberMode;
   rooms: readonly ChatRoom[];
   onOpenRoom: (roomId: number) => void;
 }
 
-export function ChatRoomList({ rooms, onOpenRoom }: ChatRoomListProps) {
+export function ChatRoomList({ mode, rooms, onOpenRoom }: ChatRoomListProps) {
   const { t } = useTranslation('chat');
   const format = useFormatter();
 
@@ -25,10 +27,16 @@ export function ChatRoomList({ rooms, onOpenRoom }: ChatRoomListProps) {
       data={rooms}
       keyExtractor={(room) => String(room.roomId)}
       contentContainerClassName="w-full max-w-lg self-center px-4 py-2"
-      ListEmptyComponent={<EmptyState icon="chatbubbles-outline" message={t('room.empty')} />}
+      ListEmptyComponent={
+        <EmptyState
+          icon="chatbubbles-outline"
+          message={t(mode === 'FRIEND' ? 'room.emptyFriend' : 'room.empty')}
+        />
+      }
       renderItem={({ item }) => (
         <MemberRow
           member={item.member}
+          isAgeHidden={mode === 'FRIEND'}
           description={preview(item)}
           onPress={() => onOpenRoom(item.roomId)}
           right={

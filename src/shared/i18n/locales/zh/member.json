@@ -59,7 +59,8 @@
       "title": "解除与 {{nickname}} 的好友关系吗？",
       "message": "双方将无法发送消息，也不能再次申请。",
       "confirm": "解除好友"
-    }
+    },
+    "emptyFriend": "在聚会中认识的朋友会显示在这里。"
   },
   "block": {
     "title": "已屏蔽的会员",
@@ -209,7 +210,8 @@
         "BLOOD_TYPE": "血型",
         "UNKNOWN": "其他项目"
       }
-    }
+    },
+    "hasNew": "有新消息"
   },
   "serviceMode": {
     "DATE": {

@@ -22,11 +22,12 @@ export function SentRequests({ requests, onOpenMember }: RequestListProps) {
   if (requests.length === 0) {
     return <EmptyState icon="paper-plane-outline" message={t('friend.emptySent')} />;
   }
-  return requests.map(({ requestId, member, status }) => (
+  return requests.map(({ requestId, mode, member, status }) => (
     <MemberRow
       key={requestId}
       member={member}
-      onPress={() => onOpenMember(member.userUuid)}
+      isAgeHidden={mode === 'FRIEND'}
+      onPress={onOpenMember && (() => onOpenMember(member.userUuid))}
       right={
         <View className="flex-row items-center gap-2">
           <Badge tone={TONES[status]} className="self-center">

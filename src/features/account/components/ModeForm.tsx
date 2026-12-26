@@ -8,6 +8,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 import { isNovaApiError } from '@/shared/api/NovaApiError';
+import type { MemberMode } from '@/shared/api/codes';
 import { Card } from '@/shared/ui/Card';
 import { dialog } from '@/shared/ui/dialog/dialogStore';
 import { Icon } from '@/shared/ui/Icon';
@@ -18,7 +19,7 @@ import { cn } from '@/shared/utils/cn';
 import { ACCOUNT_ERROR } from '../api/accountApi';
 import { useChangeMode } from '../hooks/useAccount';
 import { missingItemsOf, type RequiredPlace } from '../model/modes';
-import type { MemberMode, Modes, ServiceMode } from '../model/types';
+import type { Modes, ServiceMode } from '../model/types';
 import { RequiredItems } from './RequiredItems';
 
 export interface ModeFormProps {

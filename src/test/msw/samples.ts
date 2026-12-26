@@ -61,6 +61,7 @@ export const chatMessage = (messageId: number, change: Partial<ChatMessage> = {}
 
 export const JIWOO_ROOM: ChatRoom = {
   roomId: 7,
+  mode: 'DATING',
   member: JIWOO,
   lastMessage: chatMessage(12, { content: '내일 카페 어때요?' }),
   lastActiveAt: '2026-12-24 20:12:00',
@@ -163,6 +164,7 @@ export const notification = (
 ): AppNotification => ({
   notificationId,
   type,
+  mode: null,
   member: null,
   referenceId: null,
   read: false,

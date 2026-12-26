@@ -4,6 +4,7 @@ import type { FriendRequest, FriendRequestStatus } from './types';
 
 const request = (requestId: number, status: FriendRequestStatus): FriendRequest => ({
   requestId,
+  mode: 'DATING',
   member: JIWOO,
   status,
   requestedAt: '2026-12-24 10:00:00',
@@ -18,7 +19,7 @@ describe('findRelation', () => {
   });
 
   it('친구면 예전 요청 기록보다 먼저다', () => {
-    const friend = { member: JIWOO, friendsSince: '2026-12-24 10:00:00' };
+    const friend = { mode: 'DATING' as const, member: JIWOO, friendsSince: '2026-12-24 10:00:00' };
     expect(find([friend], [], [request(1, 'ACCEPTED')])).toEqual({ type: 'friend' });
   });
 

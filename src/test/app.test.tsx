@@ -35,6 +35,7 @@ async function openApp(isLoggedIn: boolean, initialUrl = '/') {
 
 const receivedRequest = {
   requestId: 31,
+  mode: 'DATING',
   member: HARIN,
   status: 'PENDING',
   requestedAt: '2026-12-24 10:00:00',
@@ -134,7 +135,7 @@ describe('소개와 친구', () => {
     expect(await screen.findByText('주말이면 새로운 카페를 찾아다녀요.')).toBeOnTheScreen();
     await press.press(await screen.findByRole('button', { name: '친구 요청' }));
     expect(await screen.findByText('친구 요청을 보냈습니다.')).toBeOnTheScreen();
-    expect(sent[0]?.body).toEqual({ userUuid: JIWOO.userUuid });
+    expect(sent[0]?.body).toEqual({ userUuid: JIWOO.userUuid, mode: 'DATING' });
   });
 
   it('차단은 확인한 뒤 보내고 홈으로 돌아간다', async () => {
@@ -356,15 +357,15 @@ describe('채팅 신호', () => {
     expect(screen.getAllByText('대화 13')).toHaveLength(1);
   });
 
-  it('보고 있지 않은 방의 신호면 채팅방 목록을 다시 받는다', async () => {
+  it('보고 있지 않은 방의 신호면 켜 둔 모드의 채팅방 목록을 모두 다시 받는다', async () => {
     const calls = reply('get', ROOMS, []);
     await openApp(true);
     await screen.findByText('오늘의 소개');
     await openSocket();
-    await waitFor(() => expect(calls.length).toBeGreaterThan(1));
+    await waitFor(() => expect(calls.length).toBeGreaterThan(3));
     const before = calls.length;
     await act(() => FakeWebSocket.last.serverSends({ type: 'NEW_MESSAGE', roomId: 99 }));
-    await waitFor(() => expect(calls.length).toBe(before + 1));
+    await waitFor(() => expect(calls.length).toBe(before + 2));
   });
 
   it('앱이 뒤로 가면 끊고, 돌아오면 다시 연결하고, 로그아웃되면 끊는다', async () => {

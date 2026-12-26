@@ -1,4 +1,5 @@
 /** 소개·친구·차단·신고 API. 볼 수 없는 회원이면 404 `AUTH-404-01` */
+import type { MemberMode } from '@/shared/api/codes';
 import { http } from '@/shared/api/http';
 import { appendFile } from '@/shared/files';
 import type { ReportFormValues } from '../model/report';
@@ -22,12 +23,15 @@ export const memberApi = {
   recommendations: () => http.get<MemberCard[]>(`${BASE}/recommendations`),
   profile: (userUuid: string) => http.get<MemberProfile>(`${BASE}/recommendations/${userUuid}`),
 
-  friends: () => http.get<Friend[]>(`${BASE}/friends`),
-  removeFriend: (userUuid: string) => http.delete(`${BASE}/friends/${userUuid}`),
-  friendRequests: (direction: FriendRequestDirection) =>
-    http.get<FriendRequest[]>(FRIEND_REQUESTS, { params: { direction } }),
+  friends: (mode: MemberMode) => http.get<Friend[]>(`${BASE}/friends`, { params: { mode } }),
+  /** 이 모드의 친구만 끊는다 */
+  removeFriend: ({ userUuid, mode }: { userUuid: string; mode: MemberMode }) =>
+    http.delete(`${BASE}/friends/${userUuid}`, { params: { mode } }),
+  friendRequests: (mode: MemberMode, direction: FriendRequestDirection) =>
+    http.get<FriendRequest[]>(FRIEND_REQUESTS, { params: { direction, mode } }),
+  /** 소개받은 회원에게 보낸다. 친구찾기 요청은 모임이 생긴 뒤에 보낼 수 있다 */
   requestFriend: (userUuid: string) =>
-    http.post<FriendRequestResult>(FRIEND_REQUESTS, { userUuid }),
+    http.post<FriendRequestResult>(FRIEND_REQUESTS, { userUuid, mode: 'DATING' }),
   acceptRequest: (requestId: number) => http.post(`${FRIEND_REQUESTS}/${requestId}/accept`),
   rejectRequest: (requestId: number) => http.post(`${FRIEND_REQUESTS}/${requestId}/reject`),
   cancelRequest: (requestId: number) => http.delete(`${FRIEND_REQUESTS}/${requestId}`),

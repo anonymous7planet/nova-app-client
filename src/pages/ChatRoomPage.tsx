@@ -2,21 +2,22 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable } from 'react-native';
-import { ChatRoomView, useChatRooms } from '@/features/chat';
+import { ChatRoomView, useChatRoom } from '@/features/chat';
 import { Icon } from '@/shared/ui/Icon';
 
 export default function ChatRoomPage() {
   const router = useRouter();
   const roomId = Number(useLocalSearchParams<{ roomId: string }>().roomId);
-  const { data: rooms } = useChatRooms();
-  const member = rooms?.find((room) => room.roomId === roomId)?.member;
+  const room = useChatRoom(roomId);
 
   return (
     <>
       <Stack.Screen
         options={{
-          title: member?.nickname ?? '',
-          headerRight: member && renderProfileButton(member.userUuid),
+          title: room?.member.nickname ?? '',
+          // 친구찾기 친구의 프로필은 아직 서버가 보여 주지 않는다
+          headerRight:
+            room?.mode === 'DATING' ? renderProfileButton(room.member.userUuid) : undefined,
         }}
       />
       <ChatRoomView roomId={roomId} onLeave={() => router.dismissTo('/chats')} />

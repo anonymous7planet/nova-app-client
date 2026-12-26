@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { MemberMode } from '@/shared/api/codes';
 import { refreshRelations, RELATION_KEY } from '@/shared/api/queryKeys';
 import { memberApi } from '../api/memberApi';
 import type { ReportFormValues } from '../model/report';
@@ -20,14 +21,22 @@ export function useMemberProfile(userUuid: string) {
   });
 }
 
-export function useFriends() {
-  return useQuery({ queryKey: [RELATION_KEY, 'friends'], queryFn: memberApi.friends });
+export function useFriends(mode: MemberMode, enabled = true) {
+  return useQuery({
+    queryKey: [RELATION_KEY, 'friends', mode],
+    queryFn: () => memberApi.friends(mode),
+    enabled,
+  });
 }
 
-export function useFriendRequests(direction: FriendRequestDirection, enabled = true) {
+export function useFriendRequests(
+  mode: MemberMode,
+  direction: FriendRequestDirection,
+  enabled = true,
+) {
   return useQuery({
-    queryKey: [RELATION_KEY, 'friend-requests', direction],
-    queryFn: () => memberApi.friendRequests(direction),
+    queryKey: [RELATION_KEY, 'friend-requests', mode, direction],
+    queryFn: () => memberApi.friendRequests(mode, direction),
     enabled,
   });
 }

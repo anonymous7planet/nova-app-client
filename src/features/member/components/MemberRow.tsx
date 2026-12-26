@@ -9,16 +9,26 @@ export interface MemberRowProps {
   member: MemberCard;
   /** 이름 아래 한 줄 (없으면 지역) */
   description?: string;
-  onPress: () => void;
+  /** 없으면 누를 수 없다 */
+  onPress?: () => void;
+  /** 친구찾기에서는 나이를 보여 주지 않는다 */
+  isAgeHidden?: boolean;
   right?: ReactNode;
 }
 
-export function MemberRow({ member, description, onPress, right }: MemberRowProps) {
+export function MemberRow({
+  member,
+  description,
+  onPress,
+  isAgeHidden = false,
+  right,
+}: MemberRowProps) {
   const { t } = useTranslation('member');
   return (
     <View className="min-h-20 flex-row items-center gap-3">
       <Pressable
-        accessibilityRole="button"
+        accessibilityRole={onPress && 'button'}
+        disabled={!onPress}
         accessibilityLabel={[member.nickname, description].filter(Boolean).join(', ')}
         onPress={onPress}
         className="flex-1 flex-row items-center gap-3 py-2 active:opacity-60"
@@ -30,8 +40,10 @@ export function MemberRow({ member, description, onPress, right }: MemberRowProp
         />
         <View className="flex-1 gap-0.5">
           <Text numberOfLines={1} className="text-base font-semibold text-foreground">
-            {member.nickname}{' '}
-            <Text className="text-sm font-normal text-muted-foreground">{member.age}</Text>
+            {member.nickname}
+            {!isAgeHidden && (
+              <Text className="text-sm font-normal text-muted-foreground"> {member.age}</Text>
+            )}
           </Text>
           <Text numberOfLines={1} className="text-sm text-muted-foreground">
             {description ?? member.city}

@@ -24,8 +24,6 @@ export interface AgreementsUpdateRequest {
 
 /** 소개팅/맞선 모드에서 쓰는 서비스 (DATE 소개팅, MATCH 맞선) */
 export type ServiceMode = 'DATE' | 'MATCH';
-/** 따로 켜고 끄는 모드 (FRIEND 친구찾기, DATING 소개팅/맞선) */
-export type MemberMode = 'FRIEND' | 'DATING';
 
 /** 내 모드 (`MemberModeDto.ModesResponse`) */
 export interface Modes {

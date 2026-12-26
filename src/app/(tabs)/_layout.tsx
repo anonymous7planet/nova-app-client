@@ -1,9 +1,9 @@
-/** 하단 탭 4개: 소개, 친구, 채팅, 내 정보. 탭 숫자는 받은 친구 요청 수와 안 읽은 대화 수 */
+/** 하단 탭 4개: 소개, 친구, 채팅, 내 정보. 탭 숫자는 켜 둔 모드의 받은 친구 요청 수와 안 읽은 대화 수 */
 import { Tabs } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useIsApproved } from '@/features/account';
-import { useChatRooms } from '@/features/chat';
+import { useEnabledModes, useIsApproved } from '@/features/account';
+import { countUnread, useChatRooms } from '@/features/chat';
 import { useFriendRequests } from '@/features/member';
 import { NotificationBell } from '@/features/notification';
 import { env } from '@/shared/config/env';
@@ -41,13 +41,22 @@ export default function TabLayout() {
   const insets = useSafeAreaInsets();
   // 승인 전에는 친구·채팅 API 가 거절되므로 부르지 않는다
   const isApproved = useIsApproved();
-  const requests = useFriendRequests('RECEIVED', isApproved);
-  const rooms = useChatRooms({ enabled: isApproved });
-  const unreadCount = rooms.data?.reduce((sum, room) => sum + room.unreadCount, 0) ?? 0;
+  const enabledModes = useEnabledModes();
+  const hasFriend = isApproved && !!enabledModes?.includes('FRIEND');
+  const hasDating = isApproved && !!enabledModes?.includes('DATING');
+  const friendRequests = useFriendRequests('FRIEND', 'RECEIVED', hasFriend);
+  const datingRequests = useFriendRequests('DATING', 'RECEIVED', hasDating);
+  const friendRooms = useChatRooms('FRIEND', { enabled: hasFriend });
+  const datingRooms = useChatRooms('DATING', { enabled: hasDating });
+  const requestCount = (friendRequests.data?.length ?? 0) + (datingRequests.data?.length ?? 0);
+  const unreadCount = countUnread(friendRooms.data) + countUnread(datingRooms.data);
   useOnReturn(() => {
-    if (!isApproved) return;
-    void requests.refetch();
-    void rooms.refetch();
+    // 꺼진 조회에 refetch 를 부르면 그대로 요청이 나가므로 켜 둔 모드만 부른다
+    const active = [
+      ...(hasFriend ? [friendRequests, friendRooms] : []),
+      ...(hasDating ? [datingRequests, datingRooms] : []),
+    ];
+    active.forEach((query) => void query.refetch());
   });
 
   return (
@@ -79,7 +88,7 @@ export default function TabLayout() {
         options={{
           title: t('nav.friends'),
           tabBarIcon: ICONS.friends,
-          tabBarBadge: toBadge(requests.data?.length ?? 0),
+          tabBarBadge: toBadge(requestCount),
         }}
       />
       <Tabs.Screen

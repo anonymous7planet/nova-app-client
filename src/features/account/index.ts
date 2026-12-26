@@ -9,6 +9,7 @@ export { SanctionList } from './components/SanctionList';
 export { WithdrawForm } from './components/WithdrawForm';
 export {
   useApproval,
+  useEnabledModes,
   useIsApproved,
   useModes,
   usePreference,

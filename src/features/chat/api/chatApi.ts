@@ -1,4 +1,5 @@
 /** 채팅 API (nova-api `ChatController`) */
+import type { MemberMode } from '@/shared/api/codes';
 import { http } from '@/shared/api/http';
 import { appendFile, type PickedFile } from '@/shared/files';
 import type { ChatMessage, ChatMessages, ChatRoom } from '../model/types';
@@ -15,7 +16,7 @@ export const CHAT_ERROR = {
 
 export const chatApi = {
   /** 최근에 대화한 순서 */
-  rooms: () => http.get<ChatRoom[]>(ROOMS),
+  rooms: (mode: MemberMode) => http.get<ChatRoom[]>(ROOMS, { params: { mode } }),
   /** 둘 다 없으면 가장 최근 대화, `before` 는 지난 대화, `after` 는 새 대화 */
   messages: (roomId: number, range: { before?: number; after?: number } = {}) =>
     http.get<ChatMessages>(`${ROOMS}/${roomId}/messages`, { params: { ...range, size: 50 } }),

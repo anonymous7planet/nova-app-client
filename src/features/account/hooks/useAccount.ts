@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { signInWithResponse, useAuthStore } from '@/features/auth';
 import { myInfoKeys, type MyInfo } from '@/features/profile';
-import { toYesNo } from '@/shared/api/codes';
+import { MEMBER_MODES, toYesNo, type MemberMode } from '@/shared/api/codes';
 import { refreshRelations } from '@/shared/api/queryKeys';
 import { tokenStore } from '@/shared/auth/tokenStore';
 import { accountApi } from '../api/accountApi';
@@ -14,7 +14,7 @@ import {
   type PreferenceGroup,
 } from '../model/preference';
 import type { PasswordChangeFormValues, WithdrawFormValues } from '../model/schema';
-import type { MemberMode, ModeChangeRequest, Preference, ServiceMode } from '../model/types';
+import type { ModeChangeRequest, Preference, ServiceMode } from '../model/types';
 
 /** 비밀번호 변경. 서버가 새 토큰을 주므로 이 기기는 로그인이 이어진다 */
 export function useChangePassword() {
@@ -67,6 +67,15 @@ export const accountKeys = {
 
 export function useModes() {
   return useQuery({ queryKey: accountKeys.modes, queryFn: accountApi.getModes });
+}
+
+/** 켜 둔 모드. 확인하는 중이면 undefined, 확인에 실패하면 모두 켠 것으로 보고 서버 응답을 따른다 */
+export function useEnabledModes(): readonly MemberMode[] | undefined {
+  const { data, isError } = useModes();
+  if (!data) return isError ? MEMBER_MODES : undefined;
+  return MEMBER_MODES.filter((mode) =>
+    mode === 'FRIEND' ? data.friendEnabled : data.datingEnabled,
+  );
 }
 
 export function useChangeMode() {
