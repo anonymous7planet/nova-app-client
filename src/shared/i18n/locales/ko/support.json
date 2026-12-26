@@ -10,7 +10,8 @@
       "SIGNUP_APPROVED": "가입이 승인되었습니다.",
       "SIGNUP_REJECTED": "가입이 반려되었습니다. 사유를 확인해 주세요.",
       "SANCTIONED": "이용 제재를 받았습니다. 내용을 확인해 주세요.",
-      "INQUIRY_ANSWERED": "문의에 답변이 달렸습니다."
+      "INQUIRY_ANSWERED": "문의에 답변이 달렸습니다.",
+      "NEW_RECOMMENDATION": "새로운 회원 {{nickname}}님이 소개됐어요."
     }
   },
   "inquiry": {

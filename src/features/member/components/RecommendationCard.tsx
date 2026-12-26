@@ -7,6 +7,7 @@ import { Badge } from '@/shared/ui/Badge';
 import { Icon } from '@/shared/ui/Icon';
 import type { MemberCard } from '../model/types';
 import { MatchScore } from './MatchScore';
+import { SimilarCategories } from './SimilarCategories';
 
 export interface RecommendationCardProps {
   member: MemberCard;
@@ -45,6 +46,7 @@ export function RecommendationCard({ member, onPress }: RecommendationCardProps)
       </View>
       <View className="gap-3 p-5">
         <MatchScore score={member.score} />
+        <SimilarCategories categories={member.similarCategories} />
         {hobbies.length > 0 && (
           <View className="gap-2">
             <Text className="text-xs text-muted-foreground">{t('card.commonHobbies')}</Text>

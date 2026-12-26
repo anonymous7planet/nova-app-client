@@ -10,7 +10,8 @@
       "SIGNUP_APPROVED": "Your sign-up was approved.",
       "SIGNUP_REJECTED": "Your sign-up was declined. Please check the reason.",
       "SANCTIONED": "You received a sanction. Please check the details.",
-      "INQUIRY_ANSWERED": "Your inquiry has been answered."
+      "INQUIRY_ANSWERED": "Your inquiry has been answered.",
+      "NEW_RECOMMENDATION": "You've been introduced to a new member, {{nickname}}."
     }
   },
   "inquiry": {

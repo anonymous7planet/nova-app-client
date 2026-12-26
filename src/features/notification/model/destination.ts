@@ -5,7 +5,7 @@ import type { AppNotification } from './types';
 
 interface NotificationKind {
   icon: IconProps['name'];
-  href: (referenceId: number | null) => Href;
+  href: (notification: AppNotification) => Href;
 }
 
 const KINDS: Record<string, NotificationKind | undefined> = {
@@ -15,14 +15,18 @@ const KINDS: Record<string, NotificationKind | undefined> = {
   },
   FRIEND_ACCEPTED: {
     icon: 'heart-outline',
-    href: (id) => (id === null ? '/chats' : `/chats/${id}`),
+    href: ({ referenceId: id }) => (id === null ? '/chats' : `/chats/${id}`),
+  },
+  NEW_RECOMMENDATION: {
+    icon: 'sparkles-outline',
+    href: ({ member }) => (member ? `/members/${member.userUuid}` : '/'),
   },
   SIGNUP_APPROVED: { icon: 'checkmark-circle-outline', href: () => '/approval' },
   SIGNUP_REJECTED: { icon: 'alert-circle-outline', href: () => '/approval' },
   SANCTIONED: { icon: 'shield-outline', href: () => '/sanctions' },
   INQUIRY_ANSWERED: {
     icon: 'chatbox-ellipses-outline',
-    href: (id) => (id === null ? '/inquiries' : `/inquiries/${id}`),
+    href: ({ referenceId: id }) => (id === null ? '/inquiries' : `/inquiries/${id}`),
   },
 };
 

@@ -67,7 +67,7 @@ npm run web
   - `auth` 로그인, `signup` 회원가입, `recovery` 비밀번호 찾기
   - `profile` 내 정보·프로필 수정, `photo` 프로필 사진
   - `account` 비밀번호·약관·탈퇴·이상형·이용 서비스·가입 승인·제재
-  - `member` 소개·친구·차단·신고, `chat` 채팅
+  - `member` 소개·친구·차단·신고, `chat` 채팅, `survey` 맞선 설문
   - `notification` 알림, `support` 고객센터·공지, `display` 팝업·배너, `settings` 화면 테마
 - `src/shared`: 공통 코드 (`api`, `auth`, `storage`, `ui`, `hooks`, `i18n`, `theme`, `utils`)
 - `src/test`: 테스트 설정과 가짜 API

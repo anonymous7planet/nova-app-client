@@ -21,6 +21,8 @@ export const ErrorCode = {
   APPROVAL_REQUIRED: 'AUTH-403-08',
   /** 로그인 실패 (이메일 또는 비밀번호가 틀림). 가입 여부는 알려 주지 않는다 */
   LOGIN_FAILED: 'AUTH-400-03',
+  /** 설문에 답하는 동안 질문이 바뀜 → 다시 조회해 새로 답하게 한다 */
+  SURVEY_CHANGED: 'AUTH-409-23',
   /** 탈퇴한 회원 (비밀번호가 맞을 때만 알려 준다) */
   USER_WITHDRAWN: 'AUTH-410-01',
   /** 로그인 시도 횟수 초과로 계정 잠김 → 비밀번호 재설정 안내 */

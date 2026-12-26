@@ -49,7 +49,7 @@ function NotificationRow({ notification }: { notification: AppNotification }) {
   return (
     <Pressable
       accessibilityRole="button"
-      onPress={() => router.push(kind.href(notification.referenceId))}
+      onPress={() => router.push(kind.href(notification))}
       className={cn(
         'min-h-20 flex-row items-center gap-3 border-b border-border px-4 py-3 active:bg-muted',
         !notification.read && 'bg-primary/5',

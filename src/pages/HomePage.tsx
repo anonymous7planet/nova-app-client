@@ -7,6 +7,8 @@ import { ApprovalGate, useSanctionAlert } from '@/features/account';
 import { useAuthStore } from '@/features/auth';
 import { DisplayBanners, DisplayPopups } from '@/features/display';
 import { RecommendationCard, useRecommendations } from '@/features/member';
+import { SurveyInvite, useTodaySurvey } from '@/features/survey';
+import { useOnReturn } from '@/shared/hooks/useScreenActive';
 import { Button } from '@/shared/ui/Button';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { QueryView } from '@/shared/ui/QueryView';
@@ -38,10 +40,17 @@ function TodayMembers() {
   const { t } = useTranslation('member');
   const router = useRouter();
   const recommendations = useRecommendations();
+  const survey = useTodaySurvey();
+
+  // 하루 중간에도 소개가 늘고 설문이 새로 열린다. 맞선 회원이 아니면 설문은 부르지 않는다
+  const refresh = () =>
+    Promise.all([recommendations.refetch(), survey.isEnabled && survey.refetch()]);
+  useOnReturn(() => void refresh());
 
   return (
-    <Screen hasTabBar onRefresh={recommendations.refetch}>
+    <Screen hasTabBar onRefresh={refresh}>
       <DisplayBanners />
+      <SurveyInvite onOpen={() => router.push('/survey')} />
       <View className="gap-1">
         <Text accessibilityRole="header" className="text-2xl font-bold text-foreground">
           {t('home.title')}

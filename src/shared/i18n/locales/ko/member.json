@@ -9,7 +9,8 @@
     "open": "{{nickname}}, {{age}}세 프로필 보기",
     "photo": "{{nickname}} 사진",
     "score": "잘 맞는 정도",
-    "commonHobbies": "함께 좋아하는 것"
+    "commonHobbies": "함께 좋아하는 것",
+    "similarThoughts": "생각이 비슷해요"
   },
   "profile": {
     "title": "프로필",
@@ -184,5 +185,32 @@
     "alertTitle": "새 제재가 있습니다",
     "alertMessage": "이유와 위반 점수를 확인해 주세요.",
     "alertOpen": "확인하기"
+  },
+  "survey": {
+    "title": "오늘의 맞선 질문",
+    "invite": "질문 {{count}}개에 답하면 생각이 비슷한 분을 찾는 데 도움이 돼요.",
+    "description": "고른 답은 다른 회원에게 보이지 않습니다.",
+    "later": "나중에 하기",
+    "submit": "제출하기",
+    "confirm": {
+      "title": "답변을 제출할까요?",
+      "message": "제출하면 고칠 수 없습니다."
+    },
+    "done": "답변을 제출했습니다.",
+    "empty": "지금은 답할 질문이 없습니다. 새 질문은 매일 한국 시간 오후 1시에 열립니다.",
+    "myAnswers": "내 설문 답변",
+    "noAnswers": "아직 답한 질문이 없습니다.",
+    "category": {
+      "MARRIAGE": "결혼관",
+      "DATING": "연애",
+      "MONEY": "돈",
+      "FAMILY": "가족과 자녀",
+      "CONFLICT": "갈등과 대화",
+      "LIFESTYLE": "생활 습관",
+      "LEISURE": "여가와 취미",
+      "WORK": "일과 목표",
+      "PERSONALITY": "성격과 마음",
+      "LIFE": "살고 싶은 삶"
+    }
   }
 }
