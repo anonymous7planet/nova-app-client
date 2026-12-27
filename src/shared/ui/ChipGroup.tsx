@@ -21,6 +21,8 @@ export interface ChipGroupProps {
   multiple?: boolean;
   /** 고를 수 있는 최대 개수 (`multiple` 일 때) */
   max?: number;
+  /** 하나만 고를 때, 고른 것을 다시 누르면 비울 수 있는지 */
+  clearable?: boolean;
 }
 
 export function ChipGroup({
@@ -30,11 +32,12 @@ export function ChipGroup({
   onValueChange,
   multiple = false,
   max = Infinity,
+  clearable = false,
 }: ChipGroupProps) {
   const isFull = multiple && value.length >= max;
 
   const toggle = (item: string) => {
-    if (!multiple) onValueChange([item]);
+    if (!multiple) onValueChange(clearable && value.includes(item) ? [] : [item]);
     else if (value.includes(item)) onValueChange(value.filter((v) => v !== item));
     else onValueChange([...value, item]);
   };

@@ -1,5 +1,5 @@
 /** 프로필·이상형을 묶음별로 고치는 흐름 */
-import { act, screen, userEvent, waitFor } from '@testing-library/react-native';
+import { act, screen, userEvent, waitFor, within } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { useAuthStore } from '@/features/auth';
 import { tokenStore } from '@/shared/auth/tokenStore';
@@ -97,6 +97,28 @@ describe('프로필 묶음', () => {
     await user.press(save());
     expect(await screen.findByText('필수 항목은 비울 수 없습니다.')).toBeOnTheScreen();
     expect(screen).toHavePathname('/profile-edit/hobby');
+  });
+
+  it('필수가 아닌 칸은 고른 값을 다시 비울 수 있다', async () => {
+    reply('get', `${ME}/modes`, NEW_MEMBER_MODES);
+    const sent = reply('patch', `${ME}/profile`, MY_INFO);
+    const user = await openApp('/profile-edit/lifestyle');
+    await user.press(await screen.findByRole('button', { name: '종교' }));
+    await user.press(await screen.findByRole('button', { name: '지우기' }));
+    const smoking = within(screen.getByLabelText('흡연'));
+    await user.press(smoking.getByRole('radio', { name: '아니오' }));
+    await user.press(save());
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0]?.body).toMatchObject({
+      lifestyle: { religion: null, isSmoker: null, isDrinker: MY_INFO.isDrinker },
+    });
+  });
+
+  it('켜 둔 서비스에 필요한 칸은 비울 수 없다', async () => {
+    const user = await openApp('/profile-edit/lifestyle');
+    await user.press(await screen.findByRole('button', { name: '종교' }));
+    expect(await screen.findByRole('radio', { name: '무교' })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: '지우기' })).toBeNull();
   });
 
   it('MBTI 가 "모름" 이면 목록에 보여 주지 않는다', async () => {
