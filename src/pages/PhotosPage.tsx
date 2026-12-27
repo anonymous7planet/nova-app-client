@@ -1,4 +1,4 @@
-/** 내 사진 화면 (`/photos`): 지금 사진 보기와 새로 올리기. 가입 직후에도 열린다 */
+/** 내 사진 화면 (`/photos`): 지금 사진 보기와 새로 올리기 */
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';

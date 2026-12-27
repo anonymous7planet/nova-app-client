@@ -1,4 +1,4 @@
-/** 몇 번째 단계인지 막대와 글자로 보여 준다 */
+/** 몇 번째 단계인지 막대와 글자로 보여 준다. 한 단계뿐이면 보여 주지 않는다 */
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import type { SignupStepKey } from '../model/schema';
@@ -11,6 +11,7 @@ interface StepIndicatorProps {
 export function StepIndicator({ steps, current }: StepIndicatorProps) {
   const { t } = useTranslation('auth');
   const total = steps.length;
+  if (total < 2) return null;
   return (
     <View className="gap-2">
       <View className="flex-row gap-1">

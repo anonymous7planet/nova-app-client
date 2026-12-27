@@ -45,12 +45,13 @@ export type ProfileGroup = keyof typeof PROFILE_GROUP_FIELDS;
 export const PROFILE_GROUPS = Object.keys(PROFILE_GROUP_FIELDS) as ProfileGroup[];
 
 /** 어느 회원이든 비울 수 없는 칸 */
-export const ALWAYS_REQUIRED = ['nickname', 'city', 'district', 'height'] as const;
+export const ALWAYS_REQUIRED = ['nickname', 'city', 'district'] as const;
 
 /** 꼭 채우지 않아도 될 때의 규칙. 여기 없는 칸은 늘 `profileShape` 를 쓴다 */
 const OPTIONAL_SHAPE: Partial<Record<keyof ProfileFormValues, z.ZodType>> = {
   hobbies: z.array(z.string()).max(HOBBY_RANGE.max),
   introductions: z.array(introductionSchema).max(INTRODUCTION_LIMIT.max),
+  height: z.union([z.literal(''), profileShape.height]),
   bodyType: z.string(),
   mbti: z.string(),
   bloodType: z.string(),

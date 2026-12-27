@@ -3,19 +3,19 @@
  *
  * - `signupSchema`: 입력 규칙 (Bean Validation 의 `@NotBlank`, `@Pattern` 같은 역할). 서버 DTO 규칙과 맞춘다.
  * - `SIGNUP_STEPS`: 단계별로 검사할 입력칸 목록. "다음" 을 누르면 그 단계 칸만 검사한다.
- * - 프로필 사진은 여기 없다. 가입한 뒤 사진 화면에서 따로 올린다.
+ * - 가입할 때는 사진 1장·닉네임·관심사만 받는다. 나머지 프로필 칸(`profileShape`)은 프로필 수정에서 채운다.
  * - `toSignupRequest`: 폼 값(글자·체크) → 서버 요청(숫자·Y/N)으로 바꾼다.
  *
  * 오류 문구는 번역 키다. 다른 네임스페이스는 `auth:` 처럼 앞에 붙인다.
  */
 import dayjs from 'dayjs';
 import { z } from 'zod';
-import { GenderCode } from '@/features/auth';
 import { toYesNo, YesNoCode } from '@/shared/api/codes';
+import { MAX_FILE_BYTES, PHOTO_TYPES, type PickedFile } from '@/shared/files';
 import type { CodeHelpers, CodeItem } from '@/shared/utils/code';
 import { isValidDate } from '@/shared/utils/date';
 import { rules } from '@/shared/utils/validation';
-import { KoreaCityCode } from './codes';
+import { KoreaCityCode, SIGNUP_GENDERS } from './codes';
 import type { ProfileCreateRequest, ProfileRequest, SignupRequest } from './types';
 
 /** 키 범위 (cm). 서버 `@DecimalMin(50)`, `@DecimalMax(250)` 과 같다 */
@@ -61,7 +61,7 @@ export const introductionSchema = z.object({
 const requiredAgreement = z.boolean().refine(Boolean, 'auth:signup.validation.agreement');
 
 /**
- * 프로필 칸 규칙. 회원가입과 프로필 수정이 함께 쓴다.
+ * 프로필 칸 규칙. 프로필 수정이 쓰고, 닉네임과 지역은 회원가입도 쓴다.
  *
  * nova-api `MemberProfileDto` 와 같은 항목이다
  * (생년월일·성별·계정 정보는 가입 때만 받고 바꿀 수 없다).
@@ -112,13 +112,29 @@ export const profileShape = {
 /** 프로필 폼 값 */
 export type ProfileFormValues = z.infer<z.ZodObject<typeof profileShape>>;
 
-/** 프로필 입력(가입 2단계) 규칙. 사는 곳은 계정을 만들 때 받는다 */
-export const profileSetupSchema = z.object(profileShape).omit({ city: true, district: true });
+/** 가입 사진. 서버가 받는 형식과 크기인지 미리 본다 */
+const photoField = z.custom<PickedFile | null>().superRefine((photo, context) => {
+  const problem = !photo
+    ? 'signup.validation.photo'
+    : !PHOTO_TYPES.includes(photo.type)
+      ? 'photo.error.type'
+      : photo.size > MAX_FILE_BYTES
+        ? 'photo.error.size'
+        : null;
+  if (problem) context.addIssue({ code: 'custom', message: `auth:${problem}` });
+});
+
+/** 가입할 때 받는 프로필 (가입 2단계). 나머지는 나중에 프로필 수정에서 채운다 */
+export const profileSetupSchema = z.object({
+  photo: photoField,
+  nickname: profileShape.nickname,
+  hobbies: z.array(z.string()).max(HOBBY_RANGE.max, 'auth:signup.validation.hobbies'),
+});
 export type ProfileSetupValues = z.infer<typeof profileSetupSchema>;
 
 export const signupSchema = z
   .object({
-    // 계정·연락처
+    // 계정·본인 확인
     email: rules.email(),
     // 이메일 인증 확인증. 인증하면 채워지고, 이메일을 바꾸면 비워진다 (EmailVerificationField)
     emailVerificationToken: z.string().min(1, 'auth:signup.validation.emailVerification'),
@@ -128,17 +144,20 @@ export const signupSchema = z
     phoneNumber: rules.mobilePhone(),
     ci: z.string().min(1, 'auth:signup.validation.identity'),
 
-    // 가입 때만 받는 프로필 (바꿀 수 없음)
+    // 프로필
+    ...profileSetupSchema.shape,
+    // 가입한 뒤에는 바꿀 수 없다
     birthDate: rules
       .required()
       .refine(
         (value) => isValidDate(value, 'YYYY-MM-DD') && dayjs(value).isBefore(dayjs(), 'day'),
         'auth:signup.validation.birthDate',
       ),
-    gender: codeField(GenderCode),
-
-    // 주소·프로필 (수정 화면과 같은 규칙)
-    ...profileShape,
+    gender: z
+      .string()
+      .refine((value) => SIGNUP_GENDERS.some((gender) => gender === value), 'validation.select'),
+    city: profileShape.city,
+    district: profileShape.district,
 
     // 약관 동의 (위치기반·마케팅은 선택)
     isTermsAgreed: requiredAgreement,
@@ -172,37 +191,13 @@ export const SIGNUP_DEFAULT_VALUES: SignupFormValues = {
   name: '',
   phoneNumber: '',
   ci: '',
-  city: '',
-  district: '',
+  photo: null,
+  nickname: '',
   birthDate: '',
   gender: '',
-  height: '',
-  mbti: '',
-  bloodType: '',
-  educationLevel: '',
-  elementarySchool: '',
-  middleSchool: '',
-  highSchool: '',
-  university: '',
-  major: '',
-  jobCategory: '',
-  jobDetail: '',
-  religion: '',
-  isSmoker: '',
-  smokingAmount: '',
-  smokeType: '',
-  isDrinker: '',
-  drinkingAmount: '',
-  drinkingType: '',
-  nickname: '',
-  bodyType: '',
-  incomeRange: '',
-  maritalStatus: '',
-  hasChildren: '',
-  marriagePlan: '',
-  siblingOrder: '',
+  city: '',
+  district: '',
   hobbies: [],
-  introductions: [{ title: '', content: '' }],
   isTermsAgreed: false,
   isPrivacyAgreed: false,
   isLocationAgreed: false,
@@ -221,64 +216,17 @@ export const SIGNUP_STEPS = [
       'name',
       'phoneNumber',
       'ci',
-      'city',
-      'district',
     ],
   },
   {
-    key: 'basic',
-    fields: ['nickname', 'birthDate', 'gender', 'height', 'bodyType', 'mbti', 'bloodType'],
-  },
-  {
-    key: 'career',
-    fields: [
-      'educationLevel',
-      'university',
-      'major',
-      'highSchool',
-      'middleSchool',
-      'elementarySchool',
-      'jobCategory',
-      'jobDetail',
-      'incomeRange',
-    ],
-  },
-  {
-    key: 'life',
-    fields: [
-      'religion',
-      'isSmoker',
-      'smokingAmount',
-      'smokeType',
-      'isDrinker',
-      'drinkingAmount',
-      'drinkingType',
-      'maritalStatus',
-      'hasChildren',
-      'marriagePlan',
-      'siblingOrder',
-    ],
-  },
-  {
-    key: 'intro',
-    fields: ['hobbies', 'introductions'],
+    key: 'profile',
+    fields: ['photo', 'nickname', 'birthDate', 'gender', 'city', 'district', 'hobbies'],
   },
   {
     key: 'agreement',
     fields: ['isTermsAgreed', 'isPrivacyAgreed', 'isLocationAgreed', 'isMarketingAgreed'],
   },
 ] as const satisfies readonly { key: string; fields: readonly SignupField[] }[];
-
-/** 가입할 때 계정에 저장해, 프로필 입력에서는 받지 않는 칸 */
-const ACCOUNT_FIELDS: readonly string[] = ['birthDate', 'gender'];
-
-/** 프로필 입력 단계 (계정과 약관을 뺀 가입 단계) */
-export const PROFILE_SETUP_STEPS = SIGNUP_STEPS.filter(
-  (step) => step.key !== 'account' && step.key !== 'agreement',
-).map(({ key, fields }) => ({
-  key,
-  fields: fields.filter((field) => !ACCOUNT_FIELDS.includes(field)),
-}));
 
 export type SignupStepKey = (typeof SIGNUP_STEPS)[number]['key'];
 
@@ -299,8 +247,8 @@ export function toSignupField(serverField: string): string {
 /**
  * 입력칸이 몇 번째 단계(0부터)에 있는지 돌려준다. 없으면 -1.
  *
- * @example findStepIndex('mbti') // 1
- * findStepIndex('introductions.0.title') // 4
+ * @example findStepIndex('nickname') // 1
+ * findStepIndex('hobbies[0]') // 1
  */
 export function findStepIndex(
   field: string,
@@ -375,7 +323,7 @@ export function toProfileRequest(values: ProfileFormValues): ProfileRequest {
     nickname: values.nickname,
     mbti: values.mbti as ProfileRequest['mbti'],
     bloodType: values.bloodType as ProfileRequest['bloodType'],
-    height: Number(values.height),
+    height: values.height === '' ? null : Number(values.height),
     educationLevel: values.educationLevel as ProfileRequest['educationLevel'],
     elementarySchool: emptyToNull(values.elementarySchool),
     middleSchool: emptyToNull(values.middleSchool),
@@ -406,20 +354,15 @@ export function toProfileRequest(values: ProfileFormValues): ProfileRequest {
 }
 
 /**
- * 폼 값 → 프로필 만들기 요청 (가입 2단계). 바꾸는 규칙은 `toProfileRequest` 와 같다.
+ * 폼 값 → 프로필 만들기 요청 (가입 2단계). 값은 `profileSetupSchema` 검사를 통과했다고 본다.
  *
  * @example
  * signupApi.createProfile(toProfileCreateRequest(values));
  */
-export function toProfileCreateRequest(values: ProfileSetupValues): ProfileCreateRequest {
-  const {
-    city: _city,
-    district: _district,
-    ...profile
-  } = toProfileRequest({
-    ...values,
-    city: '',
-    district: '',
-  });
-  return profile;
+export function toProfileCreateRequest({
+  photo,
+  nickname,
+  hobbies,
+}: ProfileSetupValues): ProfileCreateRequest {
+  return { photo: photo!, nickname, hobbies: [...new Set(hobbies)] };
 }

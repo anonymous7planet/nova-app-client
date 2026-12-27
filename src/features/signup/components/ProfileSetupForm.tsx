@@ -1,7 +1,5 @@
 /**
- * 계정만 있고 프로필이 없는 회원의 프로필 입력 폼 (4단계)
- *
- * ① 기본 프로필 → ② 학력·직업 → ③ 생활·가족 → ④ 관심사·자기소개
+ * 계정만 있고 프로필이 없는 회원의 프로필 입력 폼: 사진, 닉네임, 관심사
  *
  * 생년월일·성별·사는 곳은 계정을 만들 때 정해져 받지 않는다.
  * 방금 가입하다 저장하지 못했으면 입력한 값을 채우고 그 오류부터 보여 준다.
@@ -13,30 +11,20 @@ import { Text } from 'react-native';
 import { SIGNUP_ERROR } from '../api/signupApi';
 import { useCreateProfile } from '../hooks/useSignup';
 import { profileDraft } from '../model/profileDraft';
-import {
-  PROFILE_SETUP_STEPS,
-  profileSetupSchema,
-  SIGNUP_DEFAULT_VALUES,
-  type ProfileSetupValues,
-} from '../model/schema';
-import { AppearanceFields, NicknameField } from './BasicStep';
-import { CareerStep } from './CareerStep';
-import { IntroStep } from './IntroStep';
-import { LifeStep } from './LifeStep';
-import { Section } from './Section';
+import { profileSetupSchema, type ProfileSetupValues } from '../model/schema';
+import { NicknameField } from './BasicFields';
+import { HobbyFields } from './IntroFields';
+import { PhotoField } from './PhotoField';
 import { StepForm } from './StepForm';
 
-const STEP_COMPONENTS = {
-  basic: ProfileBasicStep,
-  career: CareerStep,
-  life: LifeStep,
-  intro: IntroStep,
+const STEPS = [
+  { key: 'profile', fields: Object.keys(profileSetupSchema.shape), Component: SetupFields },
+] as const;
+const DEFAULT_VALUES: ProfileSetupValues = { photo: null, nickname: '', hobbies: [] };
+const FIELD_BY_ERROR = {
+  [SIGNUP_ERROR.NICKNAME_ALREADY_EXISTS]: 'nickname',
+  [SIGNUP_ERROR.PHOTO_INVALID]: 'photo',
 } as const;
-const STEPS = PROFILE_SETUP_STEPS.map((step) => ({
-  ...step,
-  Component: STEP_COMPONENTS[step.key],
-}));
-const FIELD_BY_ERROR = { [SIGNUP_ERROR.NICKNAME_ALREADY_EXISTS]: 'nickname' } as const;
 
 export interface ProfileSetupFormProps {
   onSaved: () => void;
@@ -73,19 +61,12 @@ export function ProfileSetupForm({ onSaved, children }: ProfileSetupFormProps) {
   );
 }
 
-const DEFAULT_VALUES = Object.fromEntries(
-  Object.keys(profileSetupSchema.shape).map((name) => [
-    name,
-    SIGNUP_DEFAULT_VALUES[name as keyof ProfileSetupValues],
-  ]),
-) as ProfileSetupValues;
-
-function ProfileBasicStep() {
-  const { t } = useTranslation('auth');
+function SetupFields() {
   return (
-    <Section title={t('signup.section.basic')}>
+    <>
+      <PhotoField />
       <NicknameField />
-      <AppearanceFields />
-    </Section>
+      <HobbyFields />
+    </>
   );
 }

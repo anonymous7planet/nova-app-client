@@ -6,6 +6,7 @@
  */
 import type { Gender } from '@/features/auth';
 import type { YesNo } from '@/shared/api/codes';
+import type { PickedFile } from '@/shared/files';
 
 /** 자기소개 한 개 (`MemberSignupDto.IntroductionRequest`). 제목 100자, 내용 1000자까지 */
 export interface Introduction {
@@ -43,8 +44,15 @@ export interface SignupRequest {
   isMarketingAgreed: YesNo;
 }
 
-/** 프로필 만들기 요청 (nova-api `MemberSignupDto.ProfileCreateRequest`). 사는 곳은 계정을 만들 때 보낸다 */
-export type ProfileCreateRequest = Omit<ProfileRequest, 'city' | 'district'>;
+/** 프로필 만들기 요청 (nova-api `MemberSignupDto.ProfileCreateRequest`, `multipart/form-data`) */
+export interface ProfileCreateRequest {
+  /** 2~10자, 한글·영문·숫자. 다른 회원과 같으면 409 AUTH-409-03 */
+  nickname: string;
+  /** 대표 사진이 된다 */
+  photo: PickedFile;
+  /** 관심사 (hobby 코드) 5개까지. 비워도 된다 */
+  hobbies: string[];
+}
 
 /**
  * 프로필 요청 (nova-api `MemberProfileDto.ProfileUpdateRequest`). **전체 교체**라 비운 선택 항목은 지워진다.
@@ -57,7 +65,7 @@ export interface ProfileRequest {
   /** 서버 코드 `bloodType` 값 (`useEnumCodes('bloodType')`) */
   bloodType: string;
   /** cm (예: 175.5) */
-  height: number;
+  height: number | null;
   /** 서버 코드 `educationLevel` 값 (`useEnumCodes('educationLevel')`) */
   educationLevel: string;
   /** 선택 */
@@ -127,8 +135,6 @@ export interface SignupAvailability {
   maleAvailable: boolean;
   /** 여성이 지금 가입할 수 있는지 */
   femaleAvailable: boolean;
-  /** 성별 기타가 지금 가입할 수 있는지 */
-  otherAvailable: boolean;
   /** 오늘 가입자 수에 자리가 있는지. false 면 성별과 관계없이 오늘은 가입할 수 없다 */
   dailyAvailable: boolean;
 }

@@ -17,9 +17,9 @@ export default function ProfileSetupPage() {
   );
 }
 
-/** 이 화면은 닫히고 홈이 열린다. 홈이 `isNewMember` 를 보고 사진 등록으로 보낸다 */
+/** 이 화면은 닫히고 홈이 열린다 */
 function enter() {
-  useAuthStore.setState({ needsProfile: false, isNewMember: true });
+  useAuthStore.setState({ needsProfile: false });
 }
 
 /** 저장 버튼보다 눈에 띄지 않게 작은 글씨로 둔다. 안내와 마지막 확인은 탈퇴 화면이 한다 */

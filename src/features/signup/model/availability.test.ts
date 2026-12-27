@@ -4,7 +4,6 @@ import type { SignupAvailability } from './types';
 const ALL_OPEN: SignupAvailability = {
   maleAvailable: true,
   femaleAvailable: true,
-  otherAvailable: true,
   dailyAvailable: true,
 };
 
@@ -18,19 +17,18 @@ describe('signupClosedReason', () => {
     expect(signupClosedReason({ ...ALL_OPEN, dailyAvailable: false })).toBe('daily');
   });
 
-  it('모든 성별이 차면 quota, 한 성별이라도 자리가 있으면 null', () => {
-    const closed = { ...ALL_OPEN, maleAvailable: false, femaleAvailable: false };
-    expect(signupClosedReason({ ...closed, otherAvailable: false })).toBe('quota');
+  it('남녀 모두 차면 quota, 한 성별이라도 자리가 있으면 null', () => {
+    const closed = { ...ALL_OPEN, maleAvailable: false };
+    expect(signupClosedReason({ ...closed, femaleAvailable: false })).toBe('quota');
     expect(signupClosedReason(closed)).toBeNull();
   });
 });
 
 describe('isGenderAvailable', () => {
-  it('성별 코드(M·F·O)마다 응답 항목을 본다', () => {
+  it('성별 코드(M·F)마다 응답 항목을 본다', () => {
     const availability = { ...ALL_OPEN, femaleAvailable: false };
     expect(isGenderAvailable(availability, 'M')).toBe(true);
     expect(isGenderAvailable(availability, 'F')).toBe(false);
-    expect(isGenderAvailable(availability, 'O')).toBe(true);
   });
 
   it('정보가 없거나 모르는 값이면 막지 않는다', () => {
