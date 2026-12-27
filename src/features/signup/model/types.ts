@@ -13,6 +13,7 @@ export interface Introduction {
   content: string;
 }
 
+/** 계정 만들기 요청. 프로필은 따로 보낸다 ({@link ProfileCreateRequest}) */
 export interface SignupRequest {
   // 계정·연락처
   email: string;
@@ -30,10 +31,27 @@ export interface SignupRequest {
   /** 구/군 (예: 강남구) */
   district: string;
 
-  // 프로필
+  // 가입한 뒤에는 바꿀 수 없는 값
   /** YYYY-MM-DD */
   birthDate: string;
   gender: Gender;
+
+  // 약관 동의
+  isTermsAgreed: YesNo;
+  isPrivacyAgreed: YesNo;
+  isLocationAgreed: YesNo;
+  isMarketingAgreed: YesNo;
+}
+
+/** 프로필 만들기 요청 (nova-api `MemberSignupDto.ProfileCreateRequest`). 사는 곳은 계정을 만들 때 보낸다 */
+export type ProfileCreateRequest = Omit<ProfileRequest, 'city' | 'district'>;
+
+/**
+ * 프로필 요청 (nova-api `MemberProfileDto.ProfileUpdateRequest`). **전체 교체**라 비운 선택 항목은 지워진다.
+ */
+export interface ProfileRequest {
+  city: string;
+  district: string;
   /** 서버 코드 `mbti` 값 (`useEnumCodes('mbti')`) */
   mbti: string;
   /** 서버 코드 `bloodType` 값 (`useEnumCodes('bloodType')`) */
@@ -80,34 +98,7 @@ export interface SignupRequest {
   hobbies: string[];
   /** 자기소개 1~3개 */
   introductions: Introduction[];
-
-  // 약관 동의
-  isTermsAgreed: YesNo;
-  isPrivacyAgreed: YesNo;
-  isLocationAgreed: YesNo;
-  isMarketingAgreed: YesNo;
 }
-
-/**
- * 프로필 요청 (nova-api `MemberProfileDto.ProfileUpdateRequest`).
- * 회원가입 요청에서 계정·생년월일·성별·약관을 뺀 항목과 같다. **전체 교체**라 비운 선택 항목은 지워진다.
- */
-export type ProfileRequest = Omit<
-  SignupRequest,
-  | 'email'
-  | 'password'
-  | 'passwordConfirm'
-  | 'name'
-  | 'phoneNumber'
-  | 'ci'
-  | 'emailVerificationToken'
-  | 'birthDate'
-  | 'gender'
-  | 'isTermsAgreed'
-  | 'isPrivacyAgreed'
-  | 'isLocationAgreed'
-  | 'isMarketingAgreed'
->;
 
 /** 가입 인증번호 요청 (서버 `SignupEmailDto.CodeRequest`) */
 export interface SignupEmailCodeRequest {

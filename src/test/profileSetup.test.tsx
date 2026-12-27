@@ -1,0 +1,119 @@
+/** 계정만 만들고 프로필을 저장하지 않은 회원: 이어서 입력하고 시작하기 */
+import { screen, userEvent, waitFor } from '@testing-library/react-native';
+import { useAuthStore } from '@/features/auth';
+import { profileDraft, type ProfileDraft } from '@/features/signup';
+import { NovaApiError } from '@/shared/api/NovaApiError';
+import { tokenStore } from '@/shared/auth/tokenStore';
+import { useDialogStore } from '@/shared/ui/dialog/dialogStore';
+import { fail, tokenInfo } from './msw/fixtures';
+import { reply, replyError } from './msw/reply';
+import { NEW_MEMBER_MODES } from './msw/samples';
+import { renderApp } from './renderApp';
+
+const PROFILE = '/api/auth/v1/members/me/profile';
+const MODES = '/api/auth/v1/members/me/modes';
+const VALUES: ProfileDraft['values'] = {
+  nickname: '길동이',
+  height: '175.5',
+  bodyType: 'NORMAL',
+  mbti: 'INFP',
+  bloodType: 'A+',
+  educationLevel: 'UNIVERSITY',
+  elementarySchool: '',
+  middleSchool: '',
+  highSchool: '',
+  university: '',
+  major: '',
+  jobCategory: 'OFFICE',
+  jobDetail: '개발자',
+  incomeRange: 'PRIVATE',
+  religion: 'NONE',
+  isSmoker: 'N',
+  smokingAmount: '',
+  smokeType: '',
+  isDrinker: 'N',
+  drinkingAmount: '',
+  drinkingType: '',
+  maritalStatus: 'SINGLE',
+  hasChildren: 'N',
+  marriagePlan: 'UNDECIDED',
+  siblingOrder: 'FIRST',
+  hobbies: ['TRAVEL'],
+  introductions: [{ title: '안녕하세요', content: '반갑습니다.' }],
+};
+
+async function openApp(needsProfile: boolean) {
+  useAuthStore.setState({
+    user: { email: 'user@nova.com', name: '홍길동', gender: 'M' },
+    status: 'checking',
+    isNewMember: false,
+    needsProfile,
+  });
+  tokenStore.setTokens(tokenInfo('saved'));
+  await renderApp('/');
+  return userEvent.setup();
+}
+
+const serverError = (code: string, message: string) =>
+  new NovaApiError({
+    status: 409,
+    error: { ...fail({ code, message }).error!, displayType: 'TOAST' },
+  });
+
+afterEach(() => {
+  profileDraft.clear();
+  useAuthStore.setState({ needsProfile: false });
+});
+
+describe('프로필이 없는 회원', () => {
+  it('서버가 프로필이 없다고 하면 경고창 없이 프로필 입력 화면이 열린다', async () => {
+    replyError('get', MODES, 403, { code: 'AUTH-403-11', displayType: 'ALERT' });
+    await openApp(false);
+    expect(await screen.findByText(/프로필을 저장하면 바로 시작할 수 있어요/)).toBeOnTheScreen();
+    expect(screen).toHavePathname('/profile-setup');
+    expect(screen.getByText('1 / 4 단계')).toBeOnTheScreen();
+    expect(screen.queryByLabelText('생년월일')).toBeNull();
+    expect(useDialogStore.getState().queue).toHaveLength(0);
+  });
+
+  it('가입하다 닉네임이 겹쳤으면 그 칸부터 고쳐 저장하고 사진 등록으로 간다', async () => {
+    const saved = reply('post', PROFILE, null);
+    reply('get', MODES, NEW_MEMBER_MODES);
+    profileDraft.save({
+      values: VALUES,
+      error: serverError('AUTH-409-03', '이미 사용 중인 닉네임입니다.'),
+    });
+    const user = await openApp(true);
+    expect(await screen.findByText('이미 사용 중인 닉네임입니다.')).toBeOnTheScreen();
+    expect(screen.getByText('1 / 4 단계')).toBeOnTheScreen();
+    const nickname = screen.getByLabelText('닉네임');
+    await user.clear(nickname);
+    await user.type(nickname, '새길동');
+    for (const step of ['2 / 4 단계', '3 / 4 단계', '4 / 4 단계']) {
+      await user.press(screen.getByRole('button', { name: '다음' }));
+      await screen.findByText(step);
+    }
+    await user.press(screen.getByRole('button', { name: '저장하고 시작하기' }));
+    await waitFor(() => expect(screen).toHavePathname('/photos'));
+    expect(saved).toHaveLength(1);
+    expect(saved[0]?.body).toMatchObject({ nickname: '새길동', height: 175.5 });
+  });
+
+  it('연결이 끊겨 저장하지 못했으면 마지막 단계에서 바로 다시 저장한다', async () => {
+    const saved = reply('post', PROFILE, null);
+    profileDraft.save({ values: VALUES, error: serverError('CLIENT-000-01', '연결 끊김') });
+    const user = await openApp(true);
+    expect(await screen.findByText('4 / 4 단계')).toBeOnTheScreen();
+    await user.press(screen.getByRole('button', { name: '저장하고 시작하기' }));
+    await waitFor(() => expect(screen).toHavePathname('/photos'));
+    expect(saved[0]?.body).toMatchObject({ nickname: '길동이' });
+  });
+
+  it('로그아웃할 수 있다', async () => {
+    reply('post', '/api/auth/v1/logout', null);
+    const user = await openApp(true);
+    await user.press(await screen.findByRole('button', { name: '로그아웃' }));
+    await waitFor(() => expect(screen).toHavePathname('/login'));
+    expect(useAuthStore.getState().needsProfile).toBe(false);
+  });
+});

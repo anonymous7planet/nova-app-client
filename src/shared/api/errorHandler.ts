@@ -32,8 +32,10 @@ export function handleApiError(rawError: unknown): void {
     return;
   }
 
-  // 승인 상태 화면이 이유를 보여 주므로 안내를 또 띄우지 않는다
-  if (error.code === ErrorCode.APPROVAL_REQUIRED) return;
+  // 승인 상태·프로필 입력 화면이 이유를 보여 주므로 안내를 또 띄우지 않는다
+  if (error.code === ErrorCode.APPROVAL_REQUIRED || error.code === ErrorCode.PROFILE_REQUIRED) {
+    return;
+  }
 
   const description = error.traceId
     ? i18n.t('error.traceId', { traceId: error.traceId })

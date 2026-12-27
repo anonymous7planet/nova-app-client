@@ -9,12 +9,34 @@
  * signup.mutate(values, { onSuccess: () => setDone(true) });
  */
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { signupApi } from '../api/signupApi';
-import { toSignupRequest, type SignupFormValues } from '../model/schema';
+import { isNovaApiError } from '@/shared/api/NovaApiError';
+import { SIGNUP_ERROR, signupApi } from '../api/signupApi';
+import {
+  toProfileCreateRequest,
+  toSignupRequest,
+  type ProfileSetupValues,
+  type SignupFormValues,
+} from '../model/schema';
 
 export function useSignup() {
   return useMutation({
     mutationFn: (values: SignupFormValues) => signupApi.signup(toSignupRequest(values)),
+    meta: { skipGlobalErrorHandler: true },
+  });
+}
+
+/** 프로필 처음 저장 (가입 2단계). 계정의 토큰이 있어야 한다 */
+export function useCreateProfile() {
+  return useMutation({
+    mutationFn: async (values: ProfileSetupValues) => {
+      try {
+        await signupApi.createProfile(toProfileCreateRequest(values));
+      } catch (error) {
+        // 앞선 요청이 저장됐는데 응답만 받지 못한 경우다
+        const isSaved = isNovaApiError(error) && error.code === SIGNUP_ERROR.PROFILE_ALREADY_EXISTS;
+        if (!isSaved) throw error;
+      }
+    },
     meta: { skipGlobalErrorHandler: true },
   });
 }

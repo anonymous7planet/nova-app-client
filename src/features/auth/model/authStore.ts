@@ -26,6 +26,8 @@ interface AuthState {
   status: AuthStatus;
   /** 방금 가입했는지. 홈이 한 번 확인하고 사진 등록 화면을 연다 (저장하지 않는다) */
   isNewMember: boolean;
+  /** 계정만 있고 프로필이 없는지. true 면 프로필 입력 화면만 열린다 (저장하지 않고, 서버가 거절할 때마다 다시 켠다) */
+  needsProfile: boolean;
   /** 로그인 성공 */
   signIn: (user: AuthUser) => void;
   /** 토큰 재발급 성공 (사용자 정보는 저장된 값을 그대로 쓴다) */
@@ -40,9 +42,11 @@ export const useAuthStore = create<AuthState>()(
       user: null,
       status: 'checking',
       isNewMember: false,
+      needsProfile: false,
       signIn: (user) => set({ user, status: 'authenticated' }),
       markAuthenticated: () => set({ status: 'authenticated' }),
-      signOut: () => set({ user: null, status: 'unauthenticated', isNewMember: false }),
+      signOut: () =>
+        set({ user: null, status: 'unauthenticated', isNewMember: false, needsProfile: false }),
     }),
     {
       name: `${STORAGE_PREFIX}auth.user`,

@@ -16,7 +16,7 @@ import type { CodeHelpers, CodeItem } from '@/shared/utils/code';
 import { isValidDate } from '@/shared/utils/date';
 import { rules } from '@/shared/utils/validation';
 import { KoreaCityCode } from './codes';
-import type { ProfileRequest, SignupRequest } from './types';
+import type { ProfileCreateRequest, ProfileRequest, SignupRequest } from './types';
 
 /** 키 범위 (cm). 서버 `@DecimalMin(50)`, `@DecimalMax(250)` 과 같다 */
 export const HEIGHT_RANGE = { min: 50, max: 250 } as const;
@@ -111,6 +111,10 @@ export const profileShape = {
 
 /** 프로필 폼 값 */
 export type ProfileFormValues = z.infer<z.ZodObject<typeof profileShape>>;
+
+/** 프로필 입력(가입 2단계) 규칙. 사는 곳은 계정을 만들 때 받는다 */
+export const profileSetupSchema = z.object(profileShape).omit({ city: true, district: true });
+export type ProfileSetupValues = z.infer<typeof profileSetupSchema>;
 
 export const signupSchema = z
   .object({
@@ -265,6 +269,17 @@ export const SIGNUP_STEPS = [
   },
 ] as const satisfies readonly { key: string; fields: readonly SignupField[] }[];
 
+/** 가입할 때 계정에 저장해, 프로필 입력에서는 받지 않는 칸 */
+const ACCOUNT_FIELDS: readonly string[] = ['birthDate', 'gender'];
+
+/** 프로필 입력 단계 (계정과 약관을 뺀 가입 단계) */
+export const PROFILE_SETUP_STEPS = SIGNUP_STEPS.filter(
+  (step) => step.key !== 'account' && step.key !== 'agreement',
+).map(({ key, fields }) => ({
+  key,
+  fields: fields.filter((field) => !ACCOUNT_FIELDS.includes(field)),
+}));
+
 export type SignupStepKey = (typeof SIGNUP_STEPS)[number]['key'];
 
 /**
@@ -287,10 +302,13 @@ export function toSignupField(serverField: string): string {
  * @example findStepIndex('mbti') // 1
  * findStepIndex('introductions.0.title') // 4
  */
-export function findStepIndex(field: string): number {
+export function findStepIndex(
+  field: string,
+  steps: readonly { fields: readonly string[] }[] = SIGNUP_STEPS,
+): number {
   // 목록 항목(introductions.0.title)은 맨 앞 이름(introductions)으로 찾는다
   const root = field.split(/[.[]/)[0] ?? field;
-  return SIGNUP_STEPS.findIndex((step) => (step.fields as readonly string[]).includes(root));
+  return steps.findIndex((step) => step.fields.includes(root));
 }
 
 /**
@@ -308,12 +326,8 @@ export function toProfileField(serverField: string): string {
 const emptyToNull = (value: string) => (value === '' ? null : value);
 
 /**
- * 폼 값을 서버 요청으로 바꾼다.
+ * 폼 값을 계정 만들기 요청으로 바꾼다. 프로필은 `toProfileCreateRequest` 로 따로 보낸다.
  * - 휴대폰 번호: 숫자만 남긴다 (`010-1234-5678` → `01012345678`)
- * - 키·흡연량·주량: 숫자로 바꾼다
- * - 흡연·음주를 "아니오" 로 고르면 상세 값은 보내지 않는다
- * - 학교 등 선택 칸: 비었으면 null
- * - 관심사: 같은 값은 한 번만, 자기소개: 앞뒤 공백 제거
  * - 약관 체크: `Y` / `N`
  *
  * 값은 `signupSchema` 검사를 통과했다고 본다.
@@ -330,9 +344,10 @@ export function toSignupRequest(values: SignupFormValues): SignupRequest {
     phoneNumber: values.phoneNumber.replaceAll(/\D/g, ''),
     ci: values.ci,
     emailVerificationToken: values.emailVerificationToken || null,
+    city: values.city,
+    district: values.district,
     birthDate: values.birthDate,
     gender: values.gender as SignupRequest['gender'],
-    ...toProfileRequest(values),
     isTermsAgreed: toYesNo(values.isTermsAgreed),
     isPrivacyAgreed: toYesNo(values.isPrivacyAgreed),
     isLocationAgreed: toYesNo(values.isLocationAgreed),
@@ -341,14 +356,14 @@ export function toSignupRequest(values: SignupFormValues): SignupRequest {
 }
 
 /**
- * 프로필 폼 값 → nova-api 프로필 요청 (가입·수정 공통)
+ * 프로필 폼 값 → nova-api 프로필 요청
  *
  * - 빈 학교·전공은 `null`
  * - 흡연·음주가 "아니오" 면 상세 값은 `null`
  * - 관심사는 같은 값을 한 번만, 자기소개는 앞뒤 공백 제거
  *
  * @example
- * signupApi.signup({ ...account, ...toProfileRequest(values) });
+ * const { hobbies } = toProfileRequest(values);
  */
 export function toProfileRequest(values: ProfileFormValues): ProfileRequest {
   const smoker = values.isSmoker === YesNoCode.YES.code;
@@ -388,4 +403,23 @@ export function toProfileRequest(values: ProfileFormValues): ProfileRequest {
       content: item.content.trim(),
     })),
   };
+}
+
+/**
+ * 폼 값 → 프로필 만들기 요청 (가입 2단계). 바꾸는 규칙은 `toProfileRequest` 와 같다.
+ *
+ * @example
+ * signupApi.createProfile(toProfileCreateRequest(values));
+ */
+export function toProfileCreateRequest(values: ProfileSetupValues): ProfileCreateRequest {
+  const {
+    city: _city,
+    district: _district,
+    ...profile
+  } = toProfileRequest({
+    ...values,
+    city: '',
+    district: '',
+  });
+  return profile;
 }
