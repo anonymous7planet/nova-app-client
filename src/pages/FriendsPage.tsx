@@ -2,6 +2,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ApprovalGate } from '@/features/account';
+import { useChatRooms } from '@/features/chat';
 import {
   FriendList,
   ReceivedRequests,
@@ -39,6 +40,7 @@ function ModeFriends({ mode, otherMode, isSwitchable }: ModeView) {
   const { tab: tabParam } = useLocalSearchParams<{ tab?: string }>();
   const tab: FriendTab = TABS.find((value) => value === tabParam) ?? 'friends';
   const friends = useFriends(mode);
+  const { data: rooms } = useChatRooms(mode);
   const received = useFriendRequests(mode, 'RECEIVED');
   const sent = useFriendRequests(mode, 'SENT');
   const otherReceived = useFriendRequests(otherMode, 'RECEIVED', isSwitchable);
@@ -55,6 +57,11 @@ function ModeFriends({ mode, otherMode, isSwitchable }: ModeView) {
   const openMember =
     mode === 'DATING' ? (userUuid: string) => router.push(`/members/${userUuid}`) : undefined;
 
+  const openChat = (userUuid: string) => {
+    const room = rooms?.find(({ member }) => member.userUuid === userUuid);
+    router.push(room ? `/chats/${room.roomId}` : '/chats');
+  };
+
   return (
     <Screen hasTabBar onRefresh={refresh}>
       {isSwitchable && <ModeSwitch mode={mode} hasNewInOther={!!otherReceived.data?.length} />}
@@ -70,7 +77,9 @@ function ModeFriends({ mode, otherMode, isSwitchable }: ModeView) {
       />
       {tab === 'friends' && (
         <QueryView query={friends}>
-          {(list) => <FriendList mode={mode} friends={list} onOpenMember={openMember} />}
+          {(list) => (
+            <FriendList mode={mode} friends={list} onOpenMember={openMember} onChat={openChat} />
+          )}
         </QueryView>
       )}
       {tab === 'received' && (

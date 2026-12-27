@@ -22,16 +22,21 @@ export default function MemberPage() {
   const { data: rooms } = useChatRooms('DATING');
   const nickname = profile.data?.summary.nickname ?? '';
 
-  const openChat = () => {
-    const room = rooms?.find(({ member }) => member.userUuid === userUuid);
-    router.push(room ? `/chats/${room.roomId}` : '/chats');
-  };
+  const room = rooms?.find(({ member }) => member.userUuid === userUuid);
+  const openChat = () => router.push(room ? `/chats/${room.roomId}` : '/chats');
 
   return (
     <Screen
       footer={
         profile.data && (
-          <RelationButtons userUuid={userUuid} nickname={nickname} onChat={openChat} />
+          <RelationButtons
+            userUuid={userUuid}
+            nickname={nickname}
+            mode="DATING"
+            // 친구가 되면 방이 생기고, 삭제해도 방은 남는다
+            wasFriend={room?.sendable === false}
+            onChat={openChat}
+          />
         )
       }
     >

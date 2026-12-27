@@ -7,6 +7,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef } from 'react';
 import { isNovaApiError } from '@/shared/api/NovaApiError';
+import { RELATION_KEY } from '@/shared/api/queryKeys';
 import type { PickedFile } from '@/shared/files';
 import { CHAT_ERROR, chatApi } from '../api/chatApi';
 import {
@@ -20,7 +21,8 @@ import { CONNECTED_POLL_MS, useChatConnection } from '../model/chatConnection';
 import type { ChatMessage } from '../model/types';
 import { CHAT_ROOMS_KEY } from './useChatRooms';
 
-export const CHAT_POLL_KEY = ['chat-poll'] as const;
+/** 다시 친구가 되거나 삭제하면 보낼 수 있는지가 바뀌므로, 관계가 바뀔 때 함께 확인한다 */
+export const CHAT_POLL_KEY = [RELATION_KEY, 'chat-poll'] as const;
 /** 신호 연결이 끊겨 있을 때 새 대화를 확인하는 간격 (nova-api 안내 값) */
 const POLL_INTERVAL_MS = 3000;
 

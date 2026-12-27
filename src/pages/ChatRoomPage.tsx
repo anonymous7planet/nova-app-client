@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { ChatRoomView, useChatRoom } from '@/features/chat';
-import { useRelationActions } from '@/features/member';
+import { RelationButtons, useRelationActions } from '@/features/member';
 import { BottomSheet } from '@/shared/ui/BottomSheet';
 import { Icon } from '@/shared/ui/Icon';
 import { ListItem } from '@/shared/ui/ListItem';
@@ -32,7 +32,20 @@ export default function ChatRoomPage() {
           headerRight: room && renderMenuButton(() => setIsMenuOpen(true)),
         }}
       />
-      <ChatRoomView roomId={roomId} onLeave={goToList} />
+      <ChatRoomView
+        roomId={roomId}
+        onLeave={goToList}
+        notSendableAction={
+          room && (
+            <RelationButtons
+              userUuid={room.member.userUuid}
+              nickname={room.member.nickname}
+              mode={room.mode}
+              wasFriend
+            />
+          )
+        }
+      />
       {room && (
         <BottomSheet
           title={room.member.nickname}

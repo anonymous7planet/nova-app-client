@@ -10,7 +10,7 @@ const UPLOAD_TIMEOUT_MS = 60_000;
 export const CHAT_ERROR = {
   /** 차단·신고로 사라진 채팅방 */
   ROOM_NOT_FOUND: 'AUTH-404-07',
-  /** 친구를 끊어 보낼 수 없음 */
+  /** 친구를 삭제해 보낼 수 없음 */
   NOT_SENDABLE: 'AUTH-409-17',
 } as const;
 

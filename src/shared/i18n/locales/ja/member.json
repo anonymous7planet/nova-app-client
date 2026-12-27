@@ -47,7 +47,7 @@
     "cancel": "取消",
     "cancelWaiting": "返答待ち · 申請を取消",
     "chat": "チャットする",
-    "remove": "解除",
+    "remove": "友だちを削除",
     "status": {
       "PENDING": "返答待ち",
       "ACCEPTED": "友だち成立",
@@ -64,11 +64,12 @@
       "confirm": "申請を取消"
     },
     "removeConfirm": {
-      "title": "{{nickname}}さんとの友だちを解除しますか？",
-      "message": "お互いにメッセージを送れなくなり、再申請もできません。",
-      "confirm": "解除する"
+      "title": "{{nickname}}さんを友だちから削除しますか？",
+      "message": "お互いの友だちリストから消え、メッセージを送れなくなります。相手には通知されません。あとでもう一度友だち申請ができます。",
+      "confirm": "友だちを削除"
     },
-    "emptyFriend": "集まりで出会った友だちがここに表示されます。"
+    "emptyFriend": "集まりで出会った友だちがここに表示されます。",
+    "chatWith": "{{nickname}}さんとチャットする"
   },
   "block": {
     "title": "ブロックした会員",

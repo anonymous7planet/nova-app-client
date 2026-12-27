@@ -21,7 +21,7 @@ export interface ChatRoom {
   lastMessage: ChatMessage | null;
   lastActiveAt: string;
   unreadCount: number;
-  /** 친구를 끊었으면 false */
+  /** 친구를 삭제했으면 false. 다시 친구가 되면 이 방을 이어서 쓴다 */
   sendable: boolean;
 }
 
