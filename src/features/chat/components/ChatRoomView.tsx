@@ -1,5 +1,5 @@
 /** 채팅방 화면 내용: 대화 목록 + 입력칸 */
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, KeyboardAvoidingView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -17,7 +17,14 @@ import { MessageComposer } from './MessageComposer';
 /** 상단 바 높이. 키보드가 올라올 때 입력칸이 정확히 키보드 위에 오게 한다 */
 const HEADER_HEIGHT = 56;
 
-export function ChatRoomView({ roomId, onLeave }: { roomId: number; onLeave: () => void }) {
+export interface ChatRoomViewProps {
+  roomId: number;
+  onLeave: () => void;
+  /** 친구가 아니어서 보낼 수 없을 때 안내 아래에 둘 버튼 */
+  notSendableAction?: ReactNode;
+}
+
+export function ChatRoomView({ roomId, onLeave, notSendableAction }: ChatRoomViewProps) {
   const { t } = useTranslation('chat');
   const insets = useSafeAreaInsets();
   const isActive = useScreenActive();
@@ -57,9 +64,12 @@ export function ChatRoomView({ roomId, onLeave }: { roomId: number; onLeave: () 
                 isSending={chat.send.isPending || chat.sendImage.isPending}
               />
             ) : (
-              <Text className="border-t border-border bg-muted p-4 text-center text-sm text-muted-foreground">
-                {t('room.notSendable')}
-              </Text>
+              <View className="gap-3 border-t border-border bg-muted p-4">
+                <Text className="text-center text-sm text-muted-foreground">
+                  {t('room.notSendable')}
+                </Text>
+                {notSendableAction && <View className="flex-row gap-2">{notSendableAction}</View>}
+              </View>
             )}
           </>
         )}

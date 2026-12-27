@@ -47,7 +47,7 @@
     "cancel": "Cancel",
     "cancelWaiting": "Waiting for reply · Cancel request",
     "chat": "Chat",
-    "remove": "Remove",
+    "remove": "Remove friend",
     "status": {
       "PENDING": "Waiting",
       "ACCEPTED": "Friends",
@@ -65,10 +65,11 @@
     },
     "removeConfirm": {
       "title": "Remove {{nickname}} from friends?",
-      "message": "You can no longer message each other or send another request.",
+      "message": "You will be removed from each other's friends and can no longer message. They will not be told. You can send a friend request again later.",
       "confirm": "Remove friend"
     },
-    "emptyFriend": "Friends you meet at gatherings will appear here."
+    "emptyFriend": "Friends you meet at gatherings will appear here.",
+    "chatWith": "Chat with {{nickname}}"
   },
   "block": {
     "title": "Blocked members",

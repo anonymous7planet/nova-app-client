@@ -123,13 +123,16 @@ describe('모드별 친구·채팅', () => {
     expect(await modeTab(/^친구찾기/)).toBeOnTheScreen();
   });
 
-  it('보고 있는 모드의 친구만 끊는다', async () => {
+  it('친구를 길게 누르면 보고 있는 모드의 친구만 삭제한다', async () => {
     replyByMode(FRIENDS, { FRIEND: [friendOf('FRIEND', HARIN)] });
     const removed = reply('delete', `${FRIENDS}/${HARIN.userUuid}`, null);
     selectMode('FRIEND');
     const user = await openApp('/friends');
-    await user.press(await screen.findByRole('button', { name: '끊기' }));
-    await user.press(await screen.findByRole('button', { name: '친구 끊기' }));
+    await user.longPress(await screen.findByRole('button', { name: /^하린, / }));
+    await user.press(await screen.findByRole('button', { name: '친구 삭제' }));
+    expect(await screen.findByText(/나중에 다시 친구 요청을 할 수 있어요/)).toBeOnTheScreen();
+    expect(removed).toHaveLength(0);
+    await user.press(screen.getByRole('button', { name: '친구 삭제' }));
     await waitFor(() => expect(removed[0]?.url.searchParams.get('mode')).toBe('FRIEND'));
   });
 
@@ -197,6 +200,80 @@ describe('채팅방 메뉴', () => {
     await waitFor(() => expect(screen).toHavePathname('/chats'));
     const form = sent[0]?.body as FormData;
     expect(form.get('reportedUserUuid')).toBe(HARIN.userUuid);
+  });
+});
+
+describe('친구를 삭제한 뒤', () => {
+  const REQUESTS = '/api/auth/v1/friend-requests';
+  const MESSAGES = `${ROOMS}/:roomId/messages`;
+  const page = (sendable: boolean) => ({
+    messages: [chatMessage(30, { content: '토요일 등산 어때요?' })],
+    hasMore: false,
+    partnerReadMessageId: 0,
+    sendable,
+  });
+  const requestOf = (status: string) => ({
+    requestId: 5,
+    mode: 'FRIEND',
+    member: HARIN,
+    status,
+    requestedAt: '2026-12-24 10:00:00',
+    expiresAt: '2026-12-31 10:00:00',
+  });
+  /** 받은 요청과 보낸 요청에 다른 목록을 돌려준다 */
+  const replyRequests = (lists: { RECEIVED?: unknown[]; SENT?: unknown[] }) =>
+    server.use(
+      http.get(API(REQUESTS), ({ request }) => {
+        const direction = new URL(request.url).searchParams.get('direction');
+        return HttpResponse.json(ok(lists[direction as 'SENT'] ?? []));
+      }),
+    );
+  const closedRoom = { ...HARIN_ROOM, sendable: false };
+
+  it('말풍선을 누르면 그 친구의 채팅방이 열린다', async () => {
+    replyByMode(FRIENDS, { FRIEND: [friendOf('FRIEND', HARIN)] });
+    replyByMode(ROOMS, { FRIEND: [HARIN_ROOM] });
+    selectMode('FRIEND');
+    const user = await openApp('/friends');
+    await user.press(await screen.findByRole('button', { name: '하린님과 대화하기' }));
+    await waitFor(() => expect(screen).toHavePathname('/chats/20'));
+  });
+
+  it('채팅방에서 그 모드로 다시 요청하고, 답을 기다리는 상태로 바뀐다', async () => {
+    replyByMode(ROOMS, { FRIEND: [closedRoom] });
+    reply('get', MESSAGES, page(false));
+    replyRequests({ SENT: [requestOf('ENDED')] });
+    const sent = reply('post', REQUESTS, { requestId: 5, status: 'PENDING' });
+    const user = await openApp('/chats/20');
+    const button = await screen.findByRole('button', { name: '친구 요청' });
+    replyRequests({ SENT: [requestOf('PENDING')] });
+    await user.press(button);
+    expect(await screen.findByRole('button', { name: /답을 기다리는 중/ })).toBeOnTheScreen();
+    expect(sent[0]?.body).toEqual({ userUuid: HARIN.userUuid, mode: 'FRIEND' });
+  });
+
+  it('상대의 요청을 수락하면 같은 방의 입력칸이 바로 열린다', async () => {
+    replyByMode(ROOMS, { FRIEND: [closedRoom] });
+    reply('get', MESSAGES, page(false));
+    replyRequests({ RECEIVED: [requestOf('PENDING')] });
+    reply('post', `${REQUESTS}/5/accept`, null);
+    const user = await openApp('/chats/20');
+    const accept = await screen.findByRole('button', { name: '수락' });
+    reply('get', MESSAGES, page(true));
+    await user.press(accept);
+    // 연결이 끊겼을 때의 확인 간격(3초)보다 먼저 열려야 한다
+    expect(await screen.findByLabelText('대화 입력', {}, { timeout: 2_000 })).toBeOnTheScreen();
+    expect(screen.getByText('토요일 등산 어때요?')).toBeOnTheScreen();
+  });
+
+  it('다시 보낸 요청도 끝났으면 서버의 이유를 보여 주고 버튼을 막는다', async () => {
+    replyByMode(ROOMS, { DATING: [{ ...JIWOO_ROOM, sendable: false }] });
+    replyRequests({ SENT: [{ ...requestOf('ENDED'), mode: 'DATING', member: JIWOO }] });
+    replyError('post', REQUESTS, 409, { code: 'AUTH-409-13', message: '이미 요청했습니다.' });
+    const user = await openApp(`/members/${JIWOO.userUuid}`);
+    await user.press(await screen.findByRole('button', { name: '친구 요청' }));
+    expect(await screen.findByText('이미 요청했습니다.')).toBeOnTheScreen();
+    expect(await screen.findByRole('button', { name: '이미 요청한 회원입니다' })).toBeDisabled();
   });
 });
 

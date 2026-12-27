@@ -1,5 +1,6 @@
-/** 소개받은 회원의 프로필 화면 아래 버튼. 소개팅/맞선에서 나와의 관계에 따라 요청·취소·수락·대화로 바뀐다 */
+/** 이 모드에서 나와의 관계에 따라 요청·취소·수락·대화로 바뀌는 버튼. 프로필과 친구가 아닌 채팅방 아래에 둔다 */
 import { useTranslation } from 'react-i18next';
+import type { MemberMode } from '@/shared/api/codes';
 import { Button } from '@/shared/ui/Button';
 import { Spinner } from '@/shared/ui/Spinner';
 import { useFriendRequests, useFriends } from '../hooks/useMembers';
@@ -9,27 +10,43 @@ import { findRelation } from '../model/relation';
 export interface RelationButtonsProps {
   userUuid: string;
   nickname: string;
-  onChat: () => void;
+  mode: MemberMode;
+  /** 친구였다가 삭제한 사이인지 */
+  wasFriend: boolean;
+  /** 없으면 친구일 때 버튼을 보여 주지 않는다 (이미 채팅방 안) */
+  onChat?: () => void;
 }
 
-export function RelationButtons({ userUuid, nickname, onChat }: RelationButtonsProps) {
+export function RelationButtons({
+  userUuid,
+  nickname,
+  mode,
+  wasFriend,
+  onChat,
+}: RelationButtonsProps) {
   const { t } = useTranslation('member');
   const actions = useRelationActions();
-  const friends = useFriends('DATING');
-  const received = useFriendRequests('DATING', 'RECEIVED');
-  const sent = useFriendRequests('DATING', 'SENT');
+  const friends = useFriends(mode);
+  const received = useFriendRequests(mode, 'RECEIVED');
+  const sent = useFriendRequests(mode, 'SENT');
 
   // 관계를 모르는 동안 "친구 요청" 을 보여 주면 이미 보낸 사람이 또 누를 수 있다
   if ([friends, received, sent].some((query) => query.isPending)) return <Spinner />;
-  const relation = findRelation(userUuid, friends.data ?? [], received.data ?? [], sent.data ?? []);
+  const relation = findRelation(
+    userUuid,
+    friends.data ?? [],
+    received.data ?? [],
+    sent.data ?? [],
+    wasFriend && !actions.isRequestRefused,
+  );
 
   switch (relation.type) {
     case 'friend':
-      return (
+      return onChat ? (
         <Button className="flex-1" onPress={onChat}>
           {t('friend.chat')}
         </Button>
-      );
+      ) : null;
     case 'received':
       return (
         <>
@@ -72,7 +89,7 @@ export function RelationButtons({ userUuid, nickname, onChat }: RelationButtonsP
         <Button
           className="flex-1"
           loading={actions.isPending}
-          onPress={() => actions.request(userUuid)}
+          onPress={() => actions.request(userUuid, mode)}
         >
           {t('friend.request')}
         </Button>

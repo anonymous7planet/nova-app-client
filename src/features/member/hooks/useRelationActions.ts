@@ -1,8 +1,10 @@
-/** 친구 요청·취소·끊기·차단처럼 되돌리기 어려운 동작을 확인 창과 함께 묶는다 */
+/** 친구 요청·취소·삭제·차단처럼 되돌리기 어려운 동작을 확인 창과 함께 묶는다 */
 import { useTranslation } from 'react-i18next';
 import type { MemberMode } from '@/shared/api/codes';
+import { isNovaApiError } from '@/shared/api/NovaApiError';
 import { dialog } from '@/shared/ui/dialog/dialogStore';
 import { toast } from '@/shared/ui/toast/toastStore';
+import { REQUEST_ERROR } from '../api/memberApi';
 import {
   useAcceptRequest,
   useBlockMember,
@@ -30,11 +32,17 @@ export function useRelationActions() {
 
   return {
     isPending: [request, accept, reject, cancel, remove, block].some((m) => m.isPending),
-    request: (userUuid: string) =>
-      request.mutate(userUuid, {
-        onSuccess: ({ status }) =>
-          toast.success(t(status === 'ACCEPTED' ? 'friend.nowFriends' : 'friend.requested')),
-      }),
+    /** 방금 보낸 요청을 서버가 더 받을 수 없다고 했는지 */
+    isRequestRefused:
+      isNovaApiError(request.error) && request.error.code === REQUEST_ERROR.ALREADY_SENT,
+    request: (userUuid: string, mode: MemberMode) =>
+      request.mutate(
+        { userUuid, mode },
+        {
+          onSuccess: ({ status }) =>
+            toast.success(t(status === 'ACCEPTED' ? 'friend.nowFriends' : 'friend.requested')),
+        },
+      ),
     accept: (requestId: number) =>
       accept.mutate(requestId, { onSuccess: () => toast.success(t('friend.nowFriends')) }),
     reject: async (requestId: number, nickname: string) => {

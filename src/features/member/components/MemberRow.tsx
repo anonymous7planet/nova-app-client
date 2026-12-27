@@ -11,6 +11,8 @@ export interface MemberRowProps {
   description?: string;
   /** 없으면 누를 수 없다 */
   onPress?: () => void;
+  /** 길게 누르면 하는 동작. 화면 낭독기는 이 이름으로 알려 준다 */
+  longPress?: { label: string; onPress: () => void };
   /** 친구찾기에서는 나이를 보여 주지 않는다 */
   isAgeHidden?: boolean;
   right?: ReactNode;
@@ -20,6 +22,7 @@ export function MemberRow({
   member,
   description,
   onPress,
+  longPress,
   isAgeHidden = false,
   right,
 }: MemberRowProps) {
@@ -27,8 +30,11 @@ export function MemberRow({
   return (
     <View className="min-h-20 flex-row items-center gap-3">
       <Pressable
-        accessibilityRole={onPress && 'button'}
-        disabled={!onPress}
+        accessibilityRole={onPress || longPress ? 'button' : undefined}
+        disabled={!onPress && !longPress}
+        accessibilityActions={longPress && [{ name: 'longpress', label: longPress.label }]}
+        onAccessibilityAction={longPress?.onPress}
+        onLongPress={longPress?.onPress}
         accessibilityLabel={[member.nickname, description].filter(Boolean).join(', ')}
         onPress={onPress}
         className="flex-1 flex-row items-center gap-3 py-2 active:opacity-60"

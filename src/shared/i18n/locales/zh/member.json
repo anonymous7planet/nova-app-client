@@ -47,7 +47,7 @@
     "cancel": "取消",
     "cancelWaiting": "等待回复 · 取消申请",
     "chat": "聊天",
-    "remove": "解除",
+    "remove": "删除好友",
     "status": {
       "PENDING": "等待中",
       "ACCEPTED": "已成为好友",
@@ -64,11 +64,12 @@
       "confirm": "取消申请"
     },
     "removeConfirm": {
-      "title": "解除与 {{nickname}} 的好友关系吗？",
-      "message": "双方将无法发送消息，也不能再次申请。",
-      "confirm": "解除好友"
+      "title": "要将 {{nickname}} 从好友中删除吗？",
+      "message": "双方的好友列表中都会移除，且无法发送消息。对方不会收到通知。以后可以再次申请加好友。",
+      "confirm": "删除好友"
     },
-    "emptyFriend": "在聚会中认识的朋友会显示在这里。"
+    "emptyFriend": "在聚会中认识的朋友会显示在这里。",
+    "chatWith": "与 {{nickname}} 聊天"
   },
   "block": {
     "title": "已屏蔽的会员",
