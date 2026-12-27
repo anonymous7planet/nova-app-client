@@ -18,7 +18,14 @@
   },
   "profile": {
     "title": "个人资料",
-    "hobbies": "兴趣"
+    "hobbies": "兴趣",
+    "basic": "基本信息",
+    "family": "婚姻·家庭",
+    "selfReported": "本人填写",
+    "hasChildren": {
+      "Y": "有",
+      "N": "无"
+    }
   },
   "friend": {
     "tab": {

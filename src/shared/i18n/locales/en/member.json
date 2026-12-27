@@ -18,7 +18,14 @@
   },
   "profile": {
     "title": "Profile",
-    "hobbies": "Interests"
+    "hobbies": "Interests",
+    "basic": "Basic info",
+    "family": "Marriage & family",
+    "selfReported": "Self-reported",
+    "hasChildren": {
+      "Y": "Yes",
+      "N": "No"
+    }
   },
   "friend": {
     "tab": {

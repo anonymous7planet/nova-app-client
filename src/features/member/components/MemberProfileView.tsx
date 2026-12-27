@@ -1,4 +1,4 @@
-/** 다른 회원의 프로필: 사진, 기본 정보, 관심사, 자기소개 */
+/** 다른 회원의 프로필: 사진, 기본 정보, 결혼·가족, 관심사, 자기소개 */
 import { useTranslation } from 'react-i18next';
 import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { fromYesNo } from '@/shared/api/codes';
@@ -8,6 +8,7 @@ import { Badge } from '@/shared/ui/Badge';
 import { Card } from '@/shared/ui/Card';
 import type { MemberProfile } from '../model/types';
 import { MatchScore } from './MatchScore';
+import { ProfileFacts } from './ProfileFacts';
 import { SimilarCategories } from './SimilarCategories';
 
 /** 화면 양쪽 여백 16씩을 뺀 폭. 넓은 화면에서는 `Screen` 의 최대 폭(512)에 맞춘다 */
@@ -54,6 +55,8 @@ export function MemberProfileView({ profile }: { profile: MemberProfile }) {
         <MatchScore score={summary.score} />
         <SimilarCategories categories={summary.similarCategories} />
       </View>
+
+      <ProfileFacts profile={profile} />
 
       {hobbies.length > 0 && (
         <Card title={t('profile.hobbies')}>

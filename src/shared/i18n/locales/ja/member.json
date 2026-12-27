@@ -18,7 +18,14 @@
   },
   "profile": {
     "title": "プロフィール",
-    "hobbies": "趣味"
+    "hobbies": "趣味",
+    "basic": "基本情報",
+    "family": "結婚・家族",
+    "selfReported": "本人入力",
+    "hasChildren": {
+      "Y": "あり",
+      "N": "なし"
+    }
   },
   "friend": {
     "tab": {
