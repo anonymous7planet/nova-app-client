@@ -1,5 +1,6 @@
 /** 계정만 만들고 프로필을 저장하지 않은 회원: 이어서 입력하고 시작하기 */
-import { screen, userEvent, waitFor } from '@testing-library/react-native';
+import { act, screen, userEvent, waitFor } from '@testing-library/react-native';
+import { router } from 'expo-router';
 import { useAuthStore } from '@/features/auth';
 import { profileDraft, type ProfileDraft } from '@/features/signup';
 import { NovaApiError } from '@/shared/api/NovaApiError';
@@ -107,6 +108,31 @@ describe('프로필이 없는 회원', () => {
     await user.press(screen.getByRole('button', { name: '저장하고 시작하기' }));
     await waitFor(() => expect(screen).toHavePathname('/photos'));
     expect(saved[0]?.body).toMatchObject({ nickname: '길동이' });
+  });
+
+  it('탈퇴 화면을 열었다가 돌아오면 입력하던 값이 남아 있다', async () => {
+    const user = await openApp(true);
+    await user.type(await screen.findByLabelText('닉네임'), '길동이');
+    await user.press(screen.getByRole('link', { name: '탈퇴하기' }));
+    expect(await screen.findByText(/6개월이 지나야/)).toBeOnTheScreen();
+    expect(screen).toHavePathname('/withdraw');
+    await act(() => router.back());
+    expect(screen).toHavePathname('/profile-setup');
+    expect(screen.getByLabelText('닉네임')).toHaveDisplayValue('길동이');
+  });
+
+  it('프로필 없이 탈퇴하면 로그인 화면으로 간다', async () => {
+    const sent = reply('post', '/api/auth/v1/members/me/withdraw', null);
+    const user = await openApp(true);
+    await user.press(await screen.findByRole('link', { name: '탈퇴하기' }));
+    await user.type(await screen.findByLabelText('비밀번호 확인'), 'Password1!');
+    await user.press(screen.getByRole('button', { name: '탈퇴하기' }));
+    await screen.findByText('정말 탈퇴할까요?');
+    await user.press(screen.getAllByRole('button', { name: '탈퇴하기' }).at(-1)!);
+    await waitFor(() => expect(screen).toHavePathname('/login'));
+    expect(sent).toHaveLength(1);
+    expect(tokenStore.getAccessToken()).toBeNull();
+    expect(useAuthStore.getState().needsProfile).toBe(false);
   });
 
   it('로그아웃할 수 있다', async () => {

@@ -92,7 +92,6 @@ function RootNavigator() {
           <Stack.Screen name="sanctions" options={{ title: tMember('sanction.title') }} />
           <Stack.Screen name="blocks" options={{ title: tMember('block.title') }} />
           <Stack.Screen name="password" options={{ title: t('account.password.title') }} />
-          <Stack.Screen name="withdraw" options={{ title: t('account.withdraw.title') }} />
           <Stack.Screen name="inquiries/index" options={{ title: tSupport('inquiry.title') }} />
           <Stack.Screen name="inquiries/new" options={{ title: tSupport('inquiry.write') }} />
           <Stack.Screen
@@ -107,6 +106,11 @@ function RootNavigator() {
           redirectTo={isLoggedIn ? '(tabs)' : 'login'}
         >
           <Stack.Screen name="profile-setup" options={{ title: tAuth('profileSetup.title') }} />
+        </Stack.Protected>
+
+        {/* 프로필이 없어도 로그인만 하면 볼 수 있는 화면 */}
+        <Stack.Protected guard={isLoggedIn} redirectTo="login">
+          <Stack.Screen name="withdraw" options={{ title: t('account.withdraw.title') }} />
         </Stack.Protected>
 
         {/* 로그인하지 않았을 때만 볼 수 있는 화면 */}

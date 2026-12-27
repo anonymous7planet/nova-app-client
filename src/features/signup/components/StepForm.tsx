@@ -59,6 +59,8 @@ export interface StepFormProps<T extends FieldValues> {
   initialError?: unknown;
   /** 단계 표시 위에 둘 안내 */
   notice?: ReactNode;
+  /** 입력칸 아래에 둘 내용 */
+  children?: ReactNode;
 }
 
 export function StepForm<T extends FieldValues>({
@@ -72,6 +74,7 @@ export function StepForm<T extends FieldValues>({
   onServerError,
   initialError,
   notice,
+  children,
 }: StepFormProps<T>) {
   const { t } = useTranslation('auth');
   const lastStep = steps.length - 1;
@@ -159,6 +162,7 @@ export function StepForm<T extends FieldValues>({
         {notice}
         <StepIndicator steps={steps} current={step} />
         <Component />
+        {children}
       </Screen>
     </FormProvider>
   );
