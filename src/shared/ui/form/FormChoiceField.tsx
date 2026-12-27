@@ -18,6 +18,8 @@ export interface FormChoiceFieldProps {
   required?: boolean;
   placeholder?: string;
   max?: number;
+  /** 하나만 고르는 칸에서 고른 값을 다시 비울 수 있는지 */
+  clearable?: boolean;
   onChange?: (value: string[]) => void;
 }
 
@@ -29,6 +31,7 @@ export function FormChoiceField({
   required,
   placeholder,
   max,
+  clearable,
   onChange,
 }: FormChoiceFieldProps) {
   const { field, fieldState } = useController({ name });
@@ -47,6 +50,7 @@ export function FormChoiceField({
     onValueChange: change,
     multiple: isMultiple,
     max,
+    clearable,
   };
 
   return (

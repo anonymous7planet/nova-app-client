@@ -58,13 +58,15 @@ export function FamilyFields() {
 function YesNoField({ name }: { name: string }) {
   const { t } = useTranslation('auth');
   const { t: tCommon } = useTranslation();
+  const isRequired = useIsRequired(name);
   return (
     <FormChoiceField
       name={name}
       kind="chips"
       label={t(`signup.field.${name}`)}
       options={YesNoCode.options(tCommon)}
-      required={useIsRequired(name)}
+      required={isRequired}
+      clearable={!isRequired}
     />
   );
 }
