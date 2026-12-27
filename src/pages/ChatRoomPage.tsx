@@ -1,4 +1,4 @@
-/** 채팅방 화면 (`/chats/{roomId}`). 오른쪽 위 메뉴에서 프로필 보기·신고·차단을 한다 */
+/** 채팅방 화면 (`/chats/{roomId}`). 오른쪽 위 메뉴에서 프로필 보기·친구 삭제·신고·차단을 한다 */
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -59,6 +59,15 @@ export default function ChatRoomPage() {
                 icon="person-circle-outline"
                 label={t('chat:room.openProfile')}
                 onPress={select(() => router.push(`/members/${room.member.userUuid}`))}
+              />
+            )}
+            {room.sendable && (
+              <ListItem
+                icon="person-remove-outline"
+                label={t('friend.remove')}
+                onPress={select(
+                  () => void actions.remove(room.member.userUuid, room.member.nickname, room.mode),
+                )}
               />
             )}
             <ListItem
