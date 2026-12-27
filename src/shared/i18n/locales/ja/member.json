@@ -13,7 +13,8 @@
     "photo": "{{nickname}}の写真",
     "score": "相性",
     "commonHobbies": "共通の趣味",
-    "similarThoughts": "考え方が似ています"
+    "similarThoughts": "考え方が似ています",
+    "idPhoto": "証明写真"
   },
   "profile": {
     "title": "プロフィール",
@@ -208,7 +209,8 @@
         "SIBLING": "兄弟姉妹",
         "MBTI": "MBTI",
         "BLOOD_TYPE": "血液型",
-        "UNKNOWN": "その他の項目"
+        "UNKNOWN": "その他の項目",
+        "ID_PHOTO": "証明写真1枚"
       }
     },
     "hasNew": "新着あり"

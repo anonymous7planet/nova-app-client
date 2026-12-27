@@ -6,6 +6,7 @@ export type RequiredPlace = 'photos' | 'profile' | 'preference';
 /** 소개팅/맞선 필수 항목과 채우는 곳. 여기 없는 새 항목은 프로필에서 채운다고 보고 "그 밖의 항목" 으로 보여 준다 */
 const PLACES = {
   PHOTO: 'photos',
+  ID_PHOTO: 'photos',
   HOBBY: 'profile',
   INTRODUCTION: 'profile',
   HEIGHT: 'profile',

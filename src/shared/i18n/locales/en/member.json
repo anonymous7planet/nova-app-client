@@ -13,7 +13,8 @@
     "photo": "Photo of {{nickname}}",
     "score": "Compatibility",
     "commonHobbies": "Shared interests",
-    "similarThoughts": "You think alike on"
+    "similarThoughts": "You think alike on",
+    "idPhoto": "ID photo"
   },
   "profile": {
     "title": "Profile",
@@ -208,7 +209,8 @@
         "SIBLING": "Siblings",
         "MBTI": "MBTI",
         "BLOOD_TYPE": "Blood type",
-        "UNKNOWN": "Other items"
+        "UNKNOWN": "Other items",
+        "ID_PHOTO": "1 ID photo"
       }
     },
     "hasNew": "New activity"

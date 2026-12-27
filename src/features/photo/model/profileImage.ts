@@ -1,7 +1,8 @@
 /**
  * 프로필 사진 규칙 (nova-api `ProfileImageController`)
  *
- * 1~5장(소개팅/맞선을 켠 회원은 3~5장)을 한 번에 보내 **전체 교체**한다. 보낸 순서가 노출 순서이고 첫 장이 대표 사진이다.
+ * - 1~5장(소개팅/맞선을 켠 회원은 3~5장)을 한 번에 보내 **전체 교체**한다. 보낸 순서가 노출 순서이고 첫 장이 대표 사진이다.
+ * - 증명사진은 최대 1장이고, 소개팅/맞선을 켠 회원은 꼭 있어야 한다. 대표 사진이 아니어도 된다.
  */
 import type { YesNo } from '@/shared/api/codes';
 import { MAX_FILE_BYTES, PHOTO_TYPES, type PickedFile } from '@/shared/files';
@@ -17,12 +18,13 @@ export interface ProfileImage {
   sortOrder: number;
   /** 대표 사진이면 `Y` (첫 장) */
   isMain: YesNo;
+  isIdPhoto: YesNo;
   /** 볼 때도 로그인 토큰이 필요하다 → `AuthImage` */
   url: string;
 }
 
 /** 번역 키 `auth:photo.error.*` */
-export type ProfileImageError = 'count' | 'type' | 'size';
+export type ProfileImageError = 'count' | 'type' | 'size' | 'idPhoto';
 
 /** 고른 사진들이 규칙에 맞는지 검사한다. 맞으면 null */
 export function validateProfileImages(

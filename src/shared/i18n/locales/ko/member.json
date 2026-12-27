@@ -13,7 +13,8 @@
     "photo": "{{nickname}} 사진",
     "score": "잘 맞는 정도",
     "commonHobbies": "함께 좋아하는 것",
-    "similarThoughts": "생각이 비슷해요"
+    "similarThoughts": "생각이 비슷해요",
+    "idPhoto": "증명사진"
   },
   "profile": {
     "title": "프로필",
@@ -208,7 +209,8 @@
         "SIBLING": "형제 관계",
         "MBTI": "MBTI",
         "BLOOD_TYPE": "혈액형",
-        "UNKNOWN": "그 밖의 항목"
+        "UNKNOWN": "그 밖의 항목",
+        "ID_PHOTO": "증명사진 1장"
       }
     },
     "hasNew": "새 소식 있음"

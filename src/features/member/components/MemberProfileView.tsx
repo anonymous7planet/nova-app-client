@@ -1,6 +1,7 @@
 /** 다른 회원의 프로필: 사진, 기본 정보, 관심사, 자기소개 */
 import { useTranslation } from 'react-i18next';
 import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import { fromYesNo } from '@/shared/api/codes';
 import { useEnumCodes } from '@/shared/hooks/useEnumCodes';
 import { AuthImage } from '@/shared/ui/AuthImage';
 import { Badge } from '@/shared/ui/Badge';
@@ -33,6 +34,9 @@ export function MemberProfileView({ profile }: { profile: MemberProfile }) {
                   label={`${photoLabel} ${index + 1}/${images.length}`}
                   className="h-96 w-full"
                 />
+                {fromYesNo(image.isIdPhoto) && (
+                  <Badge className="absolute bottom-3 left-3">{t('card.idPhoto')}</Badge>
+                )}
                 <Text className="absolute bottom-3 right-3 overflow-hidden rounded-full bg-black/50 px-2.5 py-0.5 text-xs text-white">
                   {index + 1}/{images.length}
                 </Text>
