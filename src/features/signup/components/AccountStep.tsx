@@ -1,4 +1,4 @@
-/** 회원가입 ① 계정·연락처: 이메일(+인증), 비밀번호, 이름, 휴대폰, 본인인증, 주소 */
+/** 회원가입 ① 계정·본인 확인: 이메일(+인증), 비밀번호, 이름, 휴대폰, 본인인증 */
 import { useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -8,7 +8,6 @@ import { Button } from '@/shared/ui/Button';
 import { FormField } from '@/shared/ui/FormField';
 import { verifyIdentity } from '../api/identityVerification';
 import type { SignupFormValues } from '../model/schema';
-import { AddressFields } from './AddressFields';
 import { EmailVerificationField } from './EmailVerificationField';
 import { SignupTextField } from './SignupTextField';
 
@@ -39,7 +38,6 @@ export function AccountStep() {
         required
       />
       <IdentityField />
-      <AddressFields />
     </>
   );
 }

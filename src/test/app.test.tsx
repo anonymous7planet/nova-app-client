@@ -27,7 +27,7 @@ import { renderApp } from './renderApp';
 const user = { email: 'user@nova.com', name: '홍길동', gender: 'M' } as const;
 
 async function openApp(isLoggedIn: boolean, initialUrl = '/') {
-  useAuthStore.setState({ user: isLoggedIn ? user : null, status: 'checking', isNewMember: false });
+  useAuthStore.setState({ user: isLoggedIn ? user : null, status: 'checking' });
   if (isLoggedIn) tokenStore.setTokens(tokenInfo('saved'));
   await renderApp(initialUrl);
   return userEvent.setup();
@@ -71,18 +71,6 @@ describe('로그인 상태와 화면', () => {
     await press.press(await screen.findByRole('button', { name: '공지사항' }));
     await press.press(await screen.findByText('연말 고객센터 운영 안내'));
     expect(await screen.findByText('12월 31일은 오후 3시까지 운영합니다.')).toBeOnTheScreen();
-  });
-
-  it('가입하면 홈을 거쳐 사진 등록 화면이 열린다', async () => {
-    await openApp(false);
-    await screen.findByLabelText('이메일');
-    await act(() => {
-      tokenStore.setTokens(tokenInfo());
-      useAuthStore.setState({ isNewMember: true });
-      useAuthStore.getState().signIn(user);
-    });
-    await waitFor(() => expect(screen).toHavePathname('/photos'));
-    expect(useAuthStore.getState().isNewMember).toBe(false);
   });
 });
 

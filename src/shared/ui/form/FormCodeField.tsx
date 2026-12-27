@@ -11,9 +11,11 @@ import { FormChoiceField, type FormChoiceFieldProps } from './FormChoiceField';
 
 export interface FormCodeFieldProps extends Omit<FormChoiceFieldProps, 'options'> {
   enumName: string;
+  /** 선택지에서 뺄 코드 */
+  exclude?: string;
 }
 
-export function FormCodeField({ enumName, ...props }: FormCodeFieldProps) {
+export function FormCodeField({ enumName, exclude, ...props }: FormCodeFieldProps) {
   const { t } = useTranslation();
   const { options, isError, refetch } = useEnumCodes(enumName);
 
@@ -27,5 +29,5 @@ export function FormCodeField({ enumName, ...props }: FormCodeFieldProps) {
       </FormField>
     );
   }
-  return <FormChoiceField {...props} options={options} />;
+  return <FormChoiceField {...props} options={options.filter(({ value }) => value !== exclude)} />;
 }

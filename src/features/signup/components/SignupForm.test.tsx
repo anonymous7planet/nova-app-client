@@ -1,9 +1,22 @@
 import { screen, waitFor, within } from '@testing-library/react-native';
+import { pickImages } from '@/shared/files';
 import { tokenInfo } from '@/test/msw/fixtures';
 import { reply, replyError } from '@/test/msw/reply';
 import { renderWithProviders } from '@/test/render';
 import { SignupForm } from './SignupForm';
 
+jest.mock('@/shared/files', () => ({
+  ...jest.requireActual<object>('@/shared/files'),
+  pickImages: jest.fn(),
+}));
+
+const PHOTO = {
+  uri: 'file:///me.jpg',
+  name: 'me.jpg',
+  type: 'image/jpeg',
+  size: 3,
+  file: new File(['abc'], 'me.jpg', { type: 'image/jpeg' }),
+};
 const SIGNUP = '/api/auth/v1/signup';
 const PROFILE = '/api/auth/v1/members/me/profile';
 const SIGNED_UP = { email: 'new@nova.com', name: '홍길동', gender: 'M', tokenInfo: tokenInfo() };
@@ -18,7 +31,6 @@ async function openForm() {
     await press(label);
     await user.press(await screen.findByRole('radio', { name: option }));
   };
-  /** 같은 이름의 "예/아니오" 가 여러 개라 묶음 안에서 고른다 */
   const chip = async (group: string, option: string) =>
     user.press(within(screen.getByLabelText(group)).getByRole('radio', { name: option }));
   return { user, onSignedUp, type, press, select, chip };
@@ -26,7 +38,7 @@ async function openForm() {
 type Form = Awaited<ReturnType<typeof openForm>>;
 
 const steps = {
-  async account({ type, press, select }: Form) {
+  async account({ type, press }: Form) {
     reply('post', '/api/auth/v1/signup/email/code', null);
     reply('post', '/api/auth/v1/signup/email/verify', { emailVerificationToken: 'verified' });
     await type('이메일', 'new@nova.com');
@@ -40,47 +52,21 @@ const steps = {
     await type('휴대폰 번호', '01012345678');
     await press('본인인증 하기');
     await screen.findByText(/본인인증 완료/);
-    await select('시/도', '서울특별시');
-    await type('구/군', '강남구');
     await press('다음');
-    await screen.findByText('2 / 6 단계');
+    await screen.findByText('2 / 3 단계');
   },
-  async basic({ type, press, select, chip }: Form) {
+  async profile({ user, type, press, select, chip }: Form) {
+    jest.mocked(pickImages).mockResolvedValue([PHOTO]);
+    await press('사진 추가');
+    await screen.findByLabelText('고른 사진');
     await type('닉네임', '길동이');
     await type('생년월일', '19950321');
     await chip('성별', '남성');
-    await type('키 (cm)', '175.5');
-    await select('체형', '보통');
-    await select('MBTI', 'INFP');
-    await select('혈액형', 'A형 Rh+');
-    await press('다음');
-    await screen.findByText('3 / 6 단계');
-  },
-  async career({ type, press, select }: Form) {
-    await select('최종 학력', '대학교 졸업');
-    await select('직업군', '일반 직장인');
-    await type('상세 직업·직장', '개발자');
-    await select('연 소득', '비공개');
-    await press('다음');
-    await screen.findByText('4 / 6 단계');
-  },
-  async life({ press, select, chip }: Form) {
-    await select('종교', '무교');
-    await chip('흡연', '아니오');
-    await chip('음주', '아니오');
-    await select('결혼 여부', '미혼');
-    await chip('자녀 여부', '아니오');
-    await select('결혼 계획', '미정');
-    await select('형제 관계', '첫째');
-    await press('다음');
-    await screen.findByText('5 / 6 단계');
-  },
-  async intro({ user, type, press }: Form) {
+    await select('시/도', '서울특별시');
+    await type('구/군', '강남구');
     await user.press(await screen.findByRole('checkbox', { name: '여행' }));
-    await type('제목', '안녕하세요');
-    await type('내용', '반갑습니다.');
     await press('다음');
-    await screen.findByText('6 / 6 단계');
+    await screen.findByText('3 / 3 단계');
   },
   async agreement({ user, press }: Form) {
     await user.press(screen.getByRole('checkbox', { name: '전체 동의' }));
@@ -97,10 +83,10 @@ describe('SignupForm', () => {
     await press('다음');
     expect((await screen.findAllByText('필수 입력 항목입니다.')).length).toBeGreaterThan(0);
     expect(screen.getByText('이메일 인증을 해 주세요.')).toBeOnTheScreen();
-    expect(screen.getByText('1 / 6 단계')).toBeOnTheScreen();
+    expect(screen.getByText('1 / 3 단계')).toBeOnTheScreen();
   });
 
-  it('여섯 단계를 채우면 계정을 만들고 프로필을 저장한다', async () => {
+  it('세 단계를 채우면 계정을 만들고 프로필을 저장한다', async () => {
     const sent = reply('post', SIGNUP, SIGNED_UP);
     const saved = reply('post', PROFILE, null);
     const form = await openForm();
@@ -114,13 +100,24 @@ describe('SignupForm', () => {
       isMarketingAgreed: 'Y',
     });
     expect(sent[0]?.body).not.toHaveProperty('nickname');
-    expect(saved[0]?.body).toMatchObject({
-      nickname: '길동이',
-      height: 175.5,
-      hobbies: ['TRAVEL'],
-      isSmoker: 'N',
-    });
-    expect(saved[0]?.body).not.toHaveProperty('birthDate');
+    const profile = saved[0]?.body as FormData;
+    expect(profile.get('nickname')).toBe('길동이');
+    expect(profile.getAll('hobbies')).toEqual(['TRAVEL']);
+    expect(profile.getAll('photo')).toHaveLength(1);
+    expect(profile.has('birthDate')).toBe(false);
+  });
+
+  it('사진이 없으면 약관 단계로 가지 않고, 성별은 남성·여성만 고른다', async () => {
+    const form = await openForm();
+    await steps.account(form);
+    expect(screen.queryByRole('radio', { name: '기타' })).toBeNull();
+    await form.press('다음');
+    expect(await screen.findByText('사진을 1장 골라 주세요.')).toBeOnTheScreen();
+    expect(screen.getByText('2 / 3 단계')).toBeOnTheScreen();
+    // 고르면 "다음" 을 누르지 않아도 오류가 사라진다
+    jest.mocked(pickImages).mockResolvedValue([PHOTO]);
+    await form.press('사진 추가');
+    await waitFor(() => expect(screen.queryByText('사진을 1장 골라 주세요.')).toBeNull());
   });
 
   it('프로필만 저장하지 못하면 입력한 값과 오류를 넘긴다', async () => {
@@ -146,8 +143,8 @@ describe('SignupForm', () => {
   });
 
   it.each([
-    ['AUTH-403-09', '만 19세부터 가입할 수 있습니다.', '2 / 6 단계'],
-    ['AUTH-409-02', '이미 가입한 휴대폰 번호입니다.', '1 / 6 단계'],
+    ['AUTH-403-09', '만 19세부터 가입할 수 있습니다.', '2 / 3 단계'],
+    ['AUTH-409-02', '이미 가입한 휴대폰 번호입니다.', '1 / 3 단계'],
   ])('%s 면 그 칸이 있는 단계로 돌아가 서버 문구를 보여 준다', async (code, message, step) => {
     replyError('post', SIGNUP, 409, { code, message });
     const form = await openForm();

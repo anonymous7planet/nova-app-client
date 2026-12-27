@@ -10,7 +10,12 @@
  * @example
  * KoreaCityCode.options(t)   // [{ value: '서울특별시', label: '서울특별시' }, ...]
  */
+import type { Gender } from '@/features/auth';
 import { defineCodes, type CodeOf } from '@/shared/utils/code';
+
+/** 가입할 때 고를 수 있는 성별. "기타" 는 이미 가입한 회원에게만 있다 */
+export const SIGNUP_GENDERS = ['M', 'F'] as const satisfies readonly Gender[];
+export type SignupGender = (typeof SIGNUP_GENDERS)[number];
 
 /**
  * 거주 시/도 (17개 광역자치단체). 서버는 글자로 받으므로 코드 값은 한국어 정식 이름이다.

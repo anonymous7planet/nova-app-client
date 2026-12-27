@@ -1,4 +1,4 @@
-/** 회원가입 ⑥ 약관 동의. 필수 2개, 선택 2개 */
+/** 회원가입 ③ 약관 동의. 필수 2개, 선택 2개 */
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';

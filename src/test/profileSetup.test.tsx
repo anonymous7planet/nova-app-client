@@ -5,49 +5,37 @@ import { useAuthStore } from '@/features/auth';
 import { profileDraft, type ProfileDraft } from '@/features/signup';
 import { NovaApiError } from '@/shared/api/NovaApiError';
 import { tokenStore } from '@/shared/auth/tokenStore';
+import { pickImages } from '@/shared/files';
 import { useDialogStore } from '@/shared/ui/dialog/dialogStore';
 import { fail, tokenInfo } from './msw/fixtures';
 import { reply, replyError } from './msw/reply';
 import { NEW_MEMBER_MODES } from './msw/samples';
 import { renderApp } from './renderApp';
 
+jest.mock('@/shared/files', () => ({
+  ...jest.requireActual<object>('@/shared/files'),
+  pickImages: jest.fn(),
+}));
+
+const PHOTO = {
+  uri: 'file:///me.jpg',
+  name: 'me.jpg',
+  type: 'image/jpeg',
+  size: 3,
+  file: new File(['abc'], 'me.jpg', { type: 'image/jpeg' }),
+};
 const PROFILE = '/api/auth/v1/members/me/profile';
 const MODES = '/api/auth/v1/members/me/modes';
 const VALUES: ProfileDraft['values'] = {
+  photo: PHOTO,
   nickname: '길동이',
-  height: '175.5',
-  bodyType: 'NORMAL',
-  mbti: 'INFP',
-  bloodType: 'A+',
-  educationLevel: 'UNIVERSITY',
-  elementarySchool: '',
-  middleSchool: '',
-  highSchool: '',
-  university: '',
-  major: '',
-  jobCategory: 'OFFICE',
-  jobDetail: '개발자',
-  incomeRange: 'PRIVATE',
-  religion: 'NONE',
-  isSmoker: 'N',
-  smokingAmount: '',
-  smokeType: '',
-  isDrinker: 'N',
-  drinkingAmount: '',
-  drinkingType: '',
-  maritalStatus: 'SINGLE',
-  hasChildren: 'N',
-  marriagePlan: 'UNDECIDED',
-  siblingOrder: 'FIRST',
   hobbies: ['TRAVEL'],
-  introductions: [{ title: '안녕하세요', content: '반갑습니다.' }],
 };
 
 async function openApp(needsProfile: boolean) {
   useAuthStore.setState({
     user: { email: 'user@nova.com', name: '홍길동', gender: 'M' },
     status: 'checking',
-    isNewMember: false,
     needsProfile,
   });
   tokenStore.setTokens(tokenInfo('saved'));
@@ -72,12 +60,13 @@ describe('프로필이 없는 회원', () => {
     await openApp(false);
     expect(await screen.findByText(/프로필을 저장하면 바로 시작할 수 있어요/)).toBeOnTheScreen();
     expect(screen).toHavePathname('/profile-setup');
-    expect(screen.getByText('1 / 4 단계')).toBeOnTheScreen();
+    // 한 화면이라 단계를 표시하지 않는다
+    expect(screen.queryByText(/단계/)).toBeNull();
     expect(screen.queryByLabelText('생년월일')).toBeNull();
     expect(useDialogStore.getState().queue).toHaveLength(0);
   });
 
-  it('가입하다 닉네임이 겹쳤으면 그 칸부터 고쳐 저장하고 사진 등록으로 간다', async () => {
+  it('가입하다 닉네임이 겹쳤으면 그 칸부터 고쳐 저장하고 시작한다', async () => {
     const saved = reply('post', PROFILE, null);
     reply('get', MODES, NEW_MEMBER_MODES);
     profileDraft.save({
@@ -86,28 +75,36 @@ describe('프로필이 없는 회원', () => {
     });
     const user = await openApp(true);
     expect(await screen.findByText('이미 사용 중인 닉네임입니다.')).toBeOnTheScreen();
-    expect(screen.getByText('1 / 4 단계')).toBeOnTheScreen();
     const nickname = screen.getByLabelText('닉네임');
     await user.clear(nickname);
     await user.type(nickname, '새길동');
-    for (const step of ['2 / 4 단계', '3 / 4 단계', '4 / 4 단계']) {
-      await user.press(screen.getByRole('button', { name: '다음' }));
-      await screen.findByText(step);
-    }
     await user.press(screen.getByRole('button', { name: '저장하고 시작하기' }));
-    await waitFor(() => expect(screen).toHavePathname('/photos'));
+    await waitFor(() => expect(screen).toHavePathname('/'));
     expect(saved).toHaveLength(1);
-    expect(saved[0]?.body).toMatchObject({ nickname: '새길동', height: 175.5 });
+    const body = saved[0]?.body as FormData;
+    expect(body.get('nickname')).toBe('새길동');
+    expect(body.getAll('photo')).toHaveLength(1);
   });
 
-  it('연결이 끊겨 저장하지 못했으면 마지막 단계에서 바로 다시 저장한다', async () => {
+  it('연결이 끊겨 저장하지 못했으면 입력한 값 그대로 다시 저장한다', async () => {
     const saved = reply('post', PROFILE, null);
     profileDraft.save({ values: VALUES, error: serverError('CLIENT-000-01', '연결 끊김') });
     const user = await openApp(true);
-    expect(await screen.findByText('4 / 4 단계')).toBeOnTheScreen();
+    await user.press(await screen.findByRole('button', { name: '저장하고 시작하기' }));
+    await waitFor(() => expect(screen).toHavePathname('/'));
+    const body = saved[0]?.body as FormData;
+    expect(body.get('nickname')).toBe('길동이');
+  });
+
+  it('서버가 사진을 거절하면 사진 칸에 알려 주고, 다른 사진으로 바꿀 수 있다', async () => {
+    const message = '사진 파일을 읽을 수 없습니다.';
+    profileDraft.save({ values: VALUES, error: serverError('AUTH-400-09', message) });
+    const user = await openApp(true);
+    expect(await screen.findByText(message)).toBeOnTheScreen();
+    jest.mocked(pickImages).mockResolvedValue([{ ...PHOTO, type: 'image/gif' }]);
+    await user.press(screen.getByRole('button', { name: '사진 바꾸기' }));
     await user.press(screen.getByRole('button', { name: '저장하고 시작하기' }));
-    await waitFor(() => expect(screen).toHavePathname('/photos'));
-    expect(saved[0]?.body).toMatchObject({ nickname: '길동이' });
+    expect(await screen.findByText('JPEG·PNG 사진만 올릴 수 있습니다.')).toBeOnTheScreen();
   });
 
   it('탈퇴 화면을 열었다가 돌아오면 입력하던 값이 남아 있다', async () => {

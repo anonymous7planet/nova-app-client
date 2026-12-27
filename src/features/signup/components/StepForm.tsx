@@ -85,9 +85,22 @@ export function StepForm<T extends FieldValues>({
     return stepIndex >= 0 ? stepIndex : lastStep;
   });
   const methods = useForm<T>({ resolver, defaultValues });
-  const { trigger, handleSubmit, setError, setValue, formState } = methods;
+  const { trigger, handleSubmit, setError, setValue, subscribe, getFieldState, formState } =
+    methods;
   const { isSubmitting } = formState;
   const { key, fields, Component } = steps[step]!;
+
+  // "다음" 으로 검사한 칸은 고쳐도 오류가 남으므로, 오류가 있는 칸은 바꿀 때마다 다시 검사한다
+  useEffect(
+    () =>
+      subscribe({
+        formState: { values: true },
+        callback: ({ name }) => {
+          if (name && getFieldState(name as Path<T>).error) void trigger(name as Path<T>);
+        },
+      }),
+    [subscribe, getFieldState, trigger],
+  );
 
   const goNext = async () => {
     if (await trigger([...fields] as Path<T>[], { shouldFocus: true })) setStep(step + 1);

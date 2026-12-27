@@ -1,31 +1,15 @@
 /**
- * 회원가입 ④ 생활·가족: 종교, 흡연, 음주, 결혼 여부, 자녀, 결혼 계획, 형제 관계
+ * 생활·가족 칸: 종교, 흡연, 음주, 결혼 여부, 자녀, 결혼 계획, 형제 관계
  *
  * 흡연·음주를 "아니오" 로 고르면 상세 칸을 숨긴다. 남아 있는 값은 `toProfileRequest` 가 보내지 않는다.
  */
 import { useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
 import { fromYesNo, YesNoCode } from '@/shared/api/codes';
 import { FormChoiceField } from '@/shared/ui/form';
 import { useIsRequired } from './requiredFields';
-import { Section } from './Section';
 import { SignupCodeField } from './SignupCodeField';
 import { SignupTextField } from './SignupTextField';
-
-export function LifeStep() {
-  const { t } = useTranslation('auth');
-  return (
-    <View className="gap-8">
-      <Section title={t('signup.section.lifestyle')}>
-        <LifestyleFields />
-      </Section>
-      <Section title={t('signup.section.family')}>
-        <FamilyFields />
-      </Section>
-    </View>
-  );
-}
 
 export function LifestyleFields() {
   const { t } = useTranslation('auth');

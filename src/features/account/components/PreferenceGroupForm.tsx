@@ -4,7 +4,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { KoreaCityCode } from '@/features/signup';
-import { YesNoCode } from '@/shared/api/codes';
+import { UNKNOWN_CODE, YesNoCode } from '@/shared/api/codes';
 import { handleApiError } from '@/shared/api/errorHandler';
 import { applyServerViolations } from '@/shared/api/formErrors';
 import { useConfirmLeave } from '@/shared/hooks/useConfirmLeave';
@@ -125,6 +125,7 @@ function PreferenceField({ name }: { name: keyof Preference }) {
         <FormCodeField
           name={name}
           enumName={PREFERENCE_CODES[name]}
+          exclude={UNKNOWN_CODE[PREFERENCE_CODES[name]]}
           label={t(`preference.field.${name}`)}
           placeholder={anyText}
         />

@@ -14,7 +14,6 @@ async function openApp(url: string) {
   useAuthStore.setState({
     user: { email: 'user@nova.com', name: '홍길동', gender: 'M' },
     status: 'checking',
-    isNewMember: false,
   });
   tokenStore.setTokens(tokenInfo('saved'));
   await renderApp(url);
@@ -100,6 +99,13 @@ describe('프로필 묶음', () => {
     expect(screen).toHavePathname('/profile-edit/hobby');
   });
 
+  it('MBTI 가 "모름" 이면 목록에 보여 주지 않는다', async () => {
+    reply('get', ME, { ...MY_INFO, height: null, bodyType: null, mbti: 'NONE' });
+    await openApp('/profile-edit');
+    expect(await row(/외모.*아직/)).toBeOnTheScreen();
+    expect(screen.queryByText('모름')).toBeNull();
+  });
+
   it('없는 묶음 주소면 목록으로 보낸다', async () => {
     await openApp('/profile-edit/nothing');
     await waitFor(() => expect(screen).toHavePathname('/profile-edit'));
@@ -119,6 +125,13 @@ describe('이상형 묶음', () => {
     expect(sent[0]?.body).toEqual({
       basic: { minAge: 27, maxAge: 33, minHeight: null, maxHeight: null, cities: [] },
     });
+  });
+
+  it('MBTI 조건에는 "모름" 이 없다', async () => {
+    const user = await openApp('/preference/appearance');
+    await user.press(await screen.findByRole('button', { name: 'MBTI' }));
+    expect(await screen.findByRole('checkbox', { name: 'INFP' })).toBeOnTheScreen();
+    expect(screen.queryByRole('checkbox', { name: '모름' })).toBeNull();
   });
 
   it('범위 순서 오류를 묶음 이름이 붙은 채로 받아도 칸 아래에 보여 준다', async () => {

@@ -15,7 +15,6 @@ async function openApp(url: string) {
   useAuthStore.setState({
     user: { email: 'user@nova.com', name: '홍길동', gender: 'M' },
     status: 'checking',
-    isNewMember: false,
   });
   tokenStore.setTokens(tokenInfo('saved'));
   await renderApp(url);

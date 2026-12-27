@@ -1,7 +1,7 @@
 /**
- * 회원가입 폼 (6단계)
+ * 회원가입 폼 (3단계)
  *
- * ① 계정·연락처 → ② 기본 프로필 → ③ 학력·직업 → ④ 생활·가족 → ⑤ 관심사·자기소개 → ⑥ 약관 동의
+ * ① 계정·본인 확인 → ② 프로필과 사진 1장 → ③ 약관 동의
  *
  * 서버에는 두 번 나눠 보낸다: 계정 만들기 → 받은 토큰으로 프로필 저장.
  * 프로필만 저장하지 못했으면 계정은 이미 있으므로 다시 만들지 않고, 입력한 값을 프로필 입력 화면(`ProfileSetupForm`)으로 넘긴다.
@@ -24,18 +24,12 @@ import {
 } from '../model/schema';
 import { AccountStep } from './AccountStep';
 import { AgreementStep } from './AgreementStep';
-import { BasicStep } from './BasicStep';
-import { CareerStep } from './CareerStep';
-import { IntroStep } from './IntroStep';
-import { LifeStep } from './LifeStep';
+import { ProfileStep } from './ProfileStep';
 import { StepForm } from './StepForm';
 
 const STEP_COMPONENTS = {
   account: AccountStep,
-  basic: BasicStep,
-  career: CareerStep,
-  life: LifeStep,
-  intro: IntroStep,
+  profile: ProfileStep,
   agreement: AgreementStep,
 } as const;
 const STEPS = SIGNUP_STEPS.map((step) => ({ ...step, Component: STEP_COMPONENTS[step.key] }));

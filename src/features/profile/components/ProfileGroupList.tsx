@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
-import { YesNoCode, type YesNo } from '@/shared/api/codes';
+import { UNKNOWN_CODE, YesNoCode, type YesNo } from '@/shared/api/codes';
 import { Card } from '@/shared/ui/Card';
 import { CodeNames } from '@/shared/ui/CodeNames';
 import type { IconProps } from '@/shared/ui/Icon';
@@ -90,7 +90,7 @@ export function ProfileGroupList({ info, service, missingItems, onOpen }: Profil
 }
 
 const code = (enumName: string, value: string | null) =>
-  value && <CodeNames enumName={enumName} codes={[value]} />;
+  value && value !== UNKNOWN_CODE[enumName] && <CodeNames enumName={enumName} codes={[value]} />;
 
 /** 묶음마다 보여 줄 지금 값 */
 function useSummaries(info: MyInfo): Record<ProfileSection, ReactNode[]> {

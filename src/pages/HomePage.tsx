@@ -1,10 +1,8 @@
 /** 홈 화면 (`/`, 로그인 필요): 배너·팝업과 오늘 소개된 회원 */
 import { useRouter } from 'expo-router';
-import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import { ApprovalGate, isDatingPaused, useModes, useSanctionAlert } from '@/features/account';
-import { useAuthStore } from '@/features/auth';
 import { DisplayBanners, DisplayPopups } from '@/features/display';
 import { RecommendationCard, useRecommendations } from '@/features/member';
 import { SurveyInvite, useTodaySurvey } from '@/features/survey';
@@ -16,15 +14,7 @@ import { Screen } from '@/shared/ui/Screen';
 
 export default function HomePage() {
   const router = useRouter();
-  const isNewMember = useAuthStore((s) => s.isNewMember);
   useSanctionAlert(() => router.push('/sanctions'));
-
-  // 가입하면 로그인 상태가 되면서 홈이 열린다. 이어서 사진 등록 화면으로 보낸다
-  useEffect(() => {
-    if (!isNewMember) return;
-    useAuthStore.setState({ isNewMember: false });
-    router.push('/photos');
-  }, [isNewMember, router]);
 
   return (
     <>

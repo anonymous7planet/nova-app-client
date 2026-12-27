@@ -30,7 +30,6 @@ const GET_RESPONSES: Record<string, unknown> = {
   '/api/auth/v1/signup/availability': {
     maleAvailable: true,
     femaleAvailable: true,
-    otherAvailable: true,
     dailyAvailable: true,
   },
   '/api/auth/v1/members/me': MY_INFO,

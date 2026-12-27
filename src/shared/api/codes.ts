@@ -40,3 +40,6 @@ export function fromYesNo(value: string | null | undefined): boolean {
 /** 따로 켜고 끄는 모드 (FRIEND 친구찾기, DATING 소개팅/맞선). 친구·채팅·알림이 모드마다 따로 있다 */
 export const MEMBER_MODES = ['FRIEND', 'DATING'] as const;
 export type MemberMode = (typeof MEMBER_MODES)[number];
+
+/** 서버 코드 이름 → "모름" 코드. 프로필에 보여 주지 않고, 이상형 조건으로도 고르지 않는다 */
+export const UNKNOWN_CODE: Record<string, string | undefined> = { mbti: 'NONE', bloodType: 'UNK' };

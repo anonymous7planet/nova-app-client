@@ -13,7 +13,7 @@ describe('소개팅·맞선 필수 항목', () => {
     expect(requiredFieldsOf('DATE').has('religion')).toBe(true);
     expect(requiredFieldsOf('DATE').has('incomeRange')).toBe(false);
     expect(requiredFieldsOf('MATCH').has('incomeRange')).toBe(true);
-    expect([...requiredFieldsOf(null)]).toEqual(['nickname', 'city', 'district', 'height']);
+    expect([...requiredFieldsOf(null)]).toEqual(['nickname', 'city', 'district']);
   });
 
   it('묶음마다 남은 수를 세고, 프로필에 없는 항목은 뺀다', () => {

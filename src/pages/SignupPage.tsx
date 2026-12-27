@@ -42,11 +42,11 @@ export default function SignupPage() {
 
 /**
  * 로그인 상태가 되면 이 화면은 닫힌다.
- * - 프로필까지 저장했으면 홈이 열린다. 홈이 `isNewMember` 를 보고 사진 등록으로 보낸다
+ * - 프로필까지 저장했으면 홈이 열린다
  * - 저장하지 못했으면 프로필 입력 화면이 열려 이어서 저장한다
  */
 function enter(response: LoginResponse, unsaved?: ProfileDraft) {
   if (unsaved) profileDraft.save(unsaved);
-  useAuthStore.setState({ needsProfile: !!unsaved, isNewMember: !unsaved });
+  useAuthStore.setState({ needsProfile: !!unsaved });
   signInWithResponse(response);
 }
