@@ -28,6 +28,21 @@ export interface MemberProfile {
   images: MemberImage[];
   hobbies: string[];
   introductions: { title: string; content: string }[];
+  /** 최종 학력 (educationLevel 코드) */
+  educationLevel: string | null;
+  /** 종교 (religion 코드) */
+  religion: string | null;
+  /** 나와 상대가 모두 맞선 회원일 때만 온다 */
+  matchInfo: MatchInfo | null;
+}
+
+/** 맞선 회원끼리만 보는 정보. 적지 않은 칸은 null */
+export interface MatchInfo {
+  incomeRange: string | null;
+  maritalStatus: string | null;
+  hasChildren: YesNo | null;
+  marriagePlan: string | null;
+  siblingOrder: string | null;
 }
 
 export interface Friend {

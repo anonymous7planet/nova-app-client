@@ -47,6 +47,9 @@ export const JIWOO_PROFILE: MemberProfile = {
   ],
   hobbies: ['TRAVEL', 'CAFE', 'PHOTO'],
   introductions: [{ title: '저는 이런 사람이에요', content: '주말이면 새로운 카페를 찾아다녀요.' }],
+  educationLevel: 'UNIVERSITY',
+  religion: 'NONE',
+  matchInfo: null,
 };
 
 /** 대화 하나를 만든다 */

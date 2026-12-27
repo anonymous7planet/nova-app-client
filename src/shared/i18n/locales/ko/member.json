@@ -18,7 +18,14 @@
   },
   "profile": {
     "title": "프로필",
-    "hobbies": "관심사"
+    "hobbies": "관심사",
+    "basic": "기본 정보",
+    "family": "결혼·가족",
+    "selfReported": "본인 입력",
+    "hasChildren": {
+      "Y": "있음",
+      "N": "없음"
+    }
   },
   "friend": {
     "tab": {

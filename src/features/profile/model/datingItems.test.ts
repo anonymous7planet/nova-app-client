@@ -9,6 +9,8 @@ describe('소개팅·맞선 필수 항목', () => {
 
   it('맞선에만 필요한 칸은 소개팅에서 비울 수 있다', () => {
     expect(requiredFieldsOf('DATE').has('jobDetail')).toBe(true);
+    expect(requiredFieldsOf('DATE').has('educationLevel')).toBe(true);
+    expect(requiredFieldsOf('DATE').has('religion')).toBe(true);
     expect(requiredFieldsOf('DATE').has('incomeRange')).toBe(false);
     expect(requiredFieldsOf('MATCH').has('incomeRange')).toBe(true);
     expect([...requiredFieldsOf(null)]).toEqual(['nickname', 'city', 'district', 'height']);

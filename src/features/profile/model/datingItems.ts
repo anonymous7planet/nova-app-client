@@ -19,15 +19,15 @@ const COMMON_ITEMS: Record<string, Fields> = {
   INTRODUCTION: ['introductions'],
   HEIGHT: ['height'],
   JOB: ['jobCategory', 'jobDetail'],
+  EDUCATION: ['educationLevel'],
+  RELIGION: ['religion'],
   SMOKING: ['isSmoker'],
   DRINKING: ['isDrinker'],
 };
 /** 맞선에만 필요 */
 const MATCH_ITEMS: Record<string, Fields> = {
-  EDUCATION: ['educationLevel'],
   INCOME: ['incomeRange'],
   BODY_TYPE: ['bodyType'],
-  RELIGION: ['religion'],
   MARITAL_STATUS: ['maritalStatus'],
   CHILDREN: ['hasChildren'],
   MARRIAGE_PLAN: ['marriagePlan'],
@@ -75,8 +75,6 @@ export function splitGroups(service: DatingService | null): {
   const required = requiredFieldsOf(service);
   const isNeeded = (group: ProfileGroup) =>
     FRIEND_GROUPS.includes(group) ||
-    // 학력은 소개팅에서도 보여 주지만, 필수인지는 서버가 정한다
-    (service === 'DATE' && group === 'education') ||
     (service !== null && PROFILE_GROUP_FIELDS[group].some((name) => required.has(name)));
   return {
     needed: PROFILE_GROUPS.filter(isNeeded),
