@@ -7,7 +7,7 @@
  * 방금 가입하다 저장하지 못했으면 입력한 값을 채우고 그 오류부터 보여 준다.
  */
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text } from 'react-native';
 import { SIGNUP_ERROR } from '../api/signupApi';
@@ -38,7 +38,13 @@ const STEPS = PROFILE_SETUP_STEPS.map((step) => ({
 }));
 const FIELD_BY_ERROR = { [SIGNUP_ERROR.NICKNAME_ALREADY_EXISTS]: 'nickname' } as const;
 
-export function ProfileSetupForm({ onSaved }: { onSaved: () => void }) {
+export interface ProfileSetupFormProps {
+  onSaved: () => void;
+  /** 입력칸 아래에 둘 내용 */
+  children?: ReactNode;
+}
+
+export function ProfileSetupForm({ onSaved, children }: ProfileSetupFormProps) {
   const { t } = useTranslation('auth');
   const createProfile = useCreateProfile();
   const [draft] = useState(profileDraft.get);
@@ -61,7 +67,9 @@ export function ProfileSetupForm({ onSaved }: { onSaved: () => void }) {
       onSubmit={submit}
       initialError={draft?.error}
       notice={<Text className="text-base text-foreground">{t('profileSetup.notice')}</Text>}
-    />
+    >
+      {children}
+    </StepForm>
   );
 }
 
