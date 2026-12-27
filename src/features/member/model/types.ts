@@ -1,10 +1,11 @@
 /** 다른 회원: 소개·친구·차단·신고 타입 (nova-api `RecommendationDto`, `FriendDto`, `BlockDto`, `ReportDto`) */
 
-import type { MemberMode } from '@/shared/api/codes';
+import type { MemberMode, YesNo } from '@/shared/api/codes';
 
 export interface MemberImage {
   imageId: number;
   url: string;
+  isIdPhoto: YesNo;
 }
 
 /** 소개 카드. 친구·요청·채팅방·알림에서도 같은 모양으로 온다 */

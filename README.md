@@ -98,7 +98,7 @@ npm run web
 - 친구찾기와 소개팅/맞선을 따로 켜고 끕니다(`/modes`). 둘 중 하나는 켜 두어야 합니다.
 - 친구·채팅·알림은 모드별로 나뉩니다. 두 모드를 켰거나 끈 모드에 친구·받은 요청·대화가 남아 있으면 친구·채팅 화면 위에 모드 전환이 보입니다(`src/features/mode`). 알림함은 모드를 나누지 않고, 알림을 누르면 그 모드로 엽니다.
 - 새 회원은 친구찾기만 켜져 있습니다. 소개팅/맞선이 꺼져 있으면 홈에 소개 대신 켜기 안내가 보입니다.
-- 소개팅/맞선은 필수 항목(사진 3장, 관심사, 이상형 등)을 다 채워야 켤 수 있습니다. 모자란 항목은 내 모드 조회의 `requirements`로 오고, 항목별 입력 화면은 `src/features/account/model/modes.ts`에 있습니다.
+- 소개팅/맞선은 필수 항목(증명사진 1장을 포함한 사진 3장, 관심사, 이상형 등)을 다 채워야 켤 수 있습니다. 모자란 항목은 내 모드 조회의 `requirements`로 오고, 항목별 입력 화면은 `src/features/account/model/modes.ts`에 있습니다.
 - 프로필(8개)과 이상형(6개)은 묶음별로 고칩니다(`/profile-edit/{묶음}`, `/preference/{묶음}`). 서버는 보낸 묶음 안에서 뺀 항목을 비우므로 묶음의 칸은 모두 보냅니다. 묶음의 칸은 `src/features/signup/model/profileGroups.ts`, `src/features/account/model/preference.ts`에 있습니다.
 - `serviceMode`는 꺼져 있어도 값이 옵니다. 켜졌는지는 `datingEnabled`로 판단합니다.
 

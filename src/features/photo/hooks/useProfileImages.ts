@@ -16,3 +16,13 @@ export function useUploadProfileImages() {
     onSuccess: (images) => queryClient.setQueryData(PROFILE_IMAGES_KEY, images),
   });
 }
+
+export function useSetIdPhoto() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: profileImageApi.setIdPhoto,
+    onSuccess: (images) => queryClient.setQueryData(PROFILE_IMAGES_KEY, images),
+    // 다른 기기에서 사진을 바꿔 없어진 사진일 수 있다. 목록을 다시 받는다
+    onError: () => queryClient.invalidateQueries({ queryKey: PROFILE_IMAGES_KEY }),
+  });
+}

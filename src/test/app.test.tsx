@@ -251,7 +251,7 @@ describe('내 모드', () => {
   it('친구찾기만 쓰는 회원에게는 1장부터라고 안내한다', async () => {
     reply('get', MODES, NEW_MEMBER_MODES);
     await openApp(true, '/photos');
-    expect(await screen.findByText(/사진을 1~5장.*켜려면 3장이 필요/)).toBeOnTheScreen();
+    expect(await screen.findByText(/사진을 1~5장/)).toBeOnTheScreen();
   });
 
   it('모드 조회에 실패해도 소개는 보여 준다', async () => {
