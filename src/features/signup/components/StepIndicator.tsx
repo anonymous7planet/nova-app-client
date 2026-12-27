@@ -1,15 +1,20 @@
 /** 몇 번째 단계인지 막대와 글자로 보여 준다 */
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
-import { SIGNUP_STEPS } from '../model/schema';
+import type { SignupStepKey } from '../model/schema';
 
-export function StepIndicator({ current }: { current: number }) {
+interface StepIndicatorProps {
+  steps: readonly { key: SignupStepKey }[];
+  current: number;
+}
+
+export function StepIndicator({ steps, current }: StepIndicatorProps) {
   const { t } = useTranslation('auth');
-  const total = SIGNUP_STEPS.length;
+  const total = steps.length;
   return (
     <View className="gap-2">
       <View className="flex-row gap-1">
-        {SIGNUP_STEPS.map(({ key }, index) => (
+        {steps.map(({ key }, index) => (
           <View
             key={key}
             className={`h-1.5 flex-1 rounded-full ${index <= current ? 'bg-primary' : 'bg-border'}`}
@@ -20,7 +25,7 @@ export function StepIndicator({ current }: { current: number }) {
         {t('signup.stepProgress', { current: current + 1, total })}
       </Text>
       <Text accessibilityRole="header" className="text-2xl font-bold text-foreground">
-        {t(`signup.steps.${SIGNUP_STEPS[current]?.key}`)}
+        {t(`signup.steps.${steps[current]?.key}`)}
       </Text>
     </View>
   );

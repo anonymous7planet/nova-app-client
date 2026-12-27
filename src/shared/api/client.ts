@@ -86,6 +86,7 @@ apiClient.interceptors.response.use(undefined, async (rawError: AxiosError) => {
   }
 
   if (error.code === ErrorCode.APPROVAL_REQUIRED) eventBus.emit('auth:approvalRequired', {});
+  if (error.code === ErrorCode.PROFILE_REQUIRED) eventBus.emit('auth:profileRequired', {});
 
   // 3. 요청 과다 → GET 만 잠시 뒤 1번 재시도
   if (

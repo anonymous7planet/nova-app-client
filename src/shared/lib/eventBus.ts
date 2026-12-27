@@ -19,6 +19,8 @@ export interface AppEventMap {
   'auth:sessionExpired': { reason?: string };
   /** 가입 승인을 받아야 쓸 수 있는 기능을 불렀다. 승인 상태 화면으로 보낸다 */
   'auth:approvalRequired': Record<string, never>;
+  /** 프로필을 저장해야 쓸 수 있는 기능을 불렀다. 프로필 입력 화면으로 보낸다 */
+  'auth:profileRequired': Record<string, never>;
   /** 오류 페이지로 이동 (error.displayType = PAGE) */
   'error:page': { code?: string; message?: string; traceId?: string | null };
 }

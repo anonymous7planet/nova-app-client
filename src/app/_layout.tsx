@@ -17,7 +17,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useColorScheme } from 'nativewind';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAuthBootstrap } from '@/features/auth';
+import { useAuthBootstrap, useAuthStore } from '@/features/auth';
 import { AppEventListener } from '@/providers/AppEventListener';
 import { AppProviders } from '@/providers/AppProviders';
 import { ChatSignalListener } from '@/providers/ChatSignalListener';
@@ -44,6 +44,7 @@ function RootNavigator() {
   const { t: tMember } = useTranslation('member');
   const { t: tSupport } = useTranslation('support');
   const status = useAuthBootstrap();
+  const needsProfile = useAuthStore((s) => s.needsProfile);
   const { colorScheme } = useColorScheme();
   const colors = useThemeColors();
 
@@ -52,6 +53,8 @@ function RootNavigator() {
   }, [status]);
 
   if (status === 'checking') return <PageLoading />;
+  const isLoggedIn = status === 'authenticated';
+  const memberHome = needsProfile ? 'profile-setup' : '(tabs)';
 
   return (
     <>
@@ -64,8 +67,11 @@ function RootNavigator() {
           contentStyle: { backgroundColor: colors.background },
         }}
       >
-        {/* 로그인해야 볼 수 있는 화면 */}
-        <Stack.Protected guard={status === 'authenticated'} redirectTo="login">
+        {/* 로그인하고 프로필까지 저장해야 볼 수 있는 화면 */}
+        <Stack.Protected
+          guard={isLoggedIn && !needsProfile}
+          redirectTo={isLoggedIn ? 'profile-setup' : 'login'}
+        >
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="members/[userUuid]" options={{ title: tMember('profile.title') }} />
           <Stack.Screen name="report/[userUuid]" options={{ title: tMember('report.title') }} />
@@ -95,8 +101,16 @@ function RootNavigator() {
           />
         </Stack.Protected>
 
+        {/* 계정만 만들고 프로필을 저장하지 않은 회원의 화면 */}
+        <Stack.Protected
+          guard={isLoggedIn && needsProfile}
+          redirectTo={isLoggedIn ? '(tabs)' : 'login'}
+        >
+          <Stack.Screen name="profile-setup" options={{ title: tAuth('profileSetup.title') }} />
+        </Stack.Protected>
+
         {/* 로그인하지 않았을 때만 볼 수 있는 화면 */}
-        <Stack.Protected guard={status === 'unauthenticated'} redirectTo="(tabs)">
+        <Stack.Protected guard={!isLoggedIn} redirectTo={memberHome}>
           <Stack.Screen name="login" options={{ title: t('nav.login'), headerShown: false }} />
           <Stack.Screen name="signup" options={{ title: t('nav.signup') }} />
           <Stack.Screen name="reset-password" options={{ title: tAuth('resetPassword.title') }} />

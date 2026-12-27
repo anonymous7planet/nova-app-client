@@ -19,6 +19,8 @@ export const ErrorCode = {
   USER_SUSPENDED_UNTIL: 'AUTH-403-06',
   /** 가입 승인 전(대기·반려)이라 쓸 수 없음 → 승인 상태 화면으로 */
   APPROVAL_REQUIRED: 'AUTH-403-08',
+  /** 계정만 만들고 프로필을 저장하지 않아 쓸 수 없음 → 프로필 입력 화면으로 */
+  PROFILE_REQUIRED: 'AUTH-403-11',
   /** 로그인 실패 (이메일 또는 비밀번호가 틀림). 가입 여부는 알려 주지 않는다 */
   LOGIN_FAILED: 'AUTH-400-03',
   /** 설문에 답하는 동안 질문이 바뀜 → 다시 조회해 새로 답하게 한다 */

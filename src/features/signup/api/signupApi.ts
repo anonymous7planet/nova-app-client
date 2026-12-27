@@ -1,9 +1,11 @@
 /**
- * 회원가입 API (nova-api `MemberSignupController`)
+ * 회원가입 API (nova-api `MemberSignupController`, 프로필은 `MemberProfileController`)
  *
- * - 가입은 로그인 전이므로 토큰을 붙이지 않는다 (`skipAuth`).
- * - 가입하면 바로 정상 회원이 되고, 응답은 **로그인 응답과 같다**(이메일·이름·성별·토큰). 그대로 로그인 처리한다.
- * - 닉네임이 이미 있으면 `AUTH-409-03`.
+ * 가입은 두 단계다.
+ * 1. `signup`: 계정만 만든다. 로그인 전이므로 토큰을 붙이지 않는다 (`skipAuth`). 응답은 **로그인 응답과 같다**(이메일·이름·성별·토큰).
+ * 2. `createProfile`: 받은 토큰으로 프로필을 저장한다. 저장하기 전에는 회원 기능이 `AUTH-403-11` 로 막힌다.
+ *
+ * - 닉네임이 이미 있으면 2단계가 `AUTH-409-03`.
  * - 이메일·CI 가 이미 있으면 `AUTH-409-01`, 휴대폰 번호가 있으면 `AUTH-409-02` (경고창).
  *
  * 가입 이메일 인증 (nova-api `SignupEmailController`, 로그인 없이 호출)
@@ -13,11 +15,14 @@
  * 3. 가입 요청에 확인증을 넣는다. 서버 설정(`email-verification-required`)을 켜면 없거나 만료됐을 때 `AUTH-400-10`
  *
  * @example
- * const { tokenInfo, ...user } = await signupApi.signup(toSignupRequest(values));
+ * const { tokenInfo } = await signupApi.signup(toSignupRequest(values));
+ * tokenStore.setTokens(tokenInfo);
+ * await signupApi.createProfile(toProfileCreateRequest(values));
  */
 import type { LoginResponse } from '@/features/auth';
 import { http } from '@/shared/api/http';
 import type {
+  ProfileCreateRequest,
   SignupEmailCodeRequest,
   SignupEmailVerifyRequest,
   SignupEmailVerifyResponse,
@@ -27,6 +32,7 @@ import type {
 
 export const SIGNUP_API = {
   SIGNUP: '/api/auth/v1/signup',
+  PROFILE: '/api/auth/v1/members/me/profile',
   EMAIL_CODE: '/api/auth/v1/signup/email/code',
   EMAIL_VERIFY: '/api/auth/v1/signup/email/verify',
   AVAILABILITY: '/api/auth/v1/signup/availability',
@@ -40,6 +46,8 @@ export const SIGNUP_ERROR = {
   PHONE_ALREADY_EXISTS: 'AUTH-409-02',
   /** 이미 쓰는 닉네임 */
   NICKNAME_ALREADY_EXISTS: 'AUTH-409-03',
+  /** 이미 프로필이 있음 */
+  PROFILE_ALREADY_EXISTS: 'AUTH-409-26',
   /** 가입할 수 있는 나이가 아님 (문구에 가능한 나이가 들어 있다) */
   AGE_NOT_ALLOWED: 'AUTH-403-09',
   /** 탈퇴 후 다시 가입할 수 없는 이메일 */
@@ -63,6 +71,8 @@ export const signupApi = {
   getAvailability: () => http.get<SignupAvailability>(SIGNUP_API.AVAILABILITY, { skipAuth: true }),
   signup: (request: SignupRequest) =>
     http.post<LoginResponse, SignupRequest>(SIGNUP_API.SIGNUP, request, { skipAuth: true }),
+  createProfile: (request: ProfileCreateRequest) =>
+    http.post<unknown, ProfileCreateRequest>(SIGNUP_API.PROFILE, request),
   requestEmailCode: (request: SignupEmailCodeRequest) =>
     http.post<null, SignupEmailCodeRequest>(SIGNUP_API.EMAIL_CODE, request, { skipAuth: true }),
   verifyEmailCode: (request: SignupEmailVerifyRequest) =>

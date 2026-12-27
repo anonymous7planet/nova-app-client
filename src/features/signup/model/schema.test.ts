@@ -4,6 +4,7 @@ import {
   SIGNUP_DEFAULT_VALUES,
   SIGNUP_STEPS,
   signupSchema,
+  toProfileCreateRequest,
   toSignupField,
   toSignupRequest,
   type SignupFormValues,
@@ -230,6 +231,17 @@ describe('toSignupRequest', () => {
       district: '강남구',
       birthDate: '1990-01-01',
       gender: 'M',
+      isTermsAgreed: 'Y',
+      isPrivacyAgreed: 'Y',
+      isLocationAgreed: 'Y',
+      isMarketingAgreed: 'N',
+    });
+  });
+});
+
+describe('toProfileCreateRequest', () => {
+  it('프로필만 보내고 사는 곳은 보내지 않는다', () => {
+    expect(toProfileCreateRequest(VALID_VALUES)).toEqual({
       mbti: 'ISTJ',
       bloodType: 'A+',
       height: 175.5,
@@ -257,15 +269,11 @@ describe('toSignupRequest', () => {
       siblingOrder: 'FIRST',
       hobbies: ['TRAVEL', 'MOVIE'],
       introductions: [{ title: '안녕하세요', content: '반갑습니다.' }],
-      isTermsAgreed: 'Y',
-      isPrivacyAgreed: 'Y',
-      isLocationAgreed: 'Y',
-      isMarketingAgreed: 'N',
     });
   });
 
   it('"아니오" 를 고르면 남아 있던 상세 값은 보내지 않는다', () => {
-    const request = toSignupRequest({
+    const request = toProfileCreateRequest({
       ...VALID_VALUES,
       isDrinker: 'N',
       drinkingAmount: '3',
@@ -275,7 +283,7 @@ describe('toSignupRequest', () => {
   });
 
   it('비운 학교 칸은 null, 같은 관심사는 한 번만 보낸다', () => {
-    const request = toSignupRequest({
+    const request = toProfileCreateRequest({
       ...VALID_VALUES,
       highSchool: '',
       hobbies: ['TRAVEL', 'TRAVEL', 'MOVIE'],
@@ -284,7 +292,11 @@ describe('toSignupRequest', () => {
   });
 
   it('흡연을 "예" 로 고르고 양을 비우면 null 로 보낸다', () => {
-    const request = toSignupRequest({ ...VALID_VALUES, isSmoker: 'Y', smokeType: '전자담배' });
+    const request = toProfileCreateRequest({
+      ...VALID_VALUES,
+      isSmoker: 'Y',
+      smokeType: '전자담배',
+    });
     expect(request).toMatchObject({ isSmoker: 'Y', smokingAmount: null, smokeType: '전자담배' });
   });
 });
