@@ -198,6 +198,7 @@ describe('채팅방 메뉴', () => {
     expect(await screen.findByText(/두 모드의 친구와 대화가 모두 끝나요/)).toBeOnTheScreen();
     await user.press(screen.getAllByRole('button', { name: '신고하기' }).at(-1)!);
     await waitFor(() => expect(screen).toHavePathname('/chats'));
+    expect(screen.getByText(/처리 결과는 따로 알려 드리지 않아요/)).toBeOnTheScreen();
     const form = sent[0]?.body as FormData;
     expect(form.get('reportedUserUuid')).toBe(HARIN.userUuid);
   });
@@ -237,6 +238,27 @@ describe('친구를 삭제한 뒤', () => {
     const user = await openApp('/friends');
     await user.press(await screen.findByRole('button', { name: '하린님과 대화하기' }));
     await waitFor(() => expect(screen).toHavePathname('/chats/20'));
+  });
+
+  it('채팅방 메뉴에서 삭제하면 방에 남아 입력칸 대신 친구 요청을 보여 준다', async () => {
+    replyByMode(ROOMS, { FRIEND: [HARIN_ROOM] });
+    reply('get', MESSAGES, page(true));
+    const removed = reply('delete', `${FRIENDS}/${HARIN.userUuid}`, null);
+    const user = await openApp('/chats/20');
+    await screen.findByLabelText('대화 입력');
+    await user.press(await screen.findByRole('button', { name: '더보기' }));
+    await user.press(await screen.findByRole('button', { name: '친구 삭제' }));
+    expect(await screen.findByText(/나중에 다시 친구 요청을 할 수 있어요/)).toBeOnTheScreen();
+    replyByMode(ROOMS, { FRIEND: [closedRoom] });
+    reply('get', MESSAGES, page(false));
+    await user.press(screen.getByRole('button', { name: '친구 삭제' }));
+    expect(await screen.findByRole('button', { name: '친구 요청' })).toBeOnTheScreen();
+    expect(removed[0]?.url.searchParams.get('mode')).toBe('FRIEND');
+    expect(screen).toHavePathname('/chats/20');
+    // 이미 삭제한 친구의 메뉴에는 나오지 않는다
+    await user.press(screen.getByRole('button', { name: '더보기' }));
+    await screen.findByRole('button', { name: '신고하기' });
+    expect(screen.queryByRole('button', { name: '친구 삭제' })).toBeNull();
   });
 
   it('채팅방에서 그 모드로 다시 요청하고, 답을 기다리는 상태로 바뀐다', async () => {

@@ -104,7 +104,7 @@
     "descriptionHint": "选择“其他”时必须填写。",
     "files": "证据文件",
     "submit": "举报",
-    "done": "举报已受理。",
+    "done": "已受理。处理结果不会另行通知。",
     "confirmTitle": "确认举报吗？",
     "confirmMessage": "两种模式的好友关系和聊天都会结束。举报后无法撤销。",
     "error": {

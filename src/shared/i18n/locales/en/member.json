@@ -104,7 +104,7 @@
     "descriptionHint": "Required if you chose Other.",
     "files": "Evidence",
     "submit": "Report",
-    "done": "Your report has been received.",
+    "done": "Report received. We will not notify you of the outcome.",
     "confirmTitle": "Submit this report?",
     "confirmMessage": "Friendships and chats in both modes will end. A report cannot be withdrawn.",
     "error": {
