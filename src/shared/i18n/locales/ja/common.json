@@ -10,6 +10,7 @@
     "chats": "チャット"
   },
   "button": {
+    "back": "戻る",
     "confirm": "確認",
     "cancel": "キャンセル",
     "save": "保存",
