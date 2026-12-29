@@ -45,7 +45,8 @@ describe('프로필 묶음', () => {
     const sent = reply('patch', `${ME}/profile`, MY_INFO);
     const user = await openApp('/profile-edit');
     await user.press(await row(/연 소득/));
-    await screen.findByText(/연 소득/);
+    // 상단 제목도 "연 소득" 이라 글자가 아니라 입력칸을 찾는다
+    await screen.findByLabelText(/연 소득/);
     expect(screen.queryByLabelText('상세 직업·직장')).toBeNull();
     await user.press(await screen.findByRole('button', { name: '저장' }));
     await waitFor(() =>

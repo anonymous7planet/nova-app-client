@@ -10,6 +10,7 @@
     "chats": "채팅"
   },
   "button": {
+    "back": "뒤로가기",
     "confirm": "확인",
     "cancel": "취소",
     "save": "저장",

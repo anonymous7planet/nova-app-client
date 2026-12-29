@@ -10,6 +10,7 @@
  *   그래서 로그인·로그아웃·세션 만료 코드에서 화면을 직접 옮기지 않는다.
  *
  * 새 화면 추가: `src/pages/XxxPage.tsx` → `src/app/xxx.tsx` 에서 내보내기 → 아래 목록에 한 줄 추가
+ *   → 뒤로가기가 갈 위 화면을 `src/providers/parentRoute.ts` 에 추가
  */
 import '../global.css';
 import { SplashScreen, Stack } from 'expo-router';
@@ -21,6 +22,7 @@ import { useAuthBootstrap, useAuthStore } from '@/features/auth';
 import { AppEventListener } from '@/providers/AppEventListener';
 import { AppProviders } from '@/providers/AppProviders';
 import { ChatSignalListener } from '@/providers/ChatSignalListener';
+import { HeaderBackButton } from '@/providers/HeaderBackButton';
 import { startThemeSync, useThemeColors } from '@/shared/theme';
 import { PageLoading } from '@/shared/ui/PageLoading';
 
@@ -37,6 +39,11 @@ export default function RootLayout() {
     </AppProviders>
   );
 }
+
+// 라우터가 이 함수를 일반 함수로 부르므로, 훅은 HeaderBackButton 안에서만 쓴다
+const renderBackButton = (routeName: string, params?: object) => () => (
+  <HeaderBackButton routeName={routeName} params={params} />
+);
 
 function RootNavigator() {
   const { t } = useTranslation();
@@ -60,12 +67,13 @@ function RootNavigator() {
     <>
       <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
       <Stack
-        screenOptions={{
+        screenOptions={({ route }) => ({
           headerStyle: { backgroundColor: colors.card },
           headerTintColor: colors.foreground,
           headerShadowVisible: false,
           contentStyle: { backgroundColor: colors.background },
-        }}
+          headerLeft: renderBackButton(route.name, route.params),
+        })}
       >
         {/* 로그인하고 프로필까지 저장해야 볼 수 있는 화면 */}
         <Stack.Protected

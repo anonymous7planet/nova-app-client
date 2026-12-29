@@ -78,6 +78,7 @@ npm run web
 1. `src/pages/XxxPage.tsx`를 만듭니다.
 2. `src/app/xxx.tsx`에서 내보냅니다.
 3. `src/app/_layout.tsx`의 목록에 한 줄 추가합니다. 로그인이 필요하면 위쪽 묶음에 넣습니다.
+4. `src/providers/parentRoute.ts`에 뒤로가기가 갈 위 화면을 적습니다. 이전 화면 없이(새로고침, 알림·주소) 열었을 때 쓰며, 빠뜨리면 `src/test/headerBack.test.tsx`가 실패합니다.
 
 하단 탭 4개(홈·친구·채팅·내 정보)는 `src/app/(tabs)`에 있습니다. 괄호로 묶은 폴더 이름은 주소에 나오지 않습니다.
 

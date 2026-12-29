@@ -10,6 +10,7 @@
     "chats": "聊天"
   },
   "button": {
+    "back": "返回",
     "confirm": "确定",
     "cancel": "取消",
     "save": "保存",
