@@ -21,7 +21,7 @@ export interface PagedListProps<T> {
 
 export function PagedList<T>({ query, keyOf, renderRow, empty }: PagedListProps<T>) {
   return (
-    <QueryView query={query}>
+    <QueryView query={query} inset>
       {({ pages }) => (
         <FlatList
           // 받는 사이에 새 글이 올라오면 같은 글이 두 페이지에 나올 수 있다
