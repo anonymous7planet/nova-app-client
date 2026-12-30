@@ -30,7 +30,7 @@ describe('connectChatSocket', () => {
   it('토큰을 주소가 아니라 헤더로 보내고, 신호를 전달한다', () => {
     connect();
     const { url, options } = FakeWebSocket.last;
-    expect(url).toBe('ws://localhost/api/auth/v1/chat-socket');
+    expect(url).toBe('ws://localhost/api/member/v1/chat-socket');
     expect(options.headers).toMatchObject({
       Authorization: 'Bearer access-1',
       'X-Nova-Secret': 'test-nova-secret',

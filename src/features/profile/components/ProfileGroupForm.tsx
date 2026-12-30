@@ -30,7 +30,7 @@ import { toProfileFormValues } from '../model/schema';
 import type { MyInfo } from '../model/types';
 
 /** 이미 다른 회원이 쓰는 닉네임 */
-const NICKNAME_ALREADY_EXISTS = 'AUTH-409-03';
+const NICKNAME_ALREADY_EXISTS = 'MEMBER-409-01';
 
 export interface ProfileGroupFormProps {
   section: ProfileSection;

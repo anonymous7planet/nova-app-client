@@ -103,7 +103,7 @@ describe('뒤로가기를 두지 않는 화면', () => {
   });
 
   it('심사 중 안내가 뜬 하단 탭 화면', async () => {
-    reply('get', '/api/auth/v1/members/me/approval', {
+    reply('get', '/api/member/v1/members/me/approval', {
       approval: 'WAITING',
       rejectedReason: null,
       rejectedAt: null,

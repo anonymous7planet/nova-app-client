@@ -13,7 +13,7 @@ export const JIWOO: MemberCard = {
   nickname: '지우',
   age: 29,
   city: '서울특별시',
-  mainImage: { imageId: 1, url: '/api/auth/v1/profile-images/1', isIdPhoto: 'N' },
+  mainImage: { imageId: 1, url: '/api/member/v1/profile-images/1', isIdPhoto: 'N' },
   commonHobbies: ['TRAVEL', 'CAFE'],
   score: 87,
   similarCategories: ['MONEY', 'FAMILY'],
@@ -42,8 +42,8 @@ export const SEOJUN: MemberCard = {
 export const JIWOO_PROFILE: MemberProfile = {
   summary: JIWOO,
   images: [
-    { imageId: 1, url: '/api/auth/v1/profile-images/1', isIdPhoto: 'N' },
-    { imageId: 2, url: '/api/auth/v1/profile-images/2', isIdPhoto: 'Y' },
+    { imageId: 1, url: '/api/member/v1/profile-images/1', isIdPhoto: 'N' },
+    { imageId: 2, url: '/api/member/v1/profile-images/2', isIdPhoto: 'Y' },
   ],
   hobbies: ['TRAVEL', 'CAFE', 'PHOTO'],
   introductions: [{ title: '저는 이런 사람이에요', content: '주말이면 새로운 카페를 찾아다녀요.' }],

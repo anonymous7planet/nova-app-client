@@ -16,8 +16,8 @@ jest.mock('@/shared/files', () => ({
   pickImages: jest.fn(),
 }));
 
-const PHOTOS = '/api/auth/v1/members/me/profile-images';
-const MODES = '/api/auth/v1/members/me/modes';
+const PHOTOS = '/api/member/v1/members/me/profile-images';
+const MODES = '/api/member/v1/members/me/modes';
 
 const picked = (name: string) => ({
   uri: `file:///${name}`,
@@ -32,7 +32,7 @@ const saved = (idPhoto: number | null) =>
     sortOrder: imageId,
     isMain: imageId === 1 ? 'Y' : 'N',
     isIdPhoto: imageId === idPhoto ? 'Y' : 'N',
-    url: `/api/auth/v1/profile-images/${imageId}`,
+    url: `/api/member/v1/profile-images/${imageId}`,
   }));
 
 async function openApp(url = '/photos') {
@@ -124,7 +124,7 @@ describe('올린 사진', () => {
     const calls = reply('get', PHOTOS, saved(null));
     server.use(
       http.put(API(`${PHOTOS}/:id/id-photo`), () =>
-        HttpResponse.json(fail({ code: 'AUTH-404-02', message: '사진을 찾을 수 없습니다.' }), {
+        HttpResponse.json(fail({ code: 'MEMBER-404-02', message: '사진을 찾을 수 없습니다.' }), {
           status: 404,
         }),
       ),

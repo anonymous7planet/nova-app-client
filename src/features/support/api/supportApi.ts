@@ -9,7 +9,7 @@ import type {
   NoticeSummary,
 } from '../model/types';
 
-const INQUIRIES = '/api/auth/v1/inquiries';
+const INQUIRIES = '/api/member/v1/inquiries';
 const NOTICES = '/api/system/v1/notices';
 /** 이 앱의 공지만 받는다 */
 const SITE = 'NOVA_APP';

@@ -23,10 +23,10 @@ export const ACCOUNT_API = {
   PASSWORD: '/api/auth/v1/members/me/password',
   AGREEMENTS: '/api/auth/v1/members/me/agreements',
   WITHDRAW: '/api/auth/v1/members/me/withdraw',
-  MODES: '/api/auth/v1/members/me/modes',
-  PREFERENCE: '/api/auth/v1/members/me/preference',
-  APPROVAL: '/api/auth/v1/members/me/approval',
-  SANCTIONS: '/api/auth/v1/members/me/sanctions',
+  MODES: '/api/member/v1/members/me/modes',
+  PREFERENCE: '/api/member/v1/members/me/preference',
+  APPROVAL: '/api/member/v1/members/me/approval',
+  SANCTIONS: '/api/member/v1/members/me/sanctions',
 } as const;
 
 /** 서버 오류 코드 */
@@ -36,7 +36,7 @@ export const ACCOUNT_ERROR = {
   /** 새 비밀번호가 지금과 같음 */
   SAME_AS_OLD_PASSWORD: 'AUTH-400-07',
   /** 소개팅/맞선 필수 항목이 모자람. 무엇이 모자란지는 내 모드의 `requirements` 에 있다 */
-  DATING_ITEMS_MISSING: 'AUTH-400-25',
+  DATING_ITEMS_MISSING: 'MEMBER-400-14',
   /** 비밀번호를 여러 번 틀려 잠시 잠김 */
   LOCKED: 'AUTH-423-01',
 } as const;

@@ -27,7 +27,7 @@ export interface AccountInfo {
 }
 
 /**
- * 내 정보 (`GET /api/auth/v1/members/me`).
+ * 내 정보 (`GET /api/member/v1/members/me`).
  * 프로필 항목은 수정 요청(`ProfileRequest`)과 같고, 사는 곳은 `account` 안에 있다.
  */
 export interface MyInfo extends Omit<ProfileRequest, 'city' | 'district'> {

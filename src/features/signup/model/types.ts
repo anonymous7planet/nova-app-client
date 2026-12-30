@@ -46,7 +46,7 @@ export interface SignupRequest {
 
 /** 프로필 만들기 요청 (nova-api `MemberSignupDto.ProfileCreateRequest`, `multipart/form-data`) */
 export interface ProfileCreateRequest {
-  /** 2~10자, 한글·영문·숫자. 다른 회원과 같으면 409 AUTH-409-03 */
+  /** 2~10자, 한글·영문·숫자. 다른 회원과 같으면 409 MEMBER-409-01 */
   nickname: string;
   /** 대표 사진이 된다 */
   photo: PickedFile;
@@ -89,7 +89,7 @@ export interface ProfileRequest {
   drinkingType: string | null;
 
   // 결혼·가족·관심사 (코드 값은 서버 GET /api/system/v1/codes/enums/{이름} 으로 받는다)
-  /** 2~10자, 한글·영문·숫자. 다른 회원과 같으면 409 AUTH-409-03 */
+  /** 2~10자, 한글·영문·숫자. 다른 회원과 같으면 409 MEMBER-409-01 */
   nickname: string;
   /** 체형 (bodyType 코드) */
   bodyType: string;

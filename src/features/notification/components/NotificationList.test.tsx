@@ -14,7 +14,7 @@ jest.mock('expo-router', () => ({
   useRouter: () => ({ push: mockPush }),
 }));
 
-const LIST = '/api/auth/v1/notifications';
+const LIST = '/api/member/v1/notifications';
 const READ = `${LIST}/read`;
 
 describe('NotificationList', () => {

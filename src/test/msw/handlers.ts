@@ -32,26 +32,26 @@ const GET_RESPONSES: Record<string, unknown> = {
     femaleAvailable: true,
     dailyAvailable: true,
   },
-  '/api/auth/v1/members/me': MY_INFO,
-  '/api/auth/v1/members/me/profile-images': [],
-  '/api/auth/v1/members/me/approval': APPROVED,
-  '/api/auth/v1/members/me/modes': DATE_MODES,
-  '/api/auth/v1/members/me/preference': EMPTY_PREFERENCE,
-  '/api/auth/v1/members/me/sanctions': NO_SANCTIONS,
-  '/api/auth/v1/recommendations': [JIWOO],
-  '/api/auth/v1/recommendations/:userUuid': JIWOO_PROFILE,
-  '/api/auth/v1/friends': [],
-  '/api/auth/v1/friend-requests': [],
-  '/api/auth/v1/blocks': [],
-  '/api/auth/v1/chat-rooms/:roomId/messages': {
+  '/api/member/v1/members/me': MY_INFO,
+  '/api/member/v1/members/me/profile-images': [],
+  '/api/member/v1/members/me/approval': APPROVED,
+  '/api/member/v1/members/me/modes': DATE_MODES,
+  '/api/member/v1/members/me/preference': EMPTY_PREFERENCE,
+  '/api/member/v1/members/me/sanctions': NO_SANCTIONS,
+  '/api/member/v1/recommendations': [JIWOO],
+  '/api/member/v1/recommendations/:userUuid': JIWOO_PROFILE,
+  '/api/member/v1/friends': [],
+  '/api/member/v1/friend-requests': [],
+  '/api/member/v1/blocks': [],
+  '/api/member/v1/chat-rooms/:roomId/messages': {
     messages: [chatMessage(11), chatMessage(12)],
     hasMore: false,
     partnerReadMessageId: 0,
     sendable: true,
   },
-  '/api/auth/v1/notifications': { notifications: [], unreadCount: 0, nextBefore: null },
-  '/api/auth/v1/inquiries': onePage([INQUIRY.summary]),
-  '/api/auth/v1/inquiries/:inquiryId': INQUIRY,
+  '/api/member/v1/notifications': { notifications: [], unreadCount: 0, nextBefore: null },
+  '/api/member/v1/inquiries': onePage([INQUIRY.summary]),
+  '/api/member/v1/inquiries/:inquiryId': INQUIRY,
   '/api/system/v1/displays': NO_DISPLAYS,
   '/api/system/v1/notices': onePage([NOTICE]),
   '/api/system/v1/notices/:noticeId': NOTICE,
@@ -62,13 +62,13 @@ export const handlers = [
     http.get(API(path), () => HttpResponse.json(ok(data))),
   ),
   // 친구찾기 대화는 아직 없다
-  http.get(API('/api/auth/v1/chat-rooms'), ({ request }) =>
+  http.get(API('/api/member/v1/chat-rooms'), ({ request }) =>
     HttpResponse.json(
       ok(new URL(request.url).searchParams.get('mode') === 'FRIEND' ? [] : [JIWOO_ROOM]),
     ),
   ),
-  http.post(API('/api/auth/v1/chat-rooms/:roomId/read'), () => HttpResponse.json(ok(null))),
-  http.post(API('/api/auth/v1/notifications/read'), () => HttpResponse.json(ok(null))),
+  http.post(API('/api/member/v1/chat-rooms/:roomId/read'), () => HttpResponse.json(ok(null))),
+  http.post(API('/api/member/v1/notifications/read'), () => HttpResponse.json(ok(null))),
 
   http.post(API('/api/auth/v1/login'), async ({ request }) => {
     const { body } = (await request.json()) as { body: { email: string; password: string } };

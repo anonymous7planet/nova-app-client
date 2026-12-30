@@ -3,8 +3,8 @@
  *
  * | 이름 | 메서드·주소 | 응답 |
  * |---|---|---|
- * | getMe | `GET /api/auth/v1/members/me` | `MyInfo` |
- * | patch | `PATCH /api/auth/v1/members/me/profile` | `MyInfo` (바뀐 내 정보) |
+ * | getMe | `GET /api/member/v1/members/me` | `MyInfo` |
+ * | patch | `PATCH /api/member/v1/members/me/profile` | `MyInfo` (바뀐 내 정보) |
  *
  * 프로필 수정은 **보낸 묶음만** 바꾼다. 다만 보낸 묶음 안에서 뺀 항목은 지워진다.
  */
@@ -15,8 +15,8 @@ import type { MyInfo } from '../model/types';
 type ProfilePatch = ReturnType<typeof toProfilePatch>;
 
 export const PROFILE_API = {
-  ME: '/api/auth/v1/members/me',
-  PROFILE: '/api/auth/v1/members/me/profile',
+  ME: '/api/member/v1/members/me',
+  PROFILE: '/api/member/v1/members/me/profile',
 } as const;
 
 export const profileApi = {

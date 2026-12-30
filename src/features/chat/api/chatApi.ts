@@ -4,14 +4,14 @@ import { http } from '@/shared/api/http';
 import { appendFile, type PickedFile } from '@/shared/files';
 import type { ChatMessage, ChatMessages, ChatRoom } from '../model/types';
 
-const ROOMS = '/api/auth/v1/chat-rooms';
+const ROOMS = '/api/member/v1/chat-rooms';
 const UPLOAD_TIMEOUT_MS = 60_000;
 
 export const CHAT_ERROR = {
   /** 차단·신고로 사라진 채팅방 */
-  ROOM_NOT_FOUND: 'AUTH-404-07',
+  ROOM_NOT_FOUND: 'MEMBER-404-07',
   /** 친구를 삭제해 보낼 수 없음 */
-  NOT_SENDABLE: 'AUTH-409-17',
+  NOT_SENDABLE: 'MEMBER-409-10',
 } as const;
 
 export const chatApi = {

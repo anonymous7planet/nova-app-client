@@ -24,8 +24,8 @@ const PHOTO = {
   size: 3,
   file: new File(['abc'], 'me.jpg', { type: 'image/jpeg' }),
 };
-const PROFILE = '/api/auth/v1/members/me/profile';
-const MODES = '/api/auth/v1/members/me/modes';
+const PROFILE = '/api/member/v1/members/me/profile';
+const MODES = '/api/member/v1/members/me/modes';
 const VALUES: ProfileDraft['values'] = {
   photo: PHOTO,
   nickname: '길동이',
@@ -56,7 +56,7 @@ afterEach(() => {
 
 describe('프로필이 없는 회원', () => {
   it('서버가 프로필이 없다고 하면 경고창 없이 프로필 입력 화면이 열린다', async () => {
-    replyError('get', MODES, 403, { code: 'AUTH-403-11', displayType: 'ALERT' });
+    replyError('get', MODES, 403, { code: 'MEMBER-403-04', displayType: 'ALERT' });
     await openApp(false);
     expect(await screen.findByText(/프로필을 저장하면 바로 시작할 수 있어요/)).toBeOnTheScreen();
     expect(screen).toHavePathname('/profile-setup');
@@ -71,7 +71,7 @@ describe('프로필이 없는 회원', () => {
     reply('get', MODES, NEW_MEMBER_MODES);
     profileDraft.save({
       values: VALUES,
-      error: serverError('AUTH-409-03', '이미 사용 중인 닉네임입니다.'),
+      error: serverError('MEMBER-409-01', '이미 사용 중인 닉네임입니다.'),
     });
     const user = await openApp(true);
     expect(await screen.findByText('이미 사용 중인 닉네임입니다.')).toBeOnTheScreen();
@@ -98,7 +98,7 @@ describe('프로필이 없는 회원', () => {
 
   it('서버가 사진을 거절하면 사진 칸에 알려 주고, 다른 사진으로 바꿀 수 있다', async () => {
     const message = '사진 파일을 읽을 수 없습니다.';
-    profileDraft.save({ values: VALUES, error: serverError('AUTH-400-09', message) });
+    profileDraft.save({ values: VALUES, error: serverError('MEMBER-400-02', message) });
     const user = await openApp(true);
     expect(await screen.findByText(message)).toBeOnTheScreen();
     jest.mocked(pickImages).mockResolvedValue([{ ...PHOTO, type: 'image/gif' }]);
