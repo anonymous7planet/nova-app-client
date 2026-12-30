@@ -17,9 +17,10 @@ import { SwitchRow } from '@/shared/ui/SwitchRow';
 import { toast } from '@/shared/ui/toast/toastStore';
 import { cn } from '@/shared/utils/cn';
 import { ACCOUNT_ERROR } from '../api/accountApi';
-import { useChangeMode } from '../hooks/useAccount';
+import { useChangeMode, useDatingApplication } from '../hooks/useAccount';
 import { missingItemsOf, type RequiredPlace } from '../model/modes';
 import type { Modes, ServiceMode } from '../model/types';
+import { DatingApplicationCard } from './DatingApplicationCard';
 import { RequiredItems } from './RequiredItems';
 
 export interface ModeFormProps {
@@ -37,6 +38,11 @@ export function ModeForm({ modes, onOpen }: ModeFormProps) {
   const [blocked, setBlocked] = useState<ServiceMode | null>(null);
   const { friendEnabled, datingEnabled, datingAvailable, serviceMode, selectable } = modes;
   const canChoose = selectable.length > 1;
+  /** 소개팅을 켜려 했지만 먼저 신청해야 함 */
+  const [isApplying, setIsApplying] = useState(false);
+  const application = useDatingApplication(
+    datingAvailable && !datingEnabled && selectable.includes('DATE'),
+  ).data;
 
   const turnOnFriend = () =>
     change.mutate(
@@ -51,6 +57,9 @@ export function ModeForm({ modes, onOpen }: ModeFormProps) {
       return;
     }
     setBlocked(null);
+    const needsApplication = selected === 'DATE' && !datingEnabled;
+    setIsApplying(needsApplication && application?.approved === false);
+    if (needsApplication && application?.approved === false) return;
     change.mutate(
       { mode: 'DATING', enabled: true, serviceMode: selected },
       {
@@ -59,6 +68,10 @@ export function ModeForm({ modes, onOpen }: ModeFormProps) {
         onError: (error) => {
           if (isNovaApiError(error) && error.code === ACCOUNT_ERROR.DATING_ITEMS_MISSING) {
             setBlocked(selected);
+          }
+          // 신청 상태를 받기 전에 눌렀다. 신청 안내를 보여 준다
+          if (isNovaApiError(error) && error.code === ACCOUNT_ERROR.DATING_APPLICATION_REQUIRED) {
+            setIsApplying(true);
           }
         },
       },
@@ -81,10 +94,24 @@ export function ModeForm({ modes, onOpen }: ModeFormProps) {
 
   const toggleDating = (isOn: boolean) => {
     setBlocked(null);
+    setIsApplying(false);
     if (isOn && canChoose) setIsChoosing(true);
     else if (isOn) turnOnDating(serviceMode);
-    else if (isChoosing) setIsChoosing(false);
+    else if (isChoosing || isApplying) setIsChoosing(false);
     else void turnOff('DATING');
+  };
+
+  // 심사 중이거나 반려됐으면 스위치를 누르지 않아도 상태를 보여 준다
+  const showApplication =
+    !datingEnabled &&
+    !!application &&
+    !application.approved &&
+    (isApplying || application.status === 'WAITING' || application.status === 'REJECTED');
+
+  const checkItems = () => {
+    const isReady = missingItemsOf(modes, 'DATE').length === 0;
+    if (!isReady) setBlocked('DATE');
+    return isReady;
   };
 
   // 하나뿐이면 어느 서비스가 켜지는지 알려 준다
@@ -112,23 +139,30 @@ export function ModeForm({ modes, onOpen }: ModeFormProps) {
         <SwitchRow
           label={t('mode.DATING.name')}
           description={datingAvailable ? datingDescription : t('mode.DATING.unavailable')}
-          value={datingEnabled || isChoosing}
+          value={datingEnabled || isChoosing || isApplying}
           // 켜진 채 성별이 바뀌었어도 끌 수는 있어야 한다
           disabled={change.isPending || (!datingAvailable && !datingEnabled)}
           onValueChange={toggleDating}
         />
-        {canChoose && (datingEnabled || isChoosing) && (
+        {canChoose && (datingEnabled || isChoosing || isApplying) && (
           <>
             {!datingEnabled && (
               <Text className="text-sm font-semibold text-primary">{t('mode.choose')}</Text>
             )}
             <ServiceModeOptions
               options={selectable}
-              selected={datingEnabled ? serviceMode : null}
+              selected={datingEnabled ? serviceMode : isApplying ? 'DATE' : null}
               disabled={change.isPending}
               onSelect={turnOnDating}
             />
           </>
+        )}
+        {showApplication && (
+          <DatingApplicationCard
+            application={application}
+            canChoose={canChoose}
+            onBeforeRequest={checkItems}
+          />
         )}
         {target && missing.length > 0 && (
           <RequiredItems

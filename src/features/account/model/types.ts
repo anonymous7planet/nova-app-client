@@ -58,6 +58,19 @@ export interface Approval {
   appealStatus: 'WAITING' | 'ACCEPTED' | 'DECLINED' | null;
 }
 
+/** 내 소개팅 신청 (만 30세까지는 승인받아야 소개팅을 켤 수 있다) */
+export interface DatingApplication {
+  /** 신청한 적이 없으면 null */
+  status: 'WAITING' | 'APPROVED' | 'REJECTED' | 'CANCELLED' | null;
+  /** 신청 없이 바로 켤 수 있는지 (승인받았고, 끈 지 6개월 안) */
+  approved: boolean;
+  rejectType: Approval['rejectType'];
+  rejectedReason: string | null;
+  appliedAt: string | null;
+  reapplyAvailableOn: string | null;
+  appealStatus: Approval['appealStatus'];
+}
+
 export interface Sanction {
   sanctionId: number;
   type: 'WARNING' | 'SUSPENSION' | 'PERMANENT';

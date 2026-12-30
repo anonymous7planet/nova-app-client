@@ -305,5 +305,15 @@
       "PERSONALITY": "Personality and feelings",
       "LIFE": "The life I want"
     }
+  },
+  "dating": {
+    "needed": "Dating starts after you apply and get approved.",
+    "request": "Apply for dating",
+    "requested": "You have applied for dating.",
+    "waiting": "We are reviewing your dating application.",
+    "cancel": "Cancel application",
+    "cancelConfirm": "Cancel your dating application?",
+    "cancelled": "Your application was cancelled.",
+    "rejected": "Your dating application was declined"
   }
 }

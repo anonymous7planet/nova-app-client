@@ -9,7 +9,7 @@ import { Card } from '@/shared/ui/Card';
 import { Icon, type IconProps } from '@/shared/ui/Icon';
 import { toast } from '@/shared/ui/toast/toastStore';
 import { formatDate } from '@/shared/utils/date';
-import { useRequestApproval } from '../hooks/useAccount';
+import { useAppealApproval, useRequestApproval } from '../hooks/useAccount';
 import type { Approval } from '../model/types';
 import { AppealForm } from './AppealForm';
 
@@ -24,6 +24,7 @@ export function ApprovalStatus({ approval }: { approval: Approval }) {
   const router = useRouter();
   const format = useFormatter();
   const request = useRequestApproval();
+  const appeal = useAppealApproval();
   const { approval: status, rejectedReason, rejectedAt, appealStatus } = approval;
   const { rejectType, reapplyAvailableOn } = approval;
   const [today] = useState(() => formatDate(new Date()));
@@ -85,7 +86,7 @@ export function ApprovalStatus({ approval }: { approval: Approval }) {
             </Text>
           </Card>
         ) : (
-          <AppealForm />
+          <AppealForm send={appeal.mutateAsync} isSending={appeal.isPending} />
         ))}
       {status !== 'APPROVED' && (
         <Button variant="ghost" onPress={() => router.push('/inquiries')}>

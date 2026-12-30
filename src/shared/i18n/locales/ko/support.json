@@ -7,6 +7,8 @@
     "type": {
       "FRIEND_REQUEST_RECEIVED": "{{nickname}}님이 친구를 요청했습니다.",
       "FRIEND_ACCEPTED": "{{nickname}}님과 친구가 되었습니다.",
+      "DATING_APPROVED": "소개팅이 승인되었습니다.",
+      "DATING_REJECTED": "소개팅 신청이 반려되었습니다.",
       "SIGNUP_APPROVED": "가입이 승인되었습니다.",
       "SIGNUP_REJECTED": "가입이 반려되었습니다. 사유를 확인해 주세요.",
       "SANCTIONED": "이용 제재를 받았습니다. 내용을 확인해 주세요.",

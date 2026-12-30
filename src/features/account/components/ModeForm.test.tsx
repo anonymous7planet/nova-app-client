@@ -152,3 +152,44 @@ describe('ModeForm', () => {
     expect(isSwitchOn('친구찾기')).toBe(true);
   });
 });
+
+describe('ModeForm 소개팅 신청', () => {
+  const APPLICATION = '/api/member/v1/members/me/dating-application';
+  const application = {
+    status: null,
+    approved: false,
+    rejectType: null,
+    rejectedReason: null,
+    appliedAt: null,
+    reapplyAvailableOn: null,
+    appealStatus: null,
+  };
+  const off: Modes = { ...DATE_MODES, datingEnabled: false, requirements: [] };
+
+  it('승인 전이면 켜는 대신 신청한다', async () => {
+    reply('get', APPLICATION, application);
+    reply('put', '/api/member/v1/members/me/service-mode', null);
+    const requested = reply('post', APPLICATION, application);
+    const { user, dating, toggle } = await openForm(off);
+    await waitFor(() => expect(screen.getByLabelText('소개팅/맞선')).toBeEnabled());
+    await toggle('소개팅/맞선', true);
+    await user.press(screen.getByRole('radio', { name: '소개팅' }));
+    await user.press(await screen.findByRole('button', { name: '소개팅 신청하기' }));
+    await waitFor(() => expect(requested).toHaveLength(1));
+    expect(dating).toHaveLength(0);
+  });
+
+  it('심사 중이면 누르지 않아도 상태와 취소 버튼을 보여 준다', async () => {
+    reply('get', APPLICATION, { ...application, status: 'WAITING' });
+    await openForm(off);
+    expect(await screen.findByText('소개팅 신청을 확인하고 있어요.')).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: '신청 취소' })).toBeOnTheScreen();
+  });
+
+  it('영구 반려면 다시 신청 대신 이의 폼을 보여 준다', async () => {
+    reply('get', APPLICATION, { ...application, status: 'REJECTED', rejectType: 'PERMANENT' });
+    await openForm(off);
+    expect(await screen.findByRole('button', { name: '이의 보내기' })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: '다시 신청하기' })).toBeNull();
+  });
+});
