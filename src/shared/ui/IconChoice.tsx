@@ -38,7 +38,7 @@ export function IconChoice<T extends string>({
             accessibilityLabel={option.label}
             accessibilityState={{ checked: isSelected }}
             onPress={() => onValueChange(option.value)}
-            className="w-16 items-center gap-1 active:opacity-70"
+            className="max-w-16 flex-1 items-center gap-1 active:opacity-70"
           >
             <View
               className={cn(
