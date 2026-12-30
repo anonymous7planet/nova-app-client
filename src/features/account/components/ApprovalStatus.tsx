@@ -1,5 +1,6 @@
 /** 가입 승인 상태 안내. 승인 전에도 프로필·사진은 고칠 수 있다 */
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import { useFormatter } from '@/shared/hooks/useFormatter';
@@ -7,8 +8,10 @@ import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
 import { Icon, type IconProps } from '@/shared/ui/Icon';
 import { toast } from '@/shared/ui/toast/toastStore';
+import { formatDate } from '@/shared/utils/date';
 import { useRequestApproval } from '../hooks/useAccount';
 import type { Approval } from '../model/types';
+import { AppealForm } from './AppealForm';
 
 const ICONS: Record<Approval['approval'], IconProps['name']> = {
   WAITING: 'hourglass-outline',
@@ -21,7 +24,16 @@ export function ApprovalStatus({ approval }: { approval: Approval }) {
   const router = useRouter();
   const format = useFormatter();
   const request = useRequestApproval();
-  const { approval: status, rejectedReason, rejectedAt } = approval;
+  const { approval: status, rejectedReason, rejectedAt, appealStatus } = approval;
+  const { rejectType, reapplyAvailableOn } = approval;
+  const [today] = useState(() => formatDate(new Date()));
+  const isPermanent = rejectType === 'PERMANENT';
+  // 30일 반려는 날짜가 되어야 다시 신청할 수 있다 (`YYYY-MM-DD` 라 글자 비교로 충분하다)
+  const isTooEarly = !!reapplyAvailableOn && today < reapplyAvailableOn;
+  const messageKey =
+    status === 'REJECTED' && rejectType && rejectType !== 'RETRY'
+      ? (`approval.${rejectType}` as const)
+      : (`approval.${status}.message` as const);
 
   return (
     <View className="gap-4">
@@ -31,7 +43,7 @@ export function ApprovalStatus({ approval }: { approval: Approval }) {
           {t(`approval.${status}.title`)}
         </Text>
         <Text className="text-center text-base leading-6 text-muted-foreground">
-          {t(`approval.${status}.message`)}
+          {t(messageKey, { date: reapplyAvailableOn })}
         </Text>
       </View>
       {status === 'REJECTED' && (
@@ -44,7 +56,7 @@ export function ApprovalStatus({ approval }: { approval: Approval }) {
           )}
         </Card>
       )}
-      {status !== 'APPROVED' && (
+      {status !== 'APPROVED' && !isPermanent && (
         <>
           <Button variant="outline" onPress={() => router.push('/profile-edit')}>
             {t('approval.editProfile')}
@@ -54,14 +66,30 @@ export function ApprovalStatus({ approval }: { approval: Approval }) {
           </Button>
         </>
       )}
-      {status === 'REJECTED' && (
+      {status === 'REJECTED' && !isPermanent && (
         <Button
+          disabled={isTooEarly}
           loading={request.isPending}
           onPress={() =>
             request.mutate(undefined, { onSuccess: () => toast.success(t('approval.requested')) })
           }
         >
           {t('approval.request')}
+        </Button>
+      )}
+      {isPermanent &&
+        (appealStatus ? (
+          <Card title={t('approval.appeal.title')}>
+            <Text className="text-base leading-6 text-foreground">
+              {t(`approval.appeal.${appealStatus}`)}
+            </Text>
+          </Card>
+        ) : (
+          <AppealForm />
+        ))}
+      {status !== 'APPROVED' && (
+        <Button variant="ghost" onPress={() => router.push('/inquiries')}>
+          {t('approval.inquiry')}
         </Button>
       )}
     </View>

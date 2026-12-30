@@ -247,7 +247,20 @@
     "editProfile": "Edit profile",
     "editPhotos": "Change photos",
     "request": "Apply again",
-    "requested": "You have applied again."
+    "requested": "You have applied again.",
+    "DAYS30": "You can apply again from {{date}}. Update your profile and photos before then.",
+    "PERMANENT": "You cannot apply again. You can appeal once within 30 days of the decision.",
+    "appeal": {
+      "title": "Appeal",
+      "content": "Your appeal",
+      "hint": "You can send it only once.",
+      "submit": "Send appeal",
+      "sent": "Your appeal has been sent.",
+      "WAITING": "We are reviewing your appeal.",
+      "ACCEPTED": "Your appeal was accepted.",
+      "DECLINED": "Your appeal was not accepted."
+    },
+    "inquiry": "Contact support"
   },
   "sanction": {
     "title": "Sanctions",

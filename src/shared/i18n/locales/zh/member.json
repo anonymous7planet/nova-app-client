@@ -247,7 +247,20 @@
     "editProfile": "修改资料",
     "editPhotos": "更换照片",
     "request": "重新申请",
-    "requested": "已重新申请。"
+    "requested": "已重新申请。",
+    "DAYS30": "{{date}}起可以重新申请。请在此之前修改资料和照片。",
+    "PERMANENT": "无法重新申请。自审核结果之日起30天内可申诉一次。",
+    "appeal": {
+      "title": "申诉",
+      "content": "申诉内容",
+      "hint": "只能提交一次。",
+      "submit": "提交申诉",
+      "sent": "申诉已提交。",
+      "WAITING": "正在审核您的申诉。",
+      "ACCEPTED": "您的申诉已通过。",
+      "DECLINED": "您的申诉未通过。"
+    },
+    "inquiry": "联系客服"
   },
   "sanction": {
     "title": "处罚记录",

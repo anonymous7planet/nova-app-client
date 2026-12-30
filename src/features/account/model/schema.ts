@@ -9,6 +9,15 @@ import { rules } from '@/shared/utils/validation';
 /** 탈퇴 사유 최대 글자 수 (서버 `@Size(max = 200)`) */
 export const WITHDRAW_REASON_MAX = 200;
 
+/** 영구 반려 이의 최대 글자 수 (서버 `@Size(max = 1000)`) */
+export const APPEAL_MAX = 1000;
+
+export const appealSchema = z.object({
+  content: rules.required().max(APPEAL_MAX),
+});
+
+export type AppealFormValues = z.infer<typeof appealSchema>;
+
 export const passwordChangeSchema = z
   .object({
     currentPassword: rules.required(),

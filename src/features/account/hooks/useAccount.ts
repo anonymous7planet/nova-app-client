@@ -143,6 +143,14 @@ export function useRequestApproval() {
   });
 }
 
+export function useAppealApproval() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: accountApi.appealApproval,
+    onSettled: () => queryClient.invalidateQueries({ queryKey: accountKeys.approval }),
+  });
+}
+
 export function useSanctions() {
   return useQuery({ queryKey: accountKeys.sanctions, queryFn: accountApi.getSanctions });
 }

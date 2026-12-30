@@ -119,7 +119,14 @@ export const MY_INFO: MyInfo = {
   introductions: [{ title: '안녕하세요', content: '반갑습니다.' }],
 };
 
-export const APPROVED: Approval = { approval: 'APPROVED', rejectedReason: null, rejectedAt: null };
+export const APPROVED: Approval = {
+  approval: 'APPROVED',
+  rejectedReason: null,
+  rejectedAt: null,
+  rejectType: null,
+  reapplyAvailableOn: null,
+  appealStatus: null,
+};
 /** 소개팅을 켜 둔 회원 */
 export const DATE_MODES: Modes = {
   friendEnabled: true,
