@@ -50,6 +50,12 @@ export interface Approval {
   approval: 'WAITING' | 'REJECTED' | 'APPROVED';
   rejectedReason: string | null;
   rejectedAt: string | null;
+  /** 반려 종류. 반려됐을 때만 있다 */
+  rejectType: 'RETRY' | 'DAYS30' | 'PERMANENT' | null;
+  /** 다시 신청할 수 있는 날(`YYYY-MM-DD`). 30일 반려일 때만 있다 */
+  reapplyAvailableOn: string | null;
+  /** 영구 반려 이의 상태. 이의를 냈을 때만 있다 */
+  appealStatus: 'WAITING' | 'ACCEPTED' | 'DECLINED' | null;
 }
 
 export interface Sanction {

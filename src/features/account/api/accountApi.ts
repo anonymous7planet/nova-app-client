@@ -26,6 +26,7 @@ export const ACCOUNT_API = {
   MODES: '/api/member/v1/members/me/modes',
   PREFERENCE: '/api/member/v1/members/me/preference',
   APPROVAL: '/api/member/v1/members/me/approval',
+  APPEAL: '/api/member/v1/members/me/approval/appeal',
   SANCTIONS: '/api/member/v1/members/me/sanctions',
 } as const;
 
@@ -58,5 +59,8 @@ export const accountApi = {
   getApproval: () => http.get<Approval>(ACCOUNT_API.APPROVAL),
   /** 반려된 뒤 다시 신청 */
   requestApproval: () => http.post<Approval>(ACCOUNT_API.APPROVAL),
+  /** 영구 반려에 이의를 낸다 (한 번만) */
+  appealApproval: (content: string) =>
+    http.post<Approval, { content: string }>(ACCOUNT_API.APPEAL, { content }),
   getSanctions: () => http.get<Sanctions>(ACCOUNT_API.SANCTIONS),
 };
