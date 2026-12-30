@@ -17,4 +17,11 @@ describe('ThemeSettings', () => {
     expect(colorScheme.get()).toBe('dark');
     stop();
   });
+
+  it('아이콘 아래에 이름을 보여 준다', async () => {
+    await renderWithProviders(<ThemeSettings />);
+    for (const name of ['밝게', '어둡게', '기기 설정 따르기']) {
+      expect(screen.getByText(name)).toBeOnTheScreen();
+    }
+  });
 });

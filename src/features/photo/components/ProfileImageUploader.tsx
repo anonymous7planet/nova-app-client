@@ -154,12 +154,15 @@ export function ProfileImageUploader({ isDatingEnabled, onUploaded }: ProfileIma
           {t(`photo.error.${error}`, range)}
         </Text>
       )}
+      {files.length > 0 && (
+        <Text className="text-sm text-muted-foreground">{t('photo.replaceHint')}</Text>
+      )}
       <Button
         loading={upload.isPending}
         disabled={files.length === 0 || error !== null}
         onPress={() => void submit()}
       >
-        {t('photo.upload', { count: files.length })}
+        {files.length > 0 ? t('photo.upload', { count: files.length }) : t('photo.uploadEmpty')}
       </Button>
     </View>
   );

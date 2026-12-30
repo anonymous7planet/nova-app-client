@@ -54,6 +54,16 @@ const uploadButton = (count: number) =>
   screen.getByRole('button', { name: `사진 ${count}장 올리기` });
 
 describe('사진 올리기', () => {
+  it('고르기 전에는 장수 없이 "사진 올리기"만 보이고, 고르면 바뀐다는 안내가 나온다', async () => {
+    const user = await openApp();
+    expect(await screen.findByRole('button', { name: '사진 올리기' })).toBeDisabled();
+    expect(screen.queryByText('새로 올리면 지금 사진이 모두 바뀝니다.')).toBeNull();
+
+    await addPhotos(user, 'a.jpg');
+    expect(await screen.findByText('새로 올리면 지금 사진이 모두 바뀝니다.')).toBeOnTheScreen();
+    expect(uploadButton(1)).toBeOnTheScreen();
+  });
+
   it('소개팅/맞선 회원은 증명사진을 정해야 올릴 수 있고, 순서를 바꿔도 고른 사진을 따라간다', async () => {
     const sent = reply('put', PHOTOS, saved(1));
     const user = await openApp();

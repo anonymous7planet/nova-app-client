@@ -89,25 +89,27 @@ export default function MyPage() {
   return (
     <Screen hasTabBar>
       <View className="flex-row items-center gap-3">
-        <AuthImage
-          url={mainPhoto?.url}
-          label={tAuth('photo.main')}
-          className="h-16 w-16 rounded-full"
-        />
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('me.managePhotos')}
+          onPress={() => router.push('/photos')}
+          className="active:opacity-60"
+        >
+          <AuthImage
+            url={mainPhoto?.url}
+            label={tAuth('photo.main')}
+            className="h-16 w-16 rounded-full"
+          />
+          <View className="absolute -bottom-1 -right-1 h-7 w-7 items-center justify-center rounded-full border-2 border-background bg-primary">
+            <Icon name="camera" size={14} className="text-primary-foreground" />
+          </View>
+        </Pressable>
         <View className="flex-1">
           <Text accessibilityRole="header" className="text-2xl font-bold text-foreground">
             {info?.nickname ?? user?.name}
           </Text>
           <Text className="text-sm text-muted-foreground">{user?.email}</Text>
         </View>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t('me.managePhotos')}
-          onPress={() => router.push('/photos')}
-          className="h-12 w-12 items-center justify-center active:opacity-60"
-        >
-          <Icon name="images-outline" className="text-primary" />
-        </Pressable>
       </View>
       <View className="flex-row gap-3">
         <ProfileCard

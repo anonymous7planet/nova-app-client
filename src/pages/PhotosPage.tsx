@@ -24,7 +24,6 @@ export default function PhotosPage() {
         <Text className="text-base font-semibold text-foreground">{t('photo.current')}</Text>
         <PhotoStrip />
       </View>
-      <Text className="text-sm text-muted-foreground">{t('photo.replaceHint')}</Text>
       <ProfileImageUploader isDatingEnabled={isDatingEnabled} onUploaded={finish} />
     </Screen>
   );

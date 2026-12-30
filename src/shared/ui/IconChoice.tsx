@@ -1,5 +1,5 @@
 /**
- * 글자 없이 동그란 그림으로 여러 개 중 하나 고르기. 이름은 화면 낭독기가 읽는다
+ * 동그란 그림과 그 아래 이름으로 여러 개 중 하나 고르기
  *
  * @example
  * <IconChoice
@@ -10,7 +10,7 @@
  * />
  */
 import type { ReactNode } from 'react';
-import { Pressable, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { cn } from '@/shared/utils/cn';
 
 export interface IconChoiceProps<T extends string> {
@@ -28,7 +28,7 @@ export function IconChoice<T extends string>({
   onValueChange,
 }: IconChoiceProps<T>) {
   return (
-    <View accessibilityRole="radiogroup" accessibilityLabel={label} className="flex-row gap-3">
+    <View accessibilityRole="radiogroup" accessibilityLabel={label} className="flex-row gap-2">
       {options.map((option) => {
         const isSelected = option.value === value;
         return (
@@ -38,12 +38,24 @@ export function IconChoice<T extends string>({
             accessibilityLabel={option.label}
             accessibilityState={{ checked: isSelected }}
             onPress={() => onValueChange(option.value)}
-            className={cn(
-              'h-14 w-14 items-center justify-center rounded-full border-2 border-border bg-card active:opacity-70',
-              isSelected && 'border-primary bg-primary/10',
-            )}
+            className="w-16 items-center gap-1 active:opacity-70"
           >
-            {option.icon}
+            <View
+              className={cn(
+                'h-14 w-14 items-center justify-center rounded-full border-2 border-border bg-card',
+                isSelected && 'border-primary bg-primary/10',
+              )}
+            >
+              {option.icon}
+            </View>
+            <Text
+              className={cn(
+                'text-center text-xs text-muted-foreground',
+                isSelected && 'font-semibold text-primary',
+              )}
+            >
+              {option.label}
+            </Text>
           </Pressable>
         );
       })}
