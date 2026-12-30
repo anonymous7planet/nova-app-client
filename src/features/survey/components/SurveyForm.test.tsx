@@ -5,11 +5,11 @@ import { renderWithProviders } from '@/test/render';
 import { SurveyAnswerList } from './SurveyAnswerList';
 import { SurveyForm } from './SurveyForm';
 
-const TODAY = '/api/auth/v1/surveys/today';
+const TODAY = '/api/member/v1/surveys/today';
 const onClose = jest.fn();
 
 async function openForm() {
-  reply('get', '/api/auth/v1/members/me/modes', MATCH_MODES);
+  reply('get', '/api/member/v1/members/me/modes', MATCH_MODES);
   const { user } = await renderWithProviders(
     <SurveyForm questions={TODAY_SURVEY.questions} onClose={onClose} />,
   );
@@ -42,7 +42,7 @@ describe('SurveyForm', () => {
   });
 
   it('답하는 동안 질문이 바뀌었으면 고른 답을 지우고 닫지 않는다', async () => {
-    replyError('post', TODAY, 409, { code: 'AUTH-409-23', message: '질문이 바뀌었습니다.' });
+    replyError('post', TODAY, 409, { code: 'MEMBER-409-19', message: '질문이 바뀌었습니다.' });
     const { choose, submit } = await openForm();
     await choose('집에서 쉬기');
     await choose('각자 관리하기');
@@ -67,7 +67,7 @@ describe('SurveyAnswerList', () => {
   it('질문과 내가 고른 답만 보여 준다', async () => {
     reply(
       'get',
-      '/api/auth/v1/surveys/answers',
+      '/api/member/v1/surveys/answers',
       onePage([{ question: TODAY_SURVEY.questions[1], choiceNo: 3, surveyDate: '2026-12-24' }]),
     );
     await renderWithProviders(<SurveyAnswerList />);

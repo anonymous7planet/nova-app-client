@@ -27,9 +27,9 @@ jest.mock('@/shared/files', () => ({
   pickImages: jest.fn(),
 }));
 
-const MODES = '/api/auth/v1/members/me/modes';
-const FRIENDS = '/api/auth/v1/friends';
-const ROOMS = '/api/auth/v1/chat-rooms';
+const MODES = '/api/member/v1/members/me/modes';
+const FRIENDS = '/api/member/v1/friends';
+const ROOMS = '/api/member/v1/chat-rooms';
 
 const friendOf = (mode: MemberMode, member = JIWOO) => ({
   mode,
@@ -167,7 +167,7 @@ describe('채팅방 메뉴', () => {
   };
 
   it('친구찾기 친구를 확인한 뒤 차단하고 채팅 목록으로 간다', async () => {
-    const sent = reply('post', '/api/auth/v1/blocks', null);
+    const sent = reply('post', '/api/member/v1/blocks', null);
     const user = await openMenu(20);
     await user.press(await screen.findByRole('button', { name: '차단하기' }));
     expect(await screen.findByText(/두 모드의 친구와 대화가 모두 끝나요/)).toBeOnTheScreen();
@@ -178,7 +178,7 @@ describe('채팅방 메뉴', () => {
   });
 
   it('신고를 마치면 채팅 목록으로 간다', async () => {
-    const sent = reply('post', '/api/auth/v1/reports', null);
+    const sent = reply('post', '/api/member/v1/reports', null);
     jest.mocked(pickImages).mockResolvedValue([
       {
         uri: 'file:///a.jpg',
@@ -204,7 +204,7 @@ describe('채팅방 메뉴', () => {
 });
 
 describe('친구를 삭제한 뒤', () => {
-  const REQUESTS = '/api/auth/v1/friend-requests';
+  const REQUESTS = '/api/member/v1/friend-requests';
   const MESSAGES = `${ROOMS}/:roomId/messages`;
   const page = (sendable: boolean) => ({
     messages: [chatMessage(30, { content: '토요일 등산 어때요?' })],
@@ -290,7 +290,7 @@ describe('친구를 삭제한 뒤', () => {
   it('다시 보낸 요청도 끝났으면 서버의 이유를 보여 주고 버튼을 막는다', async () => {
     replyByMode(ROOMS, { DATING: [{ ...JIWOO_ROOM, sendable: false }] });
     replyRequests({ SENT: [{ ...requestOf('ENDED'), mode: 'DATING', member: JIWOO }] });
-    replyError('post', REQUESTS, 409, { code: 'AUTH-409-13', message: '이미 요청했습니다.' });
+    replyError('post', REQUESTS, 409, { code: 'MEMBER-409-06', message: '이미 요청했습니다.' });
     const user = await openApp(`/members/${JIWOO.userUuid}`);
     await user.press(await screen.findByRole('button', { name: '친구 요청' }));
     expect(await screen.findByText('이미 요청했습니다.')).toBeOnTheScreen();
@@ -302,7 +302,7 @@ describe('알림의 모드', () => {
   beforeEach(() => act(() => useAuthStore.getState().signOut()));
 
   const openNotification = async (mode: MemberMode | null, type: string, text: RegExp) => {
-    reply('get', '/api/auth/v1/notifications', {
+    reply('get', '/api/member/v1/notifications', {
       notifications: [notification(9, type, { mode, member: HARIN })],
       unreadCount: 1,
       nextBefore: null,
@@ -312,7 +312,7 @@ describe('알림의 모드', () => {
   };
 
   it('친구 요청 알림을 누르면 그 모드의 받은 요청이 열린다', async () => {
-    const requested = replyByMode('/api/auth/v1/friend-requests', {});
+    const requested = replyByMode('/api/member/v1/friend-requests', {});
     await openNotification('FRIEND', 'FRIEND_REQUEST_RECEIVED', /하린님/);
     await waitFor(() => expect(screen).toHavePathname('/friends'));
     expect(await modeTab(/^친구찾기/)).toBeSelected();

@@ -13,7 +13,7 @@ import { buildCommonHeaders, HEADER } from '@/shared/api/headers';
 import { tokenStore } from '@/shared/auth/tokenStore';
 import { env } from '@/shared/config/env';
 
-const SOCKET_URL = `${env.apiBaseUrl.replace(/^http/, 'ws').replace(/\/$/, '')}/api/auth/v1/chat-socket`;
+const SOCKET_URL = `${env.apiBaseUrl.replace(/^http/, 'ws').replace(/\/$/, '')}/api/member/v1/chat-socket`;
 const FIRST_RETRY_MS = 1_000;
 const MAX_RETRY_MS = 30_000;
 

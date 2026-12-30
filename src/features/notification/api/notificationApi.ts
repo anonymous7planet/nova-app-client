@@ -1,7 +1,7 @@
 import { http } from '@/shared/api/http';
 import type { NotificationPage } from '../model/types';
 
-const NOTIFICATIONS = '/api/auth/v1/notifications';
+const NOTIFICATIONS = '/api/member/v1/notifications';
 
 export const notificationApi = {
   list: (before?: number) =>

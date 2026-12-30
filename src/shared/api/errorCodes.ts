@@ -18,13 +18,13 @@ export const ErrorCode = {
   /** 기간 정지 회원 (auth). 문구에 종료일과 사유가 들어 있어 그대로 보여 준다 */
   USER_SUSPENDED_UNTIL: 'AUTH-403-06',
   /** 가입 승인 전(대기·반려)이라 쓸 수 없음 → 승인 상태 화면으로 */
-  APPROVAL_REQUIRED: 'AUTH-403-08',
+  APPROVAL_REQUIRED: 'MEMBER-403-02',
   /** 계정만 만들고 프로필을 저장하지 않아 쓸 수 없음 → 프로필 입력 화면으로 */
-  PROFILE_REQUIRED: 'AUTH-403-11',
+  PROFILE_REQUIRED: 'MEMBER-403-04',
   /** 로그인 실패 (이메일 또는 비밀번호가 틀림). 가입 여부는 알려 주지 않는다 */
   LOGIN_FAILED: 'AUTH-400-03',
   /** 설문에 답하는 동안 질문이 바뀜 → 다시 조회해 새로 답하게 한다 */
-  SURVEY_CHANGED: 'AUTH-409-23',
+  SURVEY_CHANGED: 'MEMBER-409-19',
   /** 탈퇴한 회원 (비밀번호가 맞을 때만 알려 준다) */
   USER_WITHDRAWN: 'AUTH-410-01',
   /** 로그인 시도 횟수 초과로 계정 잠김 → 비밀번호 재설정 안내 */

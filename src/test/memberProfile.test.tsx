@@ -9,7 +9,7 @@ import { reply } from './msw/reply';
 import { DATE_MODES, JIWOO, JIWOO_PROFILE } from './msw/samples';
 import { renderApp } from './renderApp';
 
-const MODES = '/api/auth/v1/members/me/modes';
+const MODES = '/api/member/v1/members/me/modes';
 
 async function openApp(url: string) {
   useAuthStore.setState({
@@ -21,7 +21,7 @@ async function openApp(url: string) {
   return userEvent.setup();
 }
 async function openProfile(change: Partial<MemberProfile> = {}) {
-  reply('get', '/api/auth/v1/recommendations/:userUuid', { ...JIWOO_PROFILE, ...change });
+  reply('get', '/api/member/v1/recommendations/:userUuid', { ...JIWOO_PROFILE, ...change });
   await openApp(`/members/${JIWOO.userUuid}`);
   await screen.findByText('저는 이런 사람이에요');
 }

@@ -3,7 +3,7 @@ import { reply, replyError } from '@/test/msw/reply';
 import { renderWithProviders } from '@/test/render';
 import { InquiryForm } from './InquiryForm';
 
-const INQUIRIES = '/api/auth/v1/inquiries';
+const INQUIRIES = '/api/member/v1/inquiries';
 
 async function openForm() {
   const onSent = jest.fn();
@@ -43,7 +43,7 @@ describe('InquiryForm', () => {
 
   it('하루 한도를 넘으면 서버 문구를 보여 주고 화면에 남는다', async () => {
     replyError('post', INQUIRIES, 429, {
-      code: 'AUTH-429-02',
+      code: 'MEMBER-429-01',
       message: '문의는 하루에 5개까지 보낼 수 있습니다.',
     });
     const { onSent, submit, fill } = await openForm();

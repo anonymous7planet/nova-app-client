@@ -18,7 +18,7 @@ const PHOTO = {
   file: new File(['abc'], 'me.jpg', { type: 'image/jpeg' }),
 };
 const SIGNUP = '/api/auth/v1/signup';
-const PROFILE = '/api/auth/v1/members/me/profile';
+const PROFILE = '/api/member/v1/members/me/profile';
 const SIGNED_UP = { email: 'new@nova.com', name: '홍길동', gender: 'M', tokenInfo: tokenInfo() };
 
 async function openForm() {
@@ -122,13 +122,13 @@ describe('SignupForm', () => {
 
   it('프로필만 저장하지 못하면 입력한 값과 오류를 넘긴다', async () => {
     const sent = reply('post', SIGNUP, SIGNED_UP);
-    replyError('post', PROFILE, 409, { code: 'AUTH-409-03', message: '이미 사용 중인 닉네임' });
+    replyError('post', PROFILE, 409, { code: 'MEMBER-409-01', message: '이미 사용 중인 닉네임' });
     const form = await openForm();
     await fillAll(form);
     await waitFor(() =>
       expect(form.onSignedUp).toHaveBeenCalledWith(SIGNED_UP, {
         values: expect.objectContaining({ nickname: '길동이' }),
-        error: expect.objectContaining({ code: 'AUTH-409-03' }),
+        error: expect.objectContaining({ code: 'MEMBER-409-01' }),
       }),
     );
     expect(sent).toHaveLength(1);
@@ -136,7 +136,7 @@ describe('SignupForm', () => {
 
   it('이미 저장된 프로필이라고 하면 가입을 마친다', async () => {
     reply('post', SIGNUP, SIGNED_UP);
-    replyError('post', PROFILE, 409, { code: 'AUTH-409-26' });
+    replyError('post', PROFILE, 409, { code: 'MEMBER-409-18' });
     const form = await openForm();
     await fillAll(form);
     await waitFor(() => expect(form.onSignedUp).toHaveBeenCalledWith(SIGNED_UP));

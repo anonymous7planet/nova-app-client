@@ -6,7 +6,7 @@ import { useModes } from '../hooks/useAccount';
 import type { Modes, ServiceMode } from '../model/types';
 import { ModeForm } from './ModeForm';
 
-const MODES = '/api/auth/v1/members/me/modes';
+const MODES = '/api/member/v1/members/me/modes';
 
 const onOpen = jest.fn();
 
@@ -86,7 +86,7 @@ describe('ModeForm', () => {
   it('서버가 거절하면 이유를 보여 준다', async () => {
     const { user, toggle } = await openForm(NEW_MEMBER_MODES);
     replyError('put', `${MODES}/DATING`, 400, {
-      code: 'AUTH-400-20',
+      code: 'MEMBER-400-18',
       message: '나이에 맞지 않는 서비스입니다.',
     });
     await toggle('소개팅/맞선', true);
@@ -129,7 +129,7 @@ describe('ModeForm', () => {
     const { user, toggle } = await openForm(NEW_MEMBER_MODES);
     await toggle('소개팅/맞선', true);
     replyError('put', `${MODES}/DATING`, 400, {
-      code: 'AUTH-400-25',
+      code: 'MEMBER-400-14',
       message: '항목이 모자랍니다.',
     });
     reply('get', MODES, { ...NEW_MEMBER_MODES, requirements: missing('DATE', 'HOBBY') });
@@ -141,7 +141,7 @@ describe('ModeForm', () => {
   it('다른 기기에서 먼저 꺼서 거절되면 이유를 알리고 켜진 상태로 돌아온다', async () => {
     const { user, toggle } = await openForm(DATE_MODES);
     replyError('put', `${MODES}/FRIEND`, 400, {
-      code: 'AUTH-400-26',
+      code: 'MEMBER-400-15',
       message: '하나는 켜 두어야 합니다.',
     });
     reply('get', MODES, NEW_MEMBER_MODES);

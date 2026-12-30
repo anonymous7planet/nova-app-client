@@ -8,7 +8,7 @@ import { reply, replyError } from './msw/reply';
 import { DATE_MODES, EMPTY_PREFERENCE, MY_INFO, NEW_MEMBER_MODES } from './msw/samples';
 import { renderApp } from './renderApp';
 
-const ME = '/api/auth/v1/members/me';
+const ME = '/api/member/v1/members/me';
 
 async function openApp(url: string) {
   useAuthStore.setState({
@@ -92,7 +92,7 @@ describe('프로필 묶음', () => {
 
   it('서버가 거절하면 문구를 보여 주고 화면에 남는다', async () => {
     replyError('patch', `${ME}/profile`, 400, {
-      code: 'AUTH-400-27',
+      code: 'MEMBER-400-16',
       message: '필수 항목은 비울 수 없습니다.',
     });
     const user = await openApp('/profile-edit/hobby');

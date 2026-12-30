@@ -15,8 +15,8 @@ jest.mock('expo-router', () => ({
   useIsFocused: jest.fn(() => true),
 }));
 
-const MESSAGES = '/api/auth/v1/chat-rooms/:roomId/messages';
-const READ = '/api/auth/v1/chat-rooms/:roomId/read';
+const MESSAGES = '/api/member/v1/chat-rooms/:roomId/messages';
+const READ = '/api/member/v1/chat-rooms/:roomId/read';
 const page = {
   messages: [] as ChatMessage[],
   hasMore: false,
@@ -106,7 +106,7 @@ describe('ChatRoomView', () => {
   });
 
   it('친구가 끊긴 뒤 보내면 입력칸 대신 안내를 보여 준다', async () => {
-    replyError('post', MESSAGES, 409, { code: 'AUTH-409-17', message: '보낼 수 없습니다.' });
+    replyError('post', MESSAGES, 409, { code: 'MEMBER-409-10', message: '보낼 수 없습니다.' });
     const { user } = await openRoom();
     await user.type(await screen.findByLabelText('대화 입력'), '안녕');
     await user.press(screen.getByRole('button', { name: '보내기' }));
@@ -115,7 +115,7 @@ describe('ChatRoomView', () => {
   });
 
   it('사라진 채팅방이면 목록으로 돌아가게 한다', async () => {
-    replyError('get', MESSAGES, 404, { code: 'AUTH-404-07' });
+    replyError('get', MESSAGES, 404, { code: 'MEMBER-404-07' });
     const { user } = await openRoom();
     await user.press(await screen.findByRole('button', { name: '채팅 목록으로' }));
     expect(onLeave).toHaveBeenCalled();

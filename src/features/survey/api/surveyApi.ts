@@ -2,7 +2,7 @@ import { http } from '@/shared/api/http';
 import type { NovaPagingResponse } from '@/shared/api/types';
 import type { MySurveyAnswer, SurveyAnswerRequest, TodaySurvey } from '../model/types';
 
-const SURVEYS = '/api/auth/v1/surveys';
+const SURVEYS = '/api/member/v1/surveys';
 const PAGE_SIZE = 20;
 
 export const surveyApi = {

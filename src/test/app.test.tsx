@@ -76,15 +76,15 @@ describe('로그인 상태와 화면', () => {
 
 describe('가입 승인', () => {
   it('승인 전이면 소개 대신 승인 상태를 보여 주고, 친구·채팅 API 를 부르지 않는다', async () => {
-    reply('get', '/api/auth/v1/members/me/approval', {
+    reply('get', '/api/member/v1/members/me/approval', {
       approval: 'REJECTED',
       rejectedReason: '사진이 흐립니다.',
       rejectedAt: '2026-12-24 10:00:00',
     });
     const calls = [
-      reply('get', '/api/auth/v1/recommendations', []),
-      reply('get', '/api/auth/v1/friend-requests', []),
-      reply('get', '/api/auth/v1/chat-rooms', []),
+      reply('get', '/api/member/v1/recommendations', []),
+      reply('get', '/api/member/v1/friend-requests', []),
+      reply('get', '/api/member/v1/chat-rooms', []),
     ];
     await openApp(true);
     expect(await screen.findByText('사진이 흐립니다.')).toBeOnTheScreen();
@@ -95,7 +95,7 @@ describe('가입 승인', () => {
 
 describe('새 제재 안내', () => {
   it('처음 본 제재만 한 번 알려 준다', async () => {
-    reply('get', '/api/auth/v1/members/me/sanctions', {
+    reply('get', '/api/member/v1/members/me/sanctions', {
       currentPoints: 1,
       sanctions: [
         {
@@ -117,7 +117,10 @@ describe('새 제재 안내', () => {
 
 describe('소개와 친구', () => {
   it('소개 카드에서 프로필을 열고 친구를 요청한다', async () => {
-    const sent = reply('post', '/api/auth/v1/friend-requests', { requestId: 1, status: 'PENDING' });
+    const sent = reply('post', '/api/member/v1/friend-requests', {
+      requestId: 1,
+      status: 'PENDING',
+    });
     const press = await openApp(true);
     await press.press(await screen.findByRole('button', { name: '지우, 29세 프로필 보기' }));
     expect(await screen.findByText('주말이면 새로운 카페를 찾아다녀요.')).toBeOnTheScreen();
@@ -127,7 +130,7 @@ describe('소개와 친구', () => {
   });
 
   it('차단은 확인한 뒤 보내고 홈으로 돌아간다', async () => {
-    const sent = reply('post', '/api/auth/v1/blocks', null);
+    const sent = reply('post', '/api/member/v1/blocks', null);
     const press = await openApp(true, `/members/${JIWOO.userUuid}`);
     await press.press(await screen.findByRole('button', { name: '차단하기' }));
     await screen.findByText('지우님을 차단할까요?');
@@ -137,8 +140,8 @@ describe('소개와 친구', () => {
   });
 
   it('받은 요청 탭에서 수락한다', async () => {
-    reply('get', '/api/auth/v1/friend-requests', [receivedRequest]);
-    const accepted = reply('post', '/api/auth/v1/friend-requests/31/accept', null);
+    reply('get', '/api/member/v1/friend-requests', [receivedRequest]);
+    const accepted = reply('post', '/api/member/v1/friend-requests/31/accept', null);
     const press = await openApp(true, '/friends?tab=received');
     await press.press(await screen.findByRole('button', { name: '수락' }));
     expect(await screen.findByText(/친구가 되었습니다/)).toBeOnTheScreen();
@@ -147,10 +150,10 @@ describe('소개와 친구', () => {
 });
 
 describe('맞선 설문', () => {
-  const TODAY = '/api/auth/v1/surveys/today';
+  const TODAY = '/api/member/v1/surveys/today';
 
   it('맞선 회원에게 한 번 열어 주고, 닫으면 홈 카드로 다시 연다', async () => {
-    reply('get', '/api/auth/v1/members/me/modes', MATCH_MODES);
+    reply('get', '/api/member/v1/members/me/modes', MATCH_MODES);
     reply('get', TODAY, TODAY_SURVEY);
     const press = await openApp(true);
     await press.press(await screen.findByRole('button', { name: '나중에 하기' }));
@@ -167,7 +170,7 @@ describe('맞선 설문', () => {
   });
 
   it('맞선을 꺼 두었으면 설문을 부르지 않는다', async () => {
-    reply('get', '/api/auth/v1/members/me/modes', { ...MATCH_MODES, datingEnabled: false });
+    reply('get', '/api/member/v1/members/me/modes', { ...MATCH_MODES, datingEnabled: false });
     const calls = reply('get', TODAY, TODAY_SURVEY);
     await openApp(true);
     await screen.findByRole('button', { name: '소개팅/맞선 켜기' });
@@ -175,20 +178,20 @@ describe('맞선 설문', () => {
   });
 
   it('내 답변 화면을 연다', async () => {
-    reply('get', '/api/auth/v1/surveys/answers', onePage([]));
+    reply('get', '/api/member/v1/surveys/answers', onePage([]));
     await openApp(true, '/survey-answers');
     expect(await screen.findByText('아직 답한 질문이 없습니다.')).toBeOnTheScreen();
   });
 });
 
 describe('내 모드', () => {
-  const MODES = '/api/auth/v1/members/me/modes';
+  const MODES = '/api/member/v1/members/me/modes';
 
   it('새 회원은 홈의 안내로 소개팅을 켜면 바로 소개를 받는다', async () => {
     let modes = NEW_MEMBER_MODES;
     server.use(
       http.get(API(MODES), () => HttpResponse.json(ok(modes))),
-      http.get(API('/api/auth/v1/recommendations'), () =>
+      http.get(API('/api/member/v1/recommendations'), () =>
         HttpResponse.json(ok(modes.datingEnabled ? [JIWOO] : [])),
       ),
       http.put(API(`${MODES}/DATING`), () => {
@@ -221,7 +224,7 @@ describe('내 모드', () => {
         ),
       ),
     );
-    reply('get', '/api/auth/v1/recommendations', []);
+    reply('get', '/api/member/v1/recommendations', []);
     const press = await openApp(true);
     await press.press(await screen.findByRole('button', { name: '모자란 항목 채우기' }));
     await press.press(await screen.findByRole('button', { name: /^내 이상형, 한 번 저장/ }));
@@ -257,7 +260,7 @@ describe('내 모드', () => {
 });
 
 describe('내 정보', () => {
-  const PREFERENCE = '/api/auth/v1/members/me/preference';
+  const PREFERENCE = '/api/member/v1/members/me/preference';
 
   it('정한 조건 수를 보여 주고, 내 프로필·이상형·사진 관리로 간다', async () => {
     reply('get', PREFERENCE, COMPLETE_PREFERENCE);
@@ -278,7 +281,7 @@ describe('내 정보', () => {
   });
 
   it('친구찾기만 쓰는 회원에게는 이상형을 보여 주지 않는다', async () => {
-    reply('get', '/api/auth/v1/members/me/modes', NEW_MEMBER_MODES);
+    reply('get', '/api/member/v1/members/me/modes', NEW_MEMBER_MODES);
     await openApp(true, '/me');
     await screen.findByText('친구찾기');
     expect(screen.getByRole('button', { name: '내 프로필' })).toBeOnTheScreen();
@@ -294,7 +297,7 @@ describe('소개 새로 받기', () => {
       nickname: `회원${i}`,
       similarCategories: i === 0 ? ['MONEY', 'NEW_CATEGORY'] : [],
     }));
-    reply('get', '/api/auth/v1/recommendations', members);
+    reply('get', '/api/member/v1/recommendations', members);
     await openApp(true);
     expect(await screen.findAllByRole('button', { name: /프로필 보기/ })).toHaveLength(5);
     expect(screen.getAllByText('생각이 비슷해요')).toHaveLength(1);
@@ -302,7 +305,7 @@ describe('소개 새로 받기', () => {
   });
 
   it('홈으로 돌아오면 다시 받는다', async () => {
-    const calls = reply('get', '/api/auth/v1/recommendations', [JIWOO]);
+    const calls = reply('get', '/api/member/v1/recommendations', [JIWOO]);
     const press = await openApp(true);
     await press.press(await screen.findByRole('button', { name: '지우, 29세 프로필 보기' }));
     await screen.findByText('주말이면 새로운 카페를 찾아다녀요.');
@@ -313,7 +316,7 @@ describe('소개 새로 받기', () => {
 });
 
 describe('채팅 신호', () => {
-  const ROOMS = '/api/auth/v1/chat-rooms';
+  const ROOMS = '/api/member/v1/chat-rooms';
 
   const openSocket = async () => {
     await waitFor(() => expect(FakeWebSocket.instances).toHaveLength(1));
@@ -378,7 +381,7 @@ describe('채팅 신호', () => {
   });
 
   it('가입 승인 전이면 연결하지 않는다', async () => {
-    reply('get', '/api/auth/v1/members/me/approval', {
+    reply('get', '/api/member/v1/members/me/approval', {
       approval: 'WAITING',
       rejectedReason: null,
       rejectedAt: null,

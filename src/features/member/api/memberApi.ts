@@ -1,4 +1,4 @@
-/** 소개·친구·차단·신고 API. 볼 수 없는 회원이면 404 `AUTH-404-01` */
+/** 소개·친구·차단·신고 API. 볼 수 없는 회원이면 404 `MEMBER-404-01` */
 import type { MemberMode } from '@/shared/api/codes';
 import { http } from '@/shared/api/http';
 import { appendFile } from '@/shared/files';
@@ -13,14 +13,14 @@ import type {
   MemberProfile,
 } from '../model/types';
 
-const BASE = '/api/auth/v1';
+const BASE = '/api/member/v1';
 const FRIEND_REQUESTS = `${BASE}/friend-requests`;
 /** 증거 파일은 최대 50MB 라 기본 제한 시간을 넘을 수 있다 */
 const UPLOAD_TIMEOUT_MS = 180_000;
 
 export const REQUEST_ERROR = {
   /** 이미 요청했거나 차단·신고로 끝난 사이라 보낼 수 없음 */
-  ALREADY_SENT: 'AUTH-409-13',
+  ALREADY_SENT: 'MEMBER-409-06',
 } as const;
 
 export const memberApi = {

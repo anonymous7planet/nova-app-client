@@ -32,7 +32,7 @@ async function openForm(...files: ReturnType<typeof picked>[]) {
 
 describe('ReportForm', () => {
   it('사유와 증거가 없으면 보내지 않고, 기타는 내용도 받는다', async () => {
-    const sent = reply('post', '/api/auth/v1/reports', null);
+    const sent = reply('post', '/api/member/v1/reports', null);
     const { user, choose } = await openForm();
     await user.press(submitButton());
     expect(await screen.findByText('항목을 선택해 주세요.')).toBeOnTheScreen();
@@ -43,7 +43,7 @@ describe('ReportForm', () => {
   });
 
   it('확인 창에서 승인해야 증거와 함께 보낸다', async () => {
-    const sent = reply('post', '/api/auth/v1/reports', null);
+    const sent = reply('post', '/api/member/v1/reports', null);
     const { user, onDone, choose, attach } = await openForm(picked('a.jpg'), picked('b.jpg'));
     await choose('협박');
     await attach();
@@ -68,8 +68,8 @@ describe('ReportForm', () => {
   });
 
   it('서버가 거절하면 문구를 보여 주고 화면에 남는다', async () => {
-    replyError('post', '/api/auth/v1/reports', 409, {
-      code: 'AUTH-409-09',
+    replyError('post', '/api/member/v1/reports', 409, {
+      code: 'MEMBER-409-02',
       message: '이미 신고한 회원입니다.',
     });
     const { user, onDone, choose, attach } = await openForm(picked('a.jpg'));

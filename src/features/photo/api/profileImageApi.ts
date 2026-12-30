@@ -9,7 +9,7 @@ export interface ProfileImageUpload {
   idPhotoOrder: number | null;
 }
 
-const MINE = '/api/auth/v1/members/me/profile-images';
+const MINE = '/api/member/v1/members/me/profile-images';
 /** 사진 다섯 장은 느린 연결에서 기본 제한 시간을 넘을 수 있다 */
 const UPLOAD_TIMEOUT_MS = 120_000;
 

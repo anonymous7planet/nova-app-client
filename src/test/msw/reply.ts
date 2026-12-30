@@ -15,7 +15,7 @@ interface ReceivedRequest {
  * 이 테스트에서만 쓰는 성공 응답. 받은 요청을 차례로 모아 돌려준다.
  *
  * @example
- * const sent = reply('post', '/api/auth/v1/blocks', null);
+ * const sent = reply('post', '/api/member/v1/blocks', null);
  * expect(sent[0]?.body).toEqual({ userUuid: 'uuid' });
  */
 export function reply(method: Method, path: string, data: unknown): ReceivedRequest[] {
