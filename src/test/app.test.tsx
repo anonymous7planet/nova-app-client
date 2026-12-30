@@ -12,8 +12,8 @@ import { API } from './msw/handlers';
 import { reply, replyError } from './msw/reply';
 import {
   chatMessage,
+  COMPLETE_PREFERENCE,
   DATE_MODES,
-  EMPTY_PREFERENCE,
   HARIN,
   JIWOO,
   MATCH_MODES,
@@ -260,9 +260,9 @@ describe('내 정보', () => {
   const PREFERENCE = '/api/auth/v1/members/me/preference';
 
   it('정한 조건 수를 보여 주고, 내 프로필·이상형·사진 관리로 간다', async () => {
-    reply('get', PREFERENCE, { ...EMPTY_PREFERENCE, minAge: 26, maxAge: 34, smoker: 'N' });
+    reply('get', PREFERENCE, COMPLETE_PREFERENCE);
     const press = await openApp(true, '/me');
-    await press.press(await screen.findByRole('button', { name: '내 이상형, 조건 2개' }));
+    await press.press(await screen.findByRole('button', { name: '내 이상형, 조건 12개' }));
     await waitFor(() => expect(screen).toHavePathname('/preference'));
     await act(() => router.dismissTo('/me'));
     await press.press(await screen.findByRole('button', { name: '내 프로필' }));
@@ -394,7 +394,7 @@ describe('메뉴 화면', () => {
     ['/me', '길동이'],
     ['/chats', '내일 카페 어때요?'],
     ['/chats/7', '대화 12'],
-    ['/preference', '모두 상관없음으로'],
+    ['/preference', '나이·키·지역'],
     ['/modes', '소개팅/맞선'],
     ['/approval', '가입이 승인되었어요'],
     ['/sanctions', '받은 제재가 없습니다.'],

@@ -113,13 +113,10 @@
     }
   },
   "preference": {
-    "notice": "The more details you set, the sooner you can meet someone close to your ideal. Leave a field blank for no preference.",
+    "notice": "The more details you set, the sooner you can meet someone close to your ideal.",
     "applyNotice": "Today's introductions stay the same. Changes apply from the next ones.",
-    "any": "No preference",
     "saved": "Preferences saved.",
     "error": {
-      "age": "Enter a number from 19 to 99.",
-      "height": "Enter a number from 50 to 250.",
       "order": "Must not be less than the minimum."
     },
     "field": {
@@ -160,12 +157,7 @@
       "age": "Age {{range}}",
       "height": "{{range}}cm"
     },
-    "clear": "Set all to No preference",
-    "clearConfirm": {
-      "title": "Clear all conditions?",
-      "message": "All of your preferences will be set to No preference."
-    },
-    "required": "You haven't saved your preferences yet. Save at least one section, or tap 'Set all to No preference' if you have no conditions."
+    "required": "You haven't finished setting your ideal type. Please save every group."
   },
   "mode": {
     "title": "My modes",

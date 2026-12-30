@@ -1,14 +1,31 @@
 /**
  * 이상형 폼 ↔ 서버 값
  *
- * 묶음별로 저장한다. 보낸 묶음 안에서 뺀 조건은 지워지므로, 비운 칸도 `null`·빈 목록으로 보낸다.
+ * 묶음별로 저장한다. 화면에 보이는 조건은 모두 골라야 저장할 수 있다("상관없음" 은 없다).
+ * 화면에 안 보이는 조건은 저장해 둔 값을 그대로 함께 보낸다.
  */
 import { z } from 'zod';
 import type { YesNo } from '@/shared/api/codes';
 import type { Preference, ServiceMode } from './types';
 
-export const AGE_RANGE = { min: 19, max: 99 } as const;
-export const HEIGHT_RANGE = { min: 50, max: 250 } as const;
+/** 고를 수 있는 나이. 서비스를 모르면 둘을 합친 범위 */
+export const AGE_RANGES = {
+  DATE: { min: 19, max: 30 },
+  MATCH: { min: 24, max: 49 },
+  UNKNOWN: { min: 19, max: 49 },
+} as const;
+export const ageRangeOf = (service: ServiceMode | null) => AGE_RANGES[service ?? 'UNKNOWN'];
+export const HEIGHT_RANGE = { min: 140, max: 200, step: 5 } as const;
+
+/** 고를 수 있는 숫자 목록 */
+export function numberOptions({ min, max, step = 1 }: NumberRange): number[] {
+  return Array.from({ length: Math.floor((max - min) / step) + 1 }, (_, i) => min + i * step);
+}
+interface NumberRange {
+  min: number;
+  max: number;
+  step?: number;
+}
 /** 고를 수 있는 시/도 수 */
 export const PREFERENCE_CITY_MAX = 3;
 
@@ -64,75 +81,99 @@ export function preferenceGroupsOf(service: ServiceMode | null): PreferenceGroup
   return PREFERENCE_GROUPS.filter((group) => preferenceFieldsOf(group, service).length > 0);
 }
 
-const optionalNumber = ({ min, max }: { min: number; max: number }) =>
-  z
-    .string()
-    .trim()
-    .refine(
-      (value) => {
-        if (value === '') return true;
-        return /^\d+$/.test(value) && Number(value) >= min && Number(value) <= max;
-      },
-      `member:preference.error.${min === AGE_RANGE.min ? 'age' : 'height'}`,
-    );
+/** 하나만 고르는 조건. 서버 값은 목록이지만 화면에서는 값 하나로 다룬다 */
+const SINGLE_CODES = ['jobCategories', 'educationLevels'] as const;
+type SingleCodeName = (typeof SINGLE_CODES)[number];
+const isSingle = (name: string): name is SingleCodeName =>
+  (SINGLE_CODES as readonly string[]).includes(name);
 
-const codeList = z.array(z.string());
+/** 폼 값. 고르지 않은 칸은 '' 또는 빈 목록 */
+export type PreferenceFormValues = Record<
+  'minAge' | 'maxAge' | 'minHeight' | 'maxHeight' | 'smoker' | 'drinker' | 'hasChildren',
+  string
+> &
+  Record<SingleCodeName, string> &
+  Record<Exclude<CodeListName, SingleCodeName> | 'cities', string[]>;
 
-const isOrdered = (min: string, max: string) => min === '' || max === '' || +min <= +max;
+const isReversed = (min: string, max: string) => min !== '' && max !== '' && +min > +max;
 
-export const preferenceSchema = z
-  .object({
-    minAge: optionalNumber(AGE_RANGE),
-    maxAge: optionalNumber(AGE_RANGE),
-    minHeight: optionalNumber(HEIGHT_RANGE),
-    maxHeight: optionalNumber(HEIGHT_RANGE),
-    cities: codeList.max(PREFERENCE_CITY_MAX),
-    ...(Object.fromEntries(PREFERENCE_CODE_NAMES.map((name) => [name, codeList])) as Record<
-      CodeListName,
-      typeof codeList
-    >),
-    /** '' 이면 상관없음 */
-    smoker: z.string(),
-    drinker: z.string(),
-    hasChildren: z.string(),
-  })
-  .refine((v) => isOrdered(v.minAge, v.maxAge), {
-    path: ['maxAge'],
-    message: 'member:preference.error.order',
-  })
-  .refine((v) => isOrdered(v.minHeight, v.maxHeight), {
-    path: ['maxHeight'],
-    message: 'member:preference.error.order',
+/** 이 묶음에서 화면에 보이는 칸을 모두 골랐는지 검사한다 */
+export function preferenceSchema(group: PreferenceGroup, service: ServiceMode | null) {
+  return z.custom<PreferenceFormValues>().superRefine((values, context) => {
+    const fail = (name: string, message: string) =>
+      context.addIssue({ code: 'custom', path: [name], message });
+    for (const name of preferenceFieldsOf(group, service)) {
+      if (values[name as keyof PreferenceFormValues].length === 0) fail(name, 'validation.select');
+    }
+    if (group === 'basic') {
+      if (isReversed(values.minAge, values.maxAge)) {
+        fail('maxAge', 'member:preference.error.order');
+      }
+      if (isReversed(values.minHeight, values.maxHeight)) {
+        fail('maxHeight', 'member:preference.error.order');
+      }
+      if (values.cities.length > PREFERENCE_CITY_MAX) fail('cities', 'validation.select');
+    }
   });
-export type PreferenceFormValues = z.infer<typeof preferenceSchema>;
+}
 
-const toText = (value: number | null | undefined) => (value == null ? '' : String(value));
-const toNumber = (value: string) => (value.trim() === '' ? null : Number(value));
+/** 고를 수 없는 값(범위 밖, 5cm 단위가 아님)은 고르지 않은 것으로 본다 */
+const toChoice = (value: number | null | undefined, range: NumberRange) =>
+  value != null && numberOptions(range).includes(value) ? String(value) : '';
+const toNumber = (value: string) => (value === '' ? null : Number(value));
 const toYesNoOrNull = (value: string) => (value === '' ? null : (value as YesNo));
 
 /** 서버는 정하지 않은 항목을 보내지 않을 수도 있어 `Partial` 로 받는다 */
-export function toPreferenceForm(preference: Partial<Preference>): PreferenceFormValues {
+export function toPreferenceForm(
+  preference: Partial<Preference>,
+  service: ServiceMode | null = null,
+): PreferenceFormValues {
   const lists = Object.fromEntries(
-    PREFERENCE_CODE_NAMES.map((name) => [name, preference[name] ?? []]),
-  ) as Record<CodeListName, string[]>;
+    PREFERENCE_CODE_NAMES.map((name) => {
+      const codes = preference[name] ?? [];
+      // 여러 개를 골라 두었던 칸은 하나를 다시 고르게 비워 둔다
+      return [name, isSingle(name) ? (codes.length === 1 ? codes[0] : '') : codes];
+    }),
+  ) as Pick<PreferenceFormValues, CodeListName>;
+  const age = ageRangeOf(service);
   return {
     ...lists,
     cities: preference.cities ?? [],
-    minAge: toText(preference.minAge),
-    maxAge: toText(preference.maxAge),
-    minHeight: toText(preference.minHeight),
-    maxHeight: toText(preference.maxHeight),
+    minAge: toChoice(preference.minAge, age),
+    maxAge: toChoice(preference.maxAge, age),
+    minHeight: toChoice(preference.minHeight, HEIGHT_RANGE),
+    maxHeight: toChoice(preference.maxHeight, HEIGHT_RANGE),
     smoker: preference.smoker ?? '',
     drinker: preference.drinker ?? '',
     hasChildren: preference.hasChildren ?? '',
   };
 }
 
-/** 정해 둔 조건 중 이 서비스에 보여 주는 것의 수. 나이와 키는 최소·최대를 묶어 하나로 센다 */
+/** 묶음의 보이는 칸이 모두 정해졌는지. "상관없음"·빈 값·범위 밖 값이 있으면 다시 골라야 한다 */
+export function isGroupSet(
+  group: PreferenceGroup,
+  preference: Partial<Preference>,
+  service: ServiceMode | null,
+): boolean {
+  const values = toPreferenceForm(preference, service);
+  return preferenceFieldsOf(group, service).every((name) => {
+    // 여러 개를 골라 둔 직업군·학력은 저장된 값이 있으므로 정한 것으로 본다
+    if (isSingle(name)) return (preference[name]?.length ?? 0) > 0;
+    return values[name as keyof PreferenceFormValues].length > 0;
+  });
+}
+
+/**
+ * 정해 둔 조건 중 이 서비스에 보여 주는 것의 수. 나이와 키는 최소·최대를 묶어 하나로 센다.
+ * 정하지 않은 묶음이 하나라도 있으면 0 (이상형을 아직 정하지 않음)
+ */
 export function countPreference(
   preference: Partial<Preference>,
   service: ServiceMode | null = null,
 ): number {
+  if (!preferenceGroupsOf(service).every((group) => isGroupSet(group, preference, service))) {
+    return 0;
+  }
   const visible = preferenceGroupsOf(service)
     .flatMap((group) => preferenceFieldsOf(group, service))
     .map((name) => [name, preference[name]]);
@@ -146,8 +187,12 @@ export function countPreference(
 }
 
 export function toPreference(values: PreferenceFormValues): Preference {
+  const singles = Object.fromEntries(
+    SINGLE_CODES.map((name) => [name, values[name] === '' ? [] : [values[name]]]),
+  ) as Record<SingleCodeName, string[]>;
   return {
     ...values,
+    ...singles,
     minAge: toNumber(values.minAge),
     maxAge: toNumber(values.maxAge),
     minHeight: toNumber(values.minHeight),
@@ -158,9 +203,21 @@ export function toPreference(values: PreferenceFormValues): Preference {
   };
 }
 
-/** 이 묶음만 담은 요청 */
-export function toPreferencePatch(group: PreferenceGroup, values: PreferenceFormValues) {
+/**
+ * 이 묶음만 담은 요청. 화면에 안 보이는 조건은 `saved` 값을 그대로 보낸다
+ * (폼으로 바꾸면서 값이 달라지지 않게).
+ */
+export function toPreferencePatch(
+  group: PreferenceGroup,
+  values: PreferenceFormValues,
+  saved: Partial<Preference>,
+  service: ServiceMode | null,
+) {
   const preference = toPreference(values);
-  const entries = PREFERENCE_GROUP_FIELDS[group].map((name) => [name, preference[name]]);
+  const visible = preferenceFieldsOf(group, service);
+  const entries = PREFERENCE_GROUP_FIELDS[group].map((name) => [
+    name,
+    visible.includes(name) ? preference[name] : (saved[name] ?? preference[name]),
+  ]);
   return { [group]: Object.fromEntries(entries) as Partial<Preference> };
 }

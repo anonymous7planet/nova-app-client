@@ -6,6 +6,7 @@
  * @example <FormChoiceField name="gender" label="성별" kind="chips" options={options} required />
  */
 import { useController } from 'react-hook-form';
+import { CheckboxGroup } from '../CheckboxGroup';
 import { ChipGroup, type ChipOption } from '../ChipGroup';
 import { FormField } from '../FormField';
 import { Select } from '../Select';
@@ -14,11 +15,12 @@ export interface FormChoiceFieldProps {
   name: string;
   label: string;
   options: readonly ChipOption[];
-  kind?: 'select' | 'chips';
+  /** `checkboxes` 는 여러 개를 고르는 칸에만 쓴다 */
+  kind?: 'select' | 'chips' | 'checkboxes';
   required?: boolean;
   placeholder?: string;
   max?: number;
-  /** 하나만 고르는 칸에서 고른 값을 다시 비울 수 있는지 */
+  /** 고른 값을 다시 비우는 방법을 둘지. 여러 개 고르는 선택 상자는 기본으로 둔다 */
   clearable?: boolean;
   onChange?: (value: string[]) => void;
 }
@@ -45,7 +47,6 @@ export function FormChoiceField({
   const common = {
     label,
     options,
-    // '' 도 하나의 선택지일 수 있다 (예: "상관없음")
     value: isMultiple ? current : [current],
     onValueChange: change,
     multiple: isMultiple,
@@ -55,7 +56,9 @@ export function FormChoiceField({
 
   return (
     <FormField label={label} error={fieldState.error?.message} required={required}>
-      {kind === 'chips' ? (
+      {kind === 'checkboxes' ? (
+        <CheckboxGroup {...common} />
+      ) : kind === 'chips' ? (
         <ChipGroup {...common} />
       ) : (
         <Select {...common} placeholder={placeholder} invalid={!!fieldState.error} />

@@ -38,9 +38,16 @@ export interface ProfileGroupFormProps {
   /** 채우려는 서비스. 이 서비스의 필수 항목을 비울 수 없다 */
   service: DatingService | null;
   onSaved: () => void;
+  onCancel: () => void;
 }
 
-export function ProfileGroupForm({ section, info, service, onSaved }: ProfileGroupFormProps) {
+export function ProfileGroupForm({
+  section,
+  info,
+  service,
+  onSaved,
+  onCancel,
+}: ProfileGroupFormProps) {
   const { t } = useTranslation();
   const patch = usePatchProfile();
   const group = toPatchGroup(section);
@@ -72,9 +79,14 @@ export function ProfileGroupForm({ section, info, service, onSaved }: ProfileGro
     <FormProvider {...form}>
       <Screen
         footer={
-          <Button className="flex-1" loading={patch.isPending} onPress={() => void submit()}>
-            {t('button.save')}
-          </Button>
+          <>
+            <Button variant="outline" className="flex-1" onPress={onCancel}>
+              {t('button.cancel')}
+            </Button>
+            <Button className="flex-1" loading={patch.isPending} onPress={() => void submit()}>
+              {t('button.save')}
+            </Button>
+          </>
         }
       >
         <ProfileGroupFields view={toView(section, service)} required={required} />

@@ -22,7 +22,7 @@ export interface SelectProps {
   placeholder?: string;
   multiple?: boolean;
   max?: number;
-  /** 하나만 고르는 상자에서 고른 값을 다시 비울 수 있는지 */
+  /** "지우기" 를 둘지. 여러 개 고르는 상자는 기본으로 둔다 */
   clearable?: boolean;
   invalid?: boolean;
 }
@@ -35,7 +35,7 @@ export function Select({
   placeholder,
   multiple = false,
   max = Infinity,
-  clearable = false,
+  clearable = multiple,
   invalid = false,
 }: SelectProps) {
   const { t } = useTranslation();
@@ -115,9 +115,11 @@ export function Select({
         />
         {(multiple || (clearable && text !== '')) && (
           <View className="flex-row gap-2 px-5 pt-3">
-            <Button variant="outline" className="flex-1" onPress={clear}>
-              {t('button.clear')}
-            </Button>
+            {clearable && (
+              <Button variant="outline" className="flex-1" onPress={clear}>
+                {t('button.clear')}
+              </Button>
+            )}
             {multiple && (
               <Button className="flex-1" onPress={() => setIsOpen(false)}>
                 {t('button.done')}

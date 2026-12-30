@@ -1,4 +1,4 @@
-import { EMPTY_PREFERENCE } from '@/test/msw/samples';
+import { COMPLETE_PREFERENCE, EMPTY_PREFERENCE } from '@/test/msw/samples';
 import {
   countPreference,
   preferenceFieldsOf,
@@ -7,60 +7,76 @@ import {
   toPreference,
   toPreferenceForm,
   toPreferencePatch,
+  type PreferenceGroup,
 } from './preference';
 
 const empty = toPreferenceForm({});
-const errorPaths = (change: object) =>
-  preferenceSchema
-    .safeParse({ ...empty, ...change })
+const errorPaths = (group: PreferenceGroup, change: object) =>
+  preferenceSchema(group, 'DATE')
+    .safeParse({ ...toPreferenceForm(COMPLETE_PREFERENCE, 'DATE'), ...change })
     .error?.issues.map(({ path }) => path.join('.')) ?? [];
 
 describe('이상형', () => {
-  it('비운 폼은 모든 조건을 지우는 요청이 된다 (서버는 전체 교체)', () => {
+  it('서버 값 → 폼 → 서버 값이 같다', () => {
+    expect(toPreference(toPreferenceForm(COMPLETE_PREFERENCE, 'DATE'))).toEqual(
+      COMPLETE_PREFERENCE,
+    );
     expect(toPreference(empty)).toEqual(EMPTY_PREFERENCE);
   });
 
-  it('서버 값 → 폼 → 서버 값이 같다', () => {
-    const saved = {
-      ...EMPTY_PREFERENCE,
-      minAge: 25,
-      maxAge: 35,
-      cities: ['서울특별시'],
-      hobbies: ['TRAVEL'],
-      smoker: 'N' as const,
-    };
-    expect(toPreference(toPreferenceForm(saved))).toEqual(saved);
+  it.each([
+    ['basic', {}, []],
+    ['basic', { minAge: '' }, ['minAge']],
+    ['basic', { cities: [] }, ['cities']],
+    ['basic', { cities: ['a', 'b', 'c', 'd'] }, ['cities']],
+    ['basic', { minAge: '30', maxAge: '29' }, ['maxAge']],
+    ['basic', { minHeight: '180', maxHeight: '170' }, ['maxHeight']],
+    ['hobby', { hobbies: [] }, ['hobbies']],
+    ['career', { jobCategories: '' }, ['jobCategories']],
+    ['lifestyle', { smoker: '' }, ['smoker']],
+    // 다른 묶음의 빈 칸은 보지 않는다
+    ['hobby', { smoker: '' }, []],
+  ] as const)('%s %j → 오류 칸 %j', (group, change, expected) => {
+    expect(errorPaths(group, change)).toEqual(expected);
   });
 
   it.each([
-    [{ minAge: '18' }, ['minAge']],
-    [{ maxAge: '100' }, ['maxAge']],
-    [{ minHeight: '49' }, ['minHeight']],
-    [{ minAge: '2a' }, ['minAge']],
-    [{ minAge: '30', maxAge: '29' }, ['maxAge']],
-    [{ minHeight: '180', maxHeight: '170' }, ['maxHeight']],
-    [{ cities: ['a', 'b', 'c', 'd'] }, ['cities']],
-    [{ minAge: '30', maxAge: '30' }, []],
-    [{ minAge: '30' }, []],
-  ])('%j → 오류 칸 %j', (change, expected) => {
-    expect(errorPaths(change)).toEqual(expected);
+    ['DATE', 19, 30],
+    ['MATCH', 24, 49],
+  ] as const)('%s 는 %i~%i세 밖의 나이를 고르지 않은 것으로 본다', (service, min, max) => {
+    const inside = toPreferenceForm({ minAge: min, maxAge: max }, service);
+    expect([inside.minAge, inside.maxAge]).toEqual([String(min), String(max)]);
+    const outside = toPreferenceForm({ minAge: min - 1, maxAge: max + 1 }, service);
+    expect([outside.minAge, outside.maxAge]).toEqual(['', '']);
+  });
+
+  it.each([135, 172, 205])('키 %icm 는 고를 수 없는 값이다', (height) => {
+    expect(toPreferenceForm({ minHeight: height }, 'DATE').minHeight).toBe('');
+  });
+
+  it('직업군을 여러 개 골라 두었으면 비워서 하나를 다시 고르게 한다', () => {
+    const values = toPreferenceForm(
+      { ...COMPLETE_PREFERENCE, jobCategories: ['OFFICE', 'IT'] },
+      'DATE',
+    );
+    expect(values.jobCategories).toBe('');
+    expect(values.educationLevels).toBe('UNIVERSITY');
   });
 });
 
 describe('countPreference', () => {
-  it('비운 항목은 빼고, 나이와 키는 하나씩 센다', () => {
-    expect(countPreference({})).toBe(0);
-    expect(countPreference({ minAge: null, cities: [], smoker: null })).toBe(0);
-    expect(
-      countPreference({
-        minAge: 26,
-        maxAge: 34,
-        maxHeight: 180,
-        cities: ['서울특별시'],
-        smoker: 'N',
-      }),
-    ).toBe(4);
+  it('다 정했으면 나이와 키를 하나씩 센다', () => {
+    expect(countPreference(COMPLETE_PREFERENCE, 'DATE')).toBe(12);
   });
+
+  it.each([{}, { smoker: null }, { hobbies: [] }, { maxAge: 40 }])(
+    '정하지 않은 묶음이 있으면 0 (%j)',
+    (change) => {
+      const preference =
+        Object.keys(change).length > 0 ? { ...COMPLETE_PREFERENCE, ...change } : change;
+      expect(countPreference(preference, 'DATE')).toBe(0);
+    },
+  );
 });
 
 describe('서비스별 조건', () => {
@@ -69,14 +85,17 @@ describe('서비스별 조건', () => {
     expect(preferenceFieldsOf('career', 'DATE')).toEqual(['jobCategories', 'educationLevels']);
     expect(preferenceFieldsOf('lifestyle', 'DATE')).toContain('religions');
     expect(preferenceGroupsOf('MATCH')).toContain('family');
-    expect(countPreference({ incomeRanges: ['PRIVATE'], hasChildren: 'N' }, 'DATE')).toBe(0);
-    expect(countPreference({ incomeRanges: ['PRIVATE'], hasChildren: 'N' }, 'MATCH')).toBe(2);
   });
 
   it('숨긴 연 소득 조건은 지우지 않고 그대로 보낸다', () => {
-    const values = toPreferenceForm({ incomeRanges: ['PRIVATE'] });
-    expect(toPreferencePatch('career', values)).toEqual({
-      career: { jobCategories: [], incomeRanges: ['PRIVATE'], educationLevels: [] },
+    const saved = { ...COMPLETE_PREFERENCE, incomeRanges: ['PRIVATE'] };
+    const values = toPreferenceForm(saved, 'DATE');
+    expect(toPreferencePatch('career', values, saved, 'DATE')).toEqual({
+      career: {
+        jobCategories: ['OFFICE'],
+        incomeRanges: ['PRIVATE'],
+        educationLevels: ['UNIVERSITY'],
+      },
     });
   });
 });

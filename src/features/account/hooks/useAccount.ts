@@ -5,14 +5,7 @@ import { MEMBER_MODES, toYesNo, type MemberMode } from '@/shared/api/codes';
 import { refreshRelations } from '@/shared/api/queryKeys';
 import { tokenStore } from '@/shared/auth/tokenStore';
 import { accountApi } from '../api/accountApi';
-import {
-  countPreference,
-  toPreference,
-  toPreferenceForm,
-  toPreferencePatch,
-  type PreferenceFormValues,
-  type PreferenceGroup,
-} from '../model/preference';
+import { countPreference } from '../model/preference';
 import type { PasswordChangeFormValues, WithdrawFormValues } from '../model/schema';
 import type { ModeChangeRequest, Preference, ServiceMode } from '../model/types';
 
@@ -126,18 +119,9 @@ function useSetPreference() {
 /** 이상형 묶음 하나 저장 */
 export function usePatchPreference() {
   return useMutation({
-    mutationFn: ({ group, values }: { group: PreferenceGroup; values: PreferenceFormValues }) =>
-      accountApi.patchPreference(toPreferencePatch(group, values)),
+    mutationFn: accountApi.patchPreference,
     onSuccess: useSetPreference(),
     meta: { skipGlobalErrorHandler: true },
-  });
-}
-
-/** 모든 조건을 "상관없음" 으로. 이래도 이상형을 정한 것으로 본다 */
-export function useClearPreference() {
-  return useMutation({
-    mutationFn: () => accountApi.updatePreference(toPreference(toPreferenceForm({}))),
-    onSuccess: useSetPreference(),
   });
 }
 

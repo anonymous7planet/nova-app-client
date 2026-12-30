@@ -68,7 +68,7 @@ export interface Sanctions {
   sanctions: Sanction[];
 }
 
-/** 이상형 (`PreferenceDto.Preference`). 비운 항목은 "상관없음" 이다 */
+/** 이상형 (`PreferenceDto.Preference`). 비운 항목은 아직 정하지 않은 것이다 */
 export interface Preference {
   minAge: number | null;
   maxAge: number | null;
