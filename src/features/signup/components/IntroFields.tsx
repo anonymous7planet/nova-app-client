@@ -16,7 +16,7 @@ export function HobbyFields() {
     <FormCodeField
       name="hobbies"
       enumName="hobby"
-      kind="chips"
+      kind="checkboxes"
       label={t(isRequired ? 'signup.hint.hobbies' : 'signup.hint.hobbiesOptional', {
         count: hobbies.length,
         max: HOBBY_RANGE.max,

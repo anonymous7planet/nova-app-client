@@ -1,18 +1,15 @@
-/** 이상형 묶음 목록과 모두 "상관없음" 으로 바꾸기 */
+/** 이상형 묶음 목록. 다 정하지 않은 묶음은 "정해 주세요" 로 보여 준다 */
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { YesNoCode, type YesNo } from '@/shared/api/codes';
-import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
 import { CodeNames } from '@/shared/ui/CodeNames';
-import { dialog } from '@/shared/ui/dialog/dialogStore';
 import type { IconProps } from '@/shared/ui/Icon';
 import { Notice } from '@/shared/ui/Notice';
 import { SummaryItem } from '@/shared/ui/SummaryItem';
-import { toast } from '@/shared/ui/toast/toastStore';
-import { useClearPreference } from '../hooks/useAccount';
 import {
+  isGroupSet,
   PREFERENCE_CODES,
   preferenceFieldsOf,
   preferenceGroupName,
@@ -36,7 +33,6 @@ export interface PreferenceGroupListProps {
   /** 소개팅/맞선에 이상형이 필요한데 아직 한 번도 저장하지 않음 */
   isRequired: boolean;
   onOpen: (group: PreferenceGroup) => void;
-  onCleared: () => void;
 }
 
 export function PreferenceGroupList({
@@ -44,25 +40,9 @@ export function PreferenceGroupList({
   service,
   isRequired,
   onOpen,
-  onCleared,
 }: PreferenceGroupListProps) {
   const { t } = useTranslation('member');
-  const clear = useClearPreference();
   const summarize = useSummarize(preference);
-
-  const confirmClear = async () => {
-    const isConfirmed = await dialog.confirm({
-      title: t('preference.clearConfirm.title'),
-      message: t('preference.clearConfirm.message'),
-    });
-    if (!isConfirmed) return;
-    clear.mutate(undefined, {
-      onSuccess: () => {
-        toast.success(t('preference.saved'));
-        onCleared();
-      },
-    });
-  };
 
   return (
     <View className="gap-4">
@@ -74,15 +54,16 @@ export function PreferenceGroupList({
             key={group}
             icon={ICONS[group]}
             title={t(`preference.group.${preferenceGroupName(group, service)}`)}
-            values={preferenceFieldsOf(group, service).map(summarize)}
-            emptyText={t('preference.any')}
+            values={
+              isGroupSet(group, preference, service)
+                ? preferenceFieldsOf(group, service).map(summarize)
+                : []
+            }
+            emptyText={t('preference.notSet')}
             onPress={() => onOpen(group)}
           />
         ))}
       </Card>
-      <Button variant="outline" loading={clear.isPending} onPress={() => void confirmClear()}>
-        {t('preference.clear')}
-      </Button>
     </View>
   );
 }

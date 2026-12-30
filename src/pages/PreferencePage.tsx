@@ -29,7 +29,6 @@ export default function PreferencePage() {
                 params: { group, ...(params.service && { service: params.service }) },
               })
             }
-            onCleared={() => void modes.refetch()}
           />
         )}
       </QueryView>

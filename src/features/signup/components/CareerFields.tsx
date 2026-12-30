@@ -3,7 +3,7 @@ import { useIsRequired } from './requiredFields';
 import { SignupCodeField } from './SignupCodeField';
 import { SignupTextField } from './SignupTextField';
 
-const SCHOOLS = ['university', 'major', 'highSchool', 'middleSchool', 'elementarySchool'] as const;
+const SCHOOLS = ['elementarySchool', 'middleSchool', 'highSchool', 'university', 'major'] as const;
 
 export function EducationFields() {
   return (

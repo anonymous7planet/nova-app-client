@@ -22,9 +22,11 @@ export default function PreferenceGroupPage() {
   const group = preferenceGroupsOf(service).find((name) => name === params.group);
   if (!group) return <Redirect href="/preference" />;
 
+  // 주소로 바로 열어 이전 화면이 없으면 목록으로 간다
+  const leave = () => (router.canGoBack() ? router.back() : router.dismissTo('/preference'));
   const finish = () => {
     toast.success(t('preference.saved'));
-    router.back();
+    leave();
   };
   return (
     <>
@@ -38,6 +40,7 @@ export default function PreferenceGroupPage() {
             preference={preference}
             service={service}
             onSaved={finish}
+            onCancel={leave}
           />
         )}
       </QueryView>

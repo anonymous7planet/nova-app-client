@@ -16,9 +16,11 @@ export default function ProfileGroupPage() {
   const section = PROFILE_SECTIONS.find((name) => name === params.group);
   if (!section) return <Redirect href="/profile-edit" />;
 
+  // 주소로 바로 열어 이전 화면이 없으면 목록으로 간다
+  const leave = () => (router.canGoBack() ? router.back() : router.dismissTo('/profile-edit'));
   const finish = () => {
     toast.success(t('profile.saved'));
-    router.back();
+    leave();
   };
   return (
     <>
@@ -26,7 +28,13 @@ export default function ProfileGroupPage() {
       {/* 필수 칸이 모드에 따라 달라 모드를 안 뒤에 폼을 연다 */}
       <QueryView query={modes.isPending ? { ...query, data: undefined } : query}>
         {(info) => (
-          <ProfileGroupForm section={section} info={info} service={service} onSaved={finish} />
+          <ProfileGroupForm
+            section={section}
+            info={info}
+            service={service}
+            onSaved={finish}
+            onCancel={leave}
+          />
         )}
       </QueryView>
     </>

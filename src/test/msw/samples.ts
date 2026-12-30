@@ -234,3 +234,22 @@ export const onePage = <T>(content: T[]) => ({
   hasNext: false,
   hasPrevious: false,
 });
+
+/** 소개팅 회원이 모든 묶음을 다 정한 이상형 */
+export const COMPLETE_PREFERENCE: Preference = {
+  ...EMPTY_PREFERENCE,
+  minAge: 26,
+  maxAge: 30,
+  minHeight: 160,
+  maxHeight: 180,
+  cities: ['서울특별시'],
+  hobbies: ['TRAVEL'],
+  bodyTypes: ['NORMAL'],
+  mbtis: ['INFP'],
+  bloodTypes: ['A+'],
+  jobCategories: ['OFFICE'],
+  educationLevels: ['UNIVERSITY'],
+  smoker: 'N',
+  drinker: 'N',
+  religions: ['NONE'],
+};
