@@ -151,6 +151,40 @@ export function useAppealApproval() {
   });
 }
 
+const datingApplicationKey = ['account', 'datingApplication'] as const;
+
+export function useDatingApplication(enabled: boolean) {
+  return useQuery({
+    queryKey: datingApplicationKey,
+    queryFn: accountApi.getDatingApplication,
+    enabled,
+  });
+}
+
+function useDatingApplicationMutation<T>(mutationFn: (value: T) => Promise<unknown>) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn,
+    onSettled: () => queryClient.invalidateQueries({ queryKey: datingApplicationKey }),
+  });
+}
+
+/** 소개팅 신청. 소개팅·맞선을 둘 다 고를 수 있는 나이면 소개팅을 먼저 골라 둔다 */
+export function useRequestDating(canChoose: boolean) {
+  return useDatingApplicationMutation(async () => {
+    if (canChoose) await accountApi.putServiceMode('DATE');
+    await accountApi.requestDatingApplication();
+  });
+}
+
+export function useCancelDating() {
+  return useDatingApplicationMutation(accountApi.cancelDatingApplication);
+}
+
+export function useAppealDating() {
+  return useDatingApplicationMutation(accountApi.appealDatingApplication);
+}
+
 export function useSanctions() {
   return useQuery({ queryKey: accountKeys.sanctions, queryFn: accountApi.getSanctions });
 }

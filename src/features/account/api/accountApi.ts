@@ -9,6 +9,8 @@ import type { toPreferencePatch } from '../model/preference';
 import type {
   AgreementsUpdateRequest,
   Approval,
+  DatingApplication,
+  ServiceMode,
   ModeChangeRequest,
   Modes,
   PasswordChangeRequest,
@@ -27,6 +29,9 @@ export const ACCOUNT_API = {
   PREFERENCE: '/api/member/v1/members/me/preference',
   APPROVAL: '/api/member/v1/members/me/approval',
   APPEAL: '/api/member/v1/members/me/approval/appeal',
+  SERVICE_MODE: '/api/member/v1/members/me/service-mode',
+  DATING_APPLICATION: '/api/member/v1/members/me/dating-application',
+  DATING_APPEAL: '/api/member/v1/members/me/dating-application/appeal',
   SANCTIONS: '/api/member/v1/members/me/sanctions',
 } as const;
 
@@ -38,6 +43,7 @@ export const ACCOUNT_ERROR = {
   SAME_AS_OLD_PASSWORD: 'AUTH-400-07',
   /** 소개팅/맞선 필수 항목이 모자람. 무엇이 모자란지는 내 모드의 `requirements` 에 있다 */
   DATING_ITEMS_MISSING: 'MEMBER-400-14',
+  DATING_APPLICATION_REQUIRED: 'MEMBER-409-27',
   /** 비밀번호를 여러 번 틀려 잠시 잠김 */
   LOCKED: 'AUTH-423-01',
 } as const;
@@ -62,5 +68,13 @@ export const accountApi = {
   /** 영구 반려에 이의를 낸다 (한 번만) */
   appealApproval: (content: string) =>
     http.post<Approval, { content: string }>(ACCOUNT_API.APPEAL, { content }),
+  getDatingApplication: () => http.get<DatingApplication>(ACCOUNT_API.DATING_APPLICATION),
+  requestDatingApplication: () => http.post<DatingApplication>(ACCOUNT_API.DATING_APPLICATION),
+  cancelDatingApplication: () => http.delete<DatingApplication>(ACCOUNT_API.DATING_APPLICATION),
+  appealDatingApplication: (content: string) =>
+    http.post<DatingApplication, { content: string }>(ACCOUNT_API.DATING_APPEAL, { content }),
+  /** 쓸 서비스(소개팅·맞선)만 고른다. 모드를 켜지는 않는다 */
+  putServiceMode: (serviceMode: ServiceMode) =>
+    http.put<unknown, { serviceMode: ServiceMode }>(ACCOUNT_API.SERVICE_MODE, { serviceMode }),
   getSanctions: () => http.get<Sanctions>(ACCOUNT_API.SANCTIONS),
 };

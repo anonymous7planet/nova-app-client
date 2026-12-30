@@ -23,6 +23,8 @@ const KINDS: Record<string, NotificationKind | undefined> = {
   },
   SIGNUP_APPROVED: { icon: 'checkmark-circle-outline', href: () => '/approval' },
   SIGNUP_REJECTED: { icon: 'alert-circle-outline', href: () => '/approval' },
+  DATING_APPROVED: { icon: 'checkmark-circle-outline', href: () => '/modes' },
+  DATING_REJECTED: { icon: 'alert-circle-outline', href: () => '/modes' },
   SANCTIONED: { icon: 'shield-outline', href: () => '/sanctions' },
   INQUIRY_ANSWERED: {
     icon: 'chatbox-ellipses-outline',

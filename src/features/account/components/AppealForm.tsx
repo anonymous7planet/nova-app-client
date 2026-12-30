@@ -8,12 +8,16 @@ import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
 import { FormTextField } from '@/shared/ui/form';
 import { toast } from '@/shared/ui/toast/toastStore';
-import { useAppealApproval } from '../hooks/useAccount';
 import { APPEAL_MAX, appealSchema, type AppealFormValues } from '../model/schema';
 
-export function AppealForm() {
+export interface AppealFormProps {
+  /** 이의를 보낸다 (가입 심사·소개팅 심사가 같은 폼을 쓴다) */
+  send: (content: string) => Promise<unknown>;
+  isSending: boolean;
+}
+
+export function AppealForm({ send, isSending }: AppealFormProps) {
   const { t } = useTranslation('member');
-  const appeal = useAppealApproval();
   const form = useForm<AppealFormValues>({
     resolver: zodResolver(appealSchema),
     defaultValues: { content: '' },
@@ -21,7 +25,7 @@ export function AppealForm() {
 
   const submit = form.handleSubmit(async ({ content }) => {
     try {
-      await appeal.mutateAsync(content);
+      await send(content);
       toast.success(t('approval.appeal.sent'));
     } catch (error) {
       if (!applyServerViolations(error, form.setError)) handleApiError(error);
@@ -39,7 +43,7 @@ export function AppealForm() {
           maxLength={APPEAL_MAX}
           required
         />
-        <Button loading={appeal.isPending} onPress={() => void submit()}>
+        <Button loading={isSending} onPress={() => void submit()}>
           {t('approval.appeal.submit')}
         </Button>
       </Card>

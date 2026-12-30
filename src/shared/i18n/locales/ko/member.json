@@ -305,5 +305,15 @@
       "PERSONALITY": "성격과 마음",
       "LIFE": "살고 싶은 삶"
     }
+  },
+  "dating": {
+    "needed": "소개팅은 신청해서 승인받아야 시작할 수 있어요.",
+    "request": "소개팅 신청하기",
+    "requested": "소개팅을 신청했습니다.",
+    "waiting": "소개팅 신청을 확인하고 있어요.",
+    "cancel": "신청 취소",
+    "cancelConfirm": "소개팅 신청을 취소할까요?",
+    "cancelled": "신청을 취소했습니다.",
+    "rejected": "소개팅 신청이 반려되었어요"
   }
 }

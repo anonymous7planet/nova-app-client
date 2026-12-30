@@ -305,5 +305,15 @@
       "PERSONALITY": "性格与内心",
       "LIFE": "想过的生活"
     }
+  },
+  "dating": {
+    "needed": "交友功能需申请并通过审核后才能开始。",
+    "request": "申请交友",
+    "requested": "已提交交友申请。",
+    "waiting": "正在审核您的交友申请。",
+    "cancel": "取消申请",
+    "cancelConfirm": "要取消交友申请吗？",
+    "cancelled": "申请已取消。",
+    "rejected": "交友申请未通过"
   }
 }

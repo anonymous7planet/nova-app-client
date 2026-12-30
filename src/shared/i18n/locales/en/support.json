@@ -7,6 +7,8 @@
     "type": {
       "FRIEND_REQUEST_RECEIVED": "{{nickname}} sent you a friend request.",
       "FRIEND_ACCEPTED": "You and {{nickname}} are now friends.",
+      "DATING_APPROVED": "Your dating application was approved.",
+      "DATING_REJECTED": "Your dating application was declined.",
       "SIGNUP_APPROVED": "Your sign-up was approved.",
       "SIGNUP_REJECTED": "Your sign-up was declined. Please check the reason.",
       "SANCTIONED": "You received a sanction. Please check the details.",

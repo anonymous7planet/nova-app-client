@@ -7,6 +7,8 @@
     "type": {
       "FRIEND_REQUEST_RECEIVED": "{{nickname}}さんから友だち申請が届きました。",
       "FRIEND_ACCEPTED": "{{nickname}}さんと友だちになりました。",
+      "DATING_APPROVED": "恋活が承認されました。",
+      "DATING_REJECTED": "恋活の申請が差し戻されました。",
       "SIGNUP_APPROVED": "登録が承認されました。",
       "SIGNUP_REJECTED": "登録が差し戻されました。理由をご確認ください。",
       "SANCTIONED": "利用制裁を受けました。内容をご確認ください。",
