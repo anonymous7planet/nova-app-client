@@ -1,6 +1,7 @@
 /** 오늘 소개된 회원 카드. 큰 사진 위에 이름을 얹고, 누르면 프로필로 간다 */
+import { LinearGradient } from 'expo-linear-gradient';
 import { useTranslation } from 'react-i18next';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useEnumCodes } from '@/shared/hooks/useEnumCodes';
 import { AuthImage } from '@/shared/ui/AuthImage';
 import { Badge } from '@/shared/ui/Badge';
@@ -32,7 +33,8 @@ export function RecommendationCard({ member, onPress }: RecommendationCardProps)
           label={t('card.photo', { nickname: member.nickname })}
           className="h-80 w-full"
         />
-        <View className="absolute inset-x-0 bottom-0 bg-black/50 px-5 py-4">
+        {/* 사진이 보이도록 아래로 갈수록 짙어지는 배경 */}
+        <LinearGradient colors={['transparent', 'rgba(0,0,0,0.7)']} style={styles.nameArea}>
           <Text className="text-2xl font-bold text-white">
             {member.nickname} <Text className="text-lg font-normal">{member.age}</Text>
           </Text>
@@ -42,7 +44,7 @@ export function RecommendationCard({ member, onPress }: RecommendationCardProps)
               <Text className="text-sm text-white">{member.city}</Text>
             </View>
           )}
-        </View>
+        </LinearGradient>
       </View>
       <View className="gap-3 p-5">
         <MatchScore score={member.score} />
@@ -61,3 +63,16 @@ export function RecommendationCard({ member, onPress }: RecommendationCardProps)
     </Pressable>
   );
 }
+
+// LinearGradient 는 NativeWind 의 className 을 받지 않는다
+const styles = StyleSheet.create({
+  nameArea: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    paddingHorizontal: 20,
+    paddingTop: 48,
+    paddingBottom: 16,
+  },
+});
