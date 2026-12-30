@@ -38,7 +38,7 @@ function ModeChatRooms({ mode, otherMode, isSwitchable }: ModeView) {
           <ModeSwitch mode={mode} hasNewInOther={countUnread(otherRooms.data) > 0} />
         </View>
       )}
-      <QueryView query={rooms}>
+      <QueryView query={rooms} inset>
         {(list) => (
           <ChatRoomList
             mode={mode}

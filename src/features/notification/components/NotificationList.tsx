@@ -17,7 +17,7 @@ export function NotificationList() {
   const query = useNotifications();
 
   return (
-    <QueryView query={query}>
+    <QueryView query={query} inset>
       {({ pages }) => (
         <FlatList
           data={pages.flatMap((page) => page.notifications).filter(notificationKind)}
