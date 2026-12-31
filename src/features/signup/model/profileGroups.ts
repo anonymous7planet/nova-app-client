@@ -3,12 +3,14 @@
  *
  * 보낸 묶음만 바뀌지만, 묶음 안에서 뺀 항목은 비워진다. 그래서 묶음의 칸은 모두 보낸다.
  */
+import { isDistrictOf } from './districts';
 import { z } from 'zod';
 import {
   HOBBY_RANGE,
   introductionSchema,
   INTRODUCTION_LIMIT,
   optionalText,
+  DISTRICT_CHECK,
   profileShape,
   toProfileRequest,
   type ProfileFormValues,
@@ -77,7 +79,9 @@ export function profileGroupSchema(group: ProfileGroup, required: ReadonlySet<st
     ]),
   );
   // 칸을 골라 만들어 타입이 넓어진다. 나머지 칸은 looseObject 가 남겨 두므로 전체 폼 값과 같다
-  return z.looseObject(shape) as unknown as z.ZodType<ProfileFormValues, ProfileFormValues>;
+  const schema = z.looseObject(shape);
+  const checked = group === 'basic' ? schema.refine(isDistrictOf, DISTRICT_CHECK) : schema;
+  return checked as unknown as z.ZodType<ProfileFormValues, ProfileFormValues>;
 }
 
 /** 폼 값 → 이 묶음만 담은 요청. 비운 칸은 `null` 로 보낸다 */

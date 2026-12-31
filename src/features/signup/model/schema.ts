@@ -16,6 +16,7 @@ import type { CodeHelpers, CodeItem } from '@/shared/utils/code';
 import { isValidDate } from '@/shared/utils/date';
 import { rules } from '@/shared/utils/validation';
 import { KoreaCityCode, SIGNUP_GENDERS } from './codes';
+import { isDistrictOf } from './districts';
 import type { ProfileCreateRequest, ProfileRequest, SignupRequest } from './types';
 
 /** 키 범위 (cm). 서버 `@DecimalMin(50)`, `@DecimalMax(250)` 과 같다 */
@@ -56,6 +57,13 @@ export const introductionSchema = z.object({
   title: rules.required().max(INTRODUCTION_LIMIT.title, 'validation.tooLong'),
   content: rules.required().max(INTRODUCTION_LIMIT.content, 'validation.tooLong'),
 });
+
+/** 구/군이 고른 시/도에 있는지. 전에 직접 입력한 값은 다시 골라야 한다 */
+export const DISTRICT_CHECK = {
+  path: ['district'],
+  message: 'auth:signup.validation.district',
+  when: ({ value }: { value: unknown }) => !!value,
+};
 
 /** 반드시 체크해야 하는 약관 */
 const requiredAgreement = z.boolean().refine(Boolean, 'auth:signup.validation.agreement');
@@ -165,6 +173,7 @@ export const signupSchema = z
     isLocationAgreed: z.boolean(),
     isMarketingAgreed: z.boolean(),
   })
+  .refine(isDistrictOf, DISTRICT_CHECK)
   .refine((values) => values.password === values.passwordConfirm, {
     path: ['passwordConfirm'],
     message: 'auth:signup.validation.passwordMismatch',
