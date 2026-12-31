@@ -139,7 +139,7 @@ describe('프로필 묶음', () => {
 
 describe('이상형 묶음', () => {
   const PREFERENCE = `${ME}/preference`;
-  const BASIC = { minAge: 27, maxAge: 29, minHeight: 160, maxHeight: 180, cities: ['서울특별시'] };
+  const BASIC = { minAge: 27, maxAge: 29, minHeight: 160, maxHeight: 180, cities: ['서울'] };
   const field = (name: string) => screen.findByRole('button', { name });
   const radio = (name: string) => screen.findByRole('radio', { name });
 

@@ -23,7 +23,7 @@ const VALID_VALUES: SignupFormValues = {
   name: '홍길동',
   phoneNumber: '010-1234-5678',
   ci: 'dev-ci-1',
-  city: '서울특별시',
+  city: '서울',
   district: '강남구',
   birthDate: '1990-01-01',
   gender: 'M',
@@ -78,7 +78,7 @@ describe('signupSchema', () => {
   });
 
   it('시/도는 목록에 없는 값이면 고르지 않은 것으로 본다', () => {
-    expect(issuesOf({ city: '서울' })).toEqual({ city: 'validation.select' });
+    expect(issuesOf({ city: '서울특별시' })).toEqual({ city: 'validation.select' });
   });
 
   it.each(['', 'O'])('성별 %j 로는 가입할 수 없다 (남성·여성만)', (gender) => {
@@ -171,7 +171,7 @@ describe('toSignupRequest', () => {
       phoneNumber: '01012345678',
       ci: 'dev-ci-1',
       emailVerificationToken: 'email-token',
-      city: '서울특별시',
+      city: '서울',
       district: '강남구',
       birthDate: '1990-01-01',
       gender: 'M',

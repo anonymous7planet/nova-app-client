@@ -24,6 +24,7 @@ import { http } from '@/shared/api/http';
 import { appendFile } from '@/shared/files';
 import type {
   ProfileCreateRequest,
+  Regions,
   SignupEmailCodeRequest,
   SignupEmailVerifyRequest,
   SignupEmailVerifyResponse,
@@ -37,6 +38,7 @@ export const SIGNUP_API = {
   EMAIL_CODE: '/api/auth/v1/signup/email/code',
   EMAIL_VERIFY: '/api/auth/v1/signup/email/verify',
   AVAILABILITY: '/api/auth/v1/signup/availability',
+  REGIONS: '/api/system/v1/codes/regions',
 } as const;
 
 /** 사진 한 장도 느린 연결에서는 기본 제한 시간을 넘을 수 있다 */
@@ -75,6 +77,8 @@ export const SIGNUP_ERROR = {
 export const signupApi = {
   /** 가입 가능 여부 (성별별 자리·오늘 자리). 인원수는 알려 주지 않는다 */
   getAvailability: () => http.get<SignupAvailability>(SIGNUP_API.AVAILABILITY, { skipAuth: true }),
+  /** 시/도별 구/군 목록 */
+  getRegions: () => http.get<Regions>(SIGNUP_API.REGIONS, { skipAuth: true }),
   signup: (request: SignupRequest) =>
     http.post<LoginResponse, SignupRequest>(SIGNUP_API.SIGNUP, request, { skipAuth: true }),
   createProfile: ({ nickname, photo, hobbies }: ProfileCreateRequest) => {

@@ -56,7 +56,6 @@
       "BUSAN": "Busan",
       "DAEGU": "Daegu",
       "INCHEON": "Incheon",
-      "GWANGJU": "Gwangju",
       "DAEJEON": "Daejeon",
       "ULSAN": "Ulsan",
       "SEJONG": "Sejong",
@@ -65,7 +64,7 @@
       "CHUNGBUK": "Chungcheongbuk-do",
       "CHUNGNAM": "Chungcheongnam-do",
       "JEONBUK": "Jeonbuk",
-      "JEONNAM": "Jeollanam-do",
+      "JEONNAM_GWANGJU": "Jeonnam-Gwangju",
       "GYEONGBUK": "Gyeongsangbuk-do",
       "GYEONGNAM": "Gyeongsangnam-do",
       "JEJU": "Jeju"

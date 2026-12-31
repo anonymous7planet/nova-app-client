@@ -8,7 +8,7 @@
  * - 화면 문구는 번역 키(`labelKey`)로 보여 준다 (`common.json` 의 `code.*`).
  *
  * @example
- * KoreaCityCode.options(t)   // [{ value: '서울특별시', label: '서울특별시' }, ...]
+ * KoreaCityCode.options(t)   // [{ value: '서울', label: '서울특별시' }, ...]
  */
 import type { Gender } from '@/features/auth';
 import { defineCodes, type CodeOf } from '@/shared/utils/code';
@@ -18,26 +18,25 @@ export const SIGNUP_GENDERS = ['M', 'F'] as const satisfies readonly Gender[];
 export type SignupGender = (typeof SIGNUP_GENDERS)[number];
 
 /**
- * 거주 시/도 (17개 광역자치단체). 서버는 글자로 받으므로 코드 값은 한국어 정식 이름이다.
- * 화면에는 언어에 맞는 이름을 보여 준다.
+ * 거주 시/도 16곳. 코드 값은 서버 지역 목록(`/codes/regions`)의 이름이다.
+ * 화면에는 언어에 맞는 정식 이름을 보여 준다. 구/군은 서버에서 받는다 (`useRegions`).
  */
 export const KoreaCityCode = defineCodes({
-  SEOUL: { code: '서울특별시', labelKey: 'code.city.SEOUL' },
-  BUSAN: { code: '부산광역시', labelKey: 'code.city.BUSAN' },
-  DAEGU: { code: '대구광역시', labelKey: 'code.city.DAEGU' },
-  INCHEON: { code: '인천광역시', labelKey: 'code.city.INCHEON' },
-  GWANGJU: { code: '광주광역시', labelKey: 'code.city.GWANGJU' },
-  DAEJEON: { code: '대전광역시', labelKey: 'code.city.DAEJEON' },
-  ULSAN: { code: '울산광역시', labelKey: 'code.city.ULSAN' },
-  SEJONG: { code: '세종특별자치시', labelKey: 'code.city.SEJONG' },
-  GYEONGGI: { code: '경기도', labelKey: 'code.city.GYEONGGI' },
-  GANGWON: { code: '강원특별자치도', labelKey: 'code.city.GANGWON' },
-  CHUNGBUK: { code: '충청북도', labelKey: 'code.city.CHUNGBUK' },
-  CHUNGNAM: { code: '충청남도', labelKey: 'code.city.CHUNGNAM' },
-  JEONBUK: { code: '전북특별자치도', labelKey: 'code.city.JEONBUK' },
-  JEONNAM: { code: '전라남도', labelKey: 'code.city.JEONNAM' },
-  GYEONGBUK: { code: '경상북도', labelKey: 'code.city.GYEONGBUK' },
-  GYEONGNAM: { code: '경상남도', labelKey: 'code.city.GYEONGNAM' },
-  JEJU: { code: '제주특별자치도', labelKey: 'code.city.JEJU' },
+  SEOUL: { code: '서울', labelKey: 'code.city.SEOUL' },
+  BUSAN: { code: '부산', labelKey: 'code.city.BUSAN' },
+  DAEGU: { code: '대구', labelKey: 'code.city.DAEGU' },
+  INCHEON: { code: '인천', labelKey: 'code.city.INCHEON' },
+  DAEJEON: { code: '대전', labelKey: 'code.city.DAEJEON' },
+  ULSAN: { code: '울산', labelKey: 'code.city.ULSAN' },
+  SEJONG: { code: '세종', labelKey: 'code.city.SEJONG' },
+  GYEONGGI: { code: '경기', labelKey: 'code.city.GYEONGGI' },
+  GANGWON: { code: '강원', labelKey: 'code.city.GANGWON' },
+  CHUNGBUK: { code: '충북', labelKey: 'code.city.CHUNGBUK' },
+  CHUNGNAM: { code: '충남', labelKey: 'code.city.CHUNGNAM' },
+  JEONBUK: { code: '전북', labelKey: 'code.city.JEONBUK' },
+  JEONNAM_GWANGJU: { code: '전남광주', labelKey: 'code.city.JEONNAM_GWANGJU' },
+  GYEONGBUK: { code: '경북', labelKey: 'code.city.GYEONGBUK' },
+  GYEONGNAM: { code: '경남', labelKey: 'code.city.GYEONGNAM' },
+  JEJU: { code: '제주', labelKey: 'code.city.JEJU' },
 });
 export type KoreaCity = CodeOf<typeof KoreaCityCode>;

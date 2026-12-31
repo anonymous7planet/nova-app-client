@@ -56,7 +56,6 @@
       "BUSAN": "釜山广域市",
       "DAEGU": "大邱广域市",
       "INCHEON": "仁川广域市",
-      "GWANGJU": "光州广域市",
       "DAEJEON": "大田广域市",
       "ULSAN": "蔚山广域市",
       "SEJONG": "世宗特别自治市",
@@ -65,7 +64,7 @@
       "CHUNGBUK": "忠清北道",
       "CHUNGNAM": "忠清南道",
       "JEONBUK": "全北特别自治道",
-      "JEONNAM": "全罗南道",
+      "JEONNAM_GWANGJU": "全南光州统合特别市",
       "GYEONGBUK": "庆尚北道",
       "GYEONGNAM": "庆尚南道",
       "JEJU": "济州特别自治道"
