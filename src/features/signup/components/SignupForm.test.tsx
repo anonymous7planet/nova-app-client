@@ -96,7 +96,7 @@ describe('SignupForm', () => {
       emailVerificationToken: 'verified',
       birthDate: '1995-03-21',
       gender: 'M',
-      city: '서울특별시',
+      city: '서울',
       isMarketingAgreed: 'Y',
     });
     expect(sent[0]?.body).not.toHaveProperty('nickname');

@@ -35,4 +35,6 @@ export interface MyInfo extends Omit<ProfileRequest, 'city' | 'district'> {
   /** `YYYY-MM-DD` */
   birthDate: string;
   gender: string;
+  /** 저장한 사는 곳이 지역 목록에 없어 다시 골라야 하는지 */
+  regionRequired: boolean;
 }

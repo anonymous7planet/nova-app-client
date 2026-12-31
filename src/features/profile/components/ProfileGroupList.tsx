@@ -40,6 +40,7 @@ export interface ProfileGroupListProps {
 export function ProfileGroupList({ info, service, missingItems, onOpen }: ProfileGroupListProps) {
   const { t } = useTranslation();
   const { t: tMember } = useTranslation('member');
+  const { t: tAuth } = useTranslation('auth');
   const summaries = useSummaries(info);
   const { needed, others } = splitGroups(service);
   const total = countMissing(missingItems);
@@ -65,6 +66,7 @@ export function ProfileGroupList({ info, service, missingItems, onOpen }: Profil
 
   return (
     <View className="gap-4">
+      {info.regionRequired && <Notice tone="warning" items={[tAuth('signup.regionRequired')]} />}
       {service && total > 0 && (
         <Notice
           tone="warning"

@@ -18,6 +18,15 @@ import {
   type SignupFormValues,
 } from '../model/schema';
 
+/** 사는 곳 목록. 행정구역이라 앱을 켜 둔 동안 다시 받지 않는다 */
+export function useRegions() {
+  return useQuery({
+    queryKey: ['codes', 'regions'],
+    queryFn: signupApi.getRegions,
+    staleTime: Infinity,
+  });
+}
+
 export function useSignup() {
   return useMutation({
     mutationFn: (values: SignupFormValues) => signupApi.signup(toSignupRequest(values)),

@@ -12,7 +12,7 @@ export const JIWOO: MemberCard = {
   userUuid: 'uuid-jiwoo',
   nickname: '지우',
   age: 29,
-  city: '서울특별시',
+  city: '서울',
   mainImage: { imageId: 1, url: '/api/member/v1/profile-images/1', isIdPhoto: 'N' },
   commonHobbies: ['TRAVEL', 'CAFE'],
   score: 87,
@@ -22,7 +22,7 @@ export const HARIN: MemberCard = {
   userUuid: 'uuid-harin',
   nickname: '하린',
   age: 31,
-  city: '경기도',
+  city: '경기',
   mainImage: null,
   commonHobbies: ['MOVIE'],
   score: 74,
@@ -32,7 +32,7 @@ export const SEOJUN: MemberCard = {
   userUuid: 'uuid-seojun',
   nickname: '서준',
   age: 33,
-  city: '부산광역시',
+  city: '부산',
   mainImage: null,
   commonHobbies: [],
   score: null,
@@ -73,12 +73,13 @@ export const JIWOO_ROOM: ChatRoom = {
 };
 
 export const MY_INFO: MyInfo = {
+  regionRequired: false,
   account: {
     userUuid: 'uuid-me',
     email: 'user@nova.com',
     name: '홍길동',
     phoneNumber: '01012345678',
-    city: '서울특별시',
+    city: '서울',
     district: '강남구',
     loginProvider: 'LOCAL',
     agreements: {
@@ -249,7 +250,7 @@ export const COMPLETE_PREFERENCE: Preference = {
   maxAge: 30,
   minHeight: 160,
   maxHeight: 180,
-  cities: ['서울특별시'],
+  cities: ['서울'],
   hobbies: ['TRAVEL'],
   bodyTypes: ['NORMAL'],
   mbtis: ['INFP'],

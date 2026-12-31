@@ -138,3 +138,6 @@ export interface SignupAvailability {
   /** 오늘 가입자 수에 자리가 있는지. false 면 성별과 관계없이 오늘은 가입할 수 없다 */
   dailyAvailable: boolean;
 }
+
+/** 시/도 이름 → 구/군 이름 목록 (`GET /api/system/v1/codes/regions`) */
+export type Regions = Record<string, string[]>;

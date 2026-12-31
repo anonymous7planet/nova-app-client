@@ -1,9 +1,10 @@
-/** 거주지: 시/도와 그 안의 구/군을 목록에서 고른다 */
+/** 거주지: 시/도와 그 안의 구/군을 목록에서 고른다. 구/군 목록은 서버에서 받는다 */
 import { useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { Button } from '@/shared/ui/Button';
 import { FormChoiceField } from '@/shared/ui/form';
+import { useRegions } from '../hooks/useSignup';
 import { KoreaCityCode } from '../model/codes';
-import { districtsOf } from '../model/districts';
 
 export function AddressFields() {
   const { t } = useTranslation('auth');
@@ -11,9 +12,10 @@ export function AddressFields() {
   const { t: tCommon } = useTranslation();
   const { setValue } = useFormContext();
   const [city, district] = useWatch({ name: ['city', 'district'] }) as [string, string];
-  const districts = districtsOf(city);
-  // 전에 직접 입력한 값처럼 목록에 없으면 다시 골라 달라고 안내한다
-  const isUnknown = !!city && !!district && !districts.includes(district);
+  const regions = useRegions();
+  const districts = regions.data?.[city] ?? [];
+  // 저장해 둔 값이 목록에 없으면(행정구역 변경 등) 다시 골라 달라고 안내한다
+  const isUnknown = !!regions.data && !!city && !!district && !districts.includes(district);
 
   return (
     <>
@@ -37,6 +39,11 @@ export function AddressFields() {
         )}
         required
       />
+      {regions.isError && (
+        <Button variant="outline" onPress={() => void regions.refetch()}>
+          {t('signup.regionsRetry')}
+        </Button>
+      )}
     </>
   );
 }
