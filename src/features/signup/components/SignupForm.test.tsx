@@ -63,7 +63,7 @@ const steps = {
     await type('생년월일', '19950321');
     await chip('성별', '남성');
     await select('시/도', '서울특별시');
-    await type('구/군', '강남구');
+    await select('구/군', '마포구');
     await user.press(await screen.findByRole('checkbox', { name: '여행' }));
     await press('다음');
     await screen.findByText('3 / 3 단계');
