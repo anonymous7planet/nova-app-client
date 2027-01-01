@@ -3,7 +3,8 @@ import { useFieldArray, useFormContext, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import { Button } from '@/shared/ui/Button';
-import { FormCodeField, FormTextField } from '@/shared/ui/form';
+import { FormChoiceField, FormCodeField, FormTextField } from '@/shared/ui/form';
+import { SPECIALTY_CODES, SPECIALTY_MAX } from '../model/codes';
 import { HOBBY_RANGE, INTRODUCTION_LIMIT, type ProfileFormValues } from '../model/schema';
 import { useIsRequired } from './requiredFields';
 
@@ -22,6 +23,19 @@ export function HobbyFields() {
         max: HOBBY_RANGE.max,
       })}
       max={HOBBY_RANGE.max}
+    />
+  );
+}
+
+export function SpecialtyFields() {
+  const { t } = useTranslation('auth');
+  return (
+    <FormChoiceField
+      name="specialties"
+      kind="checkboxes"
+      label={t('signup.field.specialties', { max: SPECIALTY_MAX })}
+      options={SPECIALTY_CODES.map((value) => ({ value, label: t(`specialty.${value}`) }))}
+      max={SPECIALTY_MAX}
     />
   );
 }
