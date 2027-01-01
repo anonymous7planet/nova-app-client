@@ -5,8 +5,22 @@ import { Card } from '@/shared/ui/Card';
 import { CodeNames } from '@/shared/ui/CodeNames';
 import type { MatchInfo, MemberProfile } from '../model/types';
 
-/** 서버 코드 이름과 같은 칸. 자녀 여부만 코드가 아니라 `Y`·`N` 이다 */
-type FactName = 'educationLevel' | 'religion' | keyof MatchInfo;
+/** 회원이 글로 적은 칸. 공개하지 않았으면 서버가 보내지 않는다 */
+const TEXT_FACTS = [
+  'companyName',
+  'kindergarten',
+  'elementarySchool',
+  'middleSchool',
+  'highSchool',
+  'university',
+  'major',
+  'graduateSchool',
+  'graduateMajor',
+] as const;
+const isText = (name: FactName) => (TEXT_FACTS as readonly FactName[]).includes(name);
+
+/** 서버 코드 이름과 같은 칸. 글로 적은 칸과, 코드가 아니라 `Y`·`N` 인 자녀 여부는 따로 그린다 */
+type FactName = 'educationLevel' | 'religion' | keyof MatchInfo | (typeof TEXT_FACTS)[number];
 type Fact = readonly [FactName, string | null | undefined];
 
 export function ProfileFacts({ profile }: { profile: MemberProfile }) {
@@ -22,6 +36,10 @@ export function ProfileFacts({ profile }: { profile: MemberProfile }) {
           ['incomeRange', match?.incomeRange],
           ['religion', profile.religion],
         ]}
+      />
+      <FactCard
+        title={t('profile.career')}
+        facts={TEXT_FACTS.map((name) => [name, profile[name]] as const)}
       />
       <FactCard
         title={t('profile.family')}
@@ -57,7 +75,9 @@ function FactCard({ title, facts }: { title: string; facts: readonly Fact[] }) {
           <View key={name} accessible className="w-1/2 gap-0.5 pr-3">
             <Text className="text-xs text-muted-foreground">{t(`auth:signup.field.${name}`)}</Text>
             <Text className="text-base font-semibold text-foreground">
-              {name === 'hasChildren' ? (
+              {isText(name) ? (
+                value
+              ) : name === 'hasChildren' ? (
                 t(value === 'Y' ? 'profile.hasChildren.Y' : 'profile.hasChildren.N')
               ) : (
                 <CodeNames enumName={name} codes={[value]} />

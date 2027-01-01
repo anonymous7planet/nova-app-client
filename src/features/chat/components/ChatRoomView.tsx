@@ -6,11 +6,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useScreenActive } from '@/shared/hooks/useScreenActive';
 import { Button } from '@/shared/ui/Button';
 import { EmptyState } from '@/shared/ui/EmptyState';
+import { ImageViewer } from '@/shared/ui/ImageViewer';
 import { QueryView } from '@/shared/ui/QueryView';
 import { Spinner } from '@/shared/ui/Spinner';
 import { useConversation } from '../hooks/useConversation';
 import { toMessageItems, type Conversation } from '../model/conversation';
-import { ImageViewer } from './ImageViewer';
 import { MessageBubble } from './MessageBubble';
 import { MessageComposer } from './MessageComposer';
 
@@ -74,7 +74,7 @@ export function ChatRoomView({ roomId, onLeave, notSendableAction }: ChatRoomVie
           </>
         )}
       </QueryView>
-      <ImageViewer url={imageUrl} onClose={() => setImageUrl(null)} />
+      <ImageViewer url={imageUrl} label={t('message.photo')} onClose={() => setImageUrl(null)} />
     </KeyboardAvoidingView>
   );
 }

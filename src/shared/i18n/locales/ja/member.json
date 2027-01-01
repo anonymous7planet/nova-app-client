@@ -25,7 +25,10 @@
     "hasChildren": {
       "Y": "あり",
       "N": "なし"
-    }
+    },
+    "specialties": "特技",
+    "career": "勤務先・学校",
+    "enlarge": "写真{{number}}を拡大"
   },
   "friend": {
     "tab": {

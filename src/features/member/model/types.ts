@@ -34,6 +34,18 @@ export interface MemberProfile {
   religion: string | null;
   /** 나와 상대가 모두 맞선 회원일 때만 온다 */
   matchInfo: MatchInfo | null;
+  /** 특기 코드 */
+  specialties: string[];
+  // 회사명과 학교·전공은 본인이 공개했을 때만 값이 있다
+  companyName: string | null;
+  kindergarten: string | null;
+  elementarySchool: string | null;
+  middleSchool: string | null;
+  highSchool: string | null;
+  university: string | null;
+  major: string | null;
+  graduateSchool: string | null;
+  graduateMajor: string | null;
 }
 
 /** 맞선 회원끼리만 보는 정보. 적지 않은 칸은 null */
