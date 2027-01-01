@@ -10,6 +10,7 @@ export default function ReportPage() {
     <Screen>
       <ReportForm
         userUuid={userUuid}
+        onShowRules={() => router.push('/sanctions')}
         onDone={() => router.dismissTo(from === 'chat' ? '/chats' : '/')}
       />
     </Screen>

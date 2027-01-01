@@ -20,7 +20,14 @@ import {
   type ReportFormValues,
 } from '../model/report';
 
-export function ReportForm({ userUuid, onDone }: { userUuid: string; onDone: () => void }) {
+export interface ReportFormProps {
+  userUuid: string;
+  onDone: () => void;
+  /** 이용 제한 규칙 화면 열기 */
+  onShowRules: () => void;
+}
+
+export function ReportForm({ userUuid, onDone, onShowRules }: ReportFormProps) {
   const { t } = useTranslation('member');
   const report = useReportMember(userUuid);
   const form = useForm<ReportFormValues>({
@@ -49,6 +56,9 @@ export function ReportForm({ userUuid, onDone }: { userUuid: string; onDone: () 
     <FormProvider {...form}>
       <View className="gap-5">
         <Notice tone="warning" items={[1, 2, 3].map((number) => t(`report.notice${number}`))} />
+        <Button variant="ghost" onPress={onShowRules}>
+          {t('report.showRules')}
+        </Button>
         <FormChoiceField
           name="reasonCode"
           label={t('report.reasonLabel')}
