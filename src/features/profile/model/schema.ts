@@ -2,7 +2,7 @@
  * 프로필 수정 폼 도우미. 검사 규칙은 features/signup 의 `profileGroupSchema` 에 있다.
  */
 import type { ProfileFormValues } from '@/features/signup';
-import { YesNoCode } from '@/shared/api/codes';
+import { fromYesNo, YesNoCode } from '@/shared/api/codes';
 import type { MyInfo } from './types';
 
 /** 숫자 → 입력칸 글자. 비었거나 0 이면 빈칸 (서버는 비운 양을 0 으로 저장한다) */
@@ -40,6 +40,13 @@ export function toProfileFormValues(
     highSchool: info.highSchool ?? '',
     university: info.university ?? '',
     major: info.major ?? '',
+    kindergarten: info.kindergarten ?? '',
+    graduateSchool: info.graduateSchool ?? '',
+    graduateMajor: info.graduateMajor ?? '',
+    schoolPublic: fromYesNo(info.schoolPublic),
+    companyName: info.companyName ?? '',
+    companyPublic: fromYesNo(info.companyPublic),
+    specialties: [...(info.specialties ?? [])],
     jobCategory: info.jobCategory ?? '',
     jobDetail: info.jobDetail ?? '',
     incomeRange: info.incomeRange ?? '',

@@ -15,7 +15,7 @@ import { MAX_FILE_BYTES, PHOTO_TYPES, type PickedFile } from '@/shared/files';
 import type { CodeHelpers, CodeItem } from '@/shared/utils/code';
 import { isValidDate } from '@/shared/utils/date';
 import { rules } from '@/shared/utils/validation';
-import { KoreaCityCode, SIGNUP_GENDERS } from './codes';
+import { KoreaCityCode, SIGNUP_GENDERS, SPECIALTY_MAX } from './codes';
 import type { ProfileCreateRequest, ProfileRequest, SignupRequest } from './types';
 
 /** 키 범위 (cm). 서버 `@DecimalMin(50)`, `@DecimalMax(250)` 과 같다 */
@@ -85,6 +85,13 @@ export const profileShape = {
   highSchool: optionalText(100),
   university: optionalText(100),
   major: optionalText(100),
+  kindergarten: optionalText(100),
+  graduateSchool: optionalText(100),
+  graduateMajor: optionalText(100),
+  schoolPublic: z.boolean(),
+  companyName: optionalText(100),
+  companyPublic: z.boolean(),
+  specialties: z.array(z.string()).max(SPECIALTY_MAX, 'validation.select'),
   jobCategory: serverCodeField(),
   jobDetail: rules.required().max(100, 'validation.tooLong'),
   incomeRange: serverCodeField(),
@@ -330,6 +337,14 @@ export function toProfileRequest(values: ProfileFormValues): ProfileRequest {
     highSchool: emptyToNull(values.highSchool),
     university: emptyToNull(values.university),
     major: emptyToNull(values.major),
+    kindergarten: emptyToNull(values.kindergarten),
+    graduateSchool: emptyToNull(values.graduateSchool),
+    graduateMajor: emptyToNull(values.graduateMajor),
+    schoolPublic: toYesNo(values.schoolPublic),
+    companyName: emptyToNull(values.companyName.trim()),
+    // 회사명이 없으면 공개할 것이 없다 (서버는 400)
+    companyPublic: toYesNo(values.companyPublic && values.companyName.trim() !== ''),
+    specialties: [...new Set(values.specialties)],
     jobCategory: values.jobCategory as ProfileRequest['jobCategory'],
     jobDetail: values.jobDetail,
     religion: values.religion as ProfileRequest['religion'],

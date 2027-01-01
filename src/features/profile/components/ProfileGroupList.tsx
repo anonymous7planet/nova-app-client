@@ -105,14 +105,17 @@ function useSummaries(info: MyInfo): Record<ProfileSection, ReactNode[]> {
   const hobbies = info.hobbies ?? [];
   return {
     basic: [info.nickname, [info.account.city, info.account.district].filter(Boolean).join(' ')],
-    hobby: [hobbies.length > 0 && <CodeNames enumName="hobby" codes={hobbies} />],
+    hobby: [
+      hobbies.length > 0 && <CodeNames enumName="hobby" codes={hobbies} />,
+      (info.specialties ?? []).map((value) => tAuth(`specialty.${value}`, value)).join(', '),
+    ],
     introduction: (info.introductions ?? []).map(({ title }) => title),
     appearance: [
       info.height && `${info.height}cm`,
       code('bodyType', info.bodyType),
       code('mbti', info.mbti),
     ],
-    job: [code('jobCategory', info.jobCategory), info.jobDetail],
+    job: [code('jobCategory', info.jobCategory), info.jobDetail, info.companyName],
     lifestyle: [
       yesNo('isSmoker', info.isSmoker),
       yesNo('isDrinker', info.isDrinker),

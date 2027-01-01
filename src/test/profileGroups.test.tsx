@@ -1,5 +1,5 @@
 /** 프로필·이상형을 묶음별로 고치는 흐름 */
-import { act, screen, userEvent, waitFor, within } from '@testing-library/react-native';
+import { act, fireEvent, screen, userEvent, waitFor, within } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import { useAuthStore } from '@/features/auth';
 import { tokenStore } from '@/shared/auth/tokenStore';
@@ -36,7 +36,13 @@ describe('프로필 묶음', () => {
     expect(screen).toHavePathname('/profile-edit');
     expect(screen.queryByText('저장하지 않고 나갈까요?')).toBeNull();
     expect(sent[0]?.body).toEqual({
-      job: { jobCategory: 'OFFICE', jobDetail: '의사', incomeRange: 'PRIVATE' },
+      job: {
+        jobCategory: 'OFFICE',
+        jobDetail: '의사',
+        companyName: null,
+        companyPublic: 'N',
+        incomeRange: 'PRIVATE',
+      },
     });
   });
 
@@ -51,7 +57,13 @@ describe('프로필 묶음', () => {
     await user.press(await screen.findByRole('button', { name: '저장' }));
     await waitFor(() =>
       expect(sent[0]?.body).toEqual({
-        job: { jobCategory: null, jobDetail: null, incomeRange: 'PRIVATE' },
+        job: {
+          jobCategory: null,
+          jobDetail: null,
+          companyName: null,
+          companyPublic: 'N',
+          incomeRange: 'PRIVATE',
+        },
       }),
     );
   });
@@ -129,6 +141,52 @@ describe('프로필 묶음', () => {
     await openApp('/profile-edit');
     expect(await row(/외모.*아직/)).toBeOnTheScreen();
     expect(screen.queryByText('모름')).toBeNull();
+  });
+
+  it('회사명을 적으면 공개 여부를 켤 수 있다', async () => {
+    const sent = reply('patch', `${ME}/profile`, MY_INFO);
+    const user = await openApp('/profile-edit/job');
+    const name = await screen.findByLabelText('회사명');
+    const label = '다른 회원에게 회사명 보여 주기';
+    expect(screen.queryByLabelText(label)).toBeNull();
+    await user.type(name, '노바');
+    await fireEvent(screen.getByLabelText(label), 'valueChange', true);
+    await user.press(save());
+    await waitFor(() =>
+      expect(sent[0]?.body).toMatchObject({
+        job: { companyName: '노바', companyPublic: 'Y' },
+      }),
+    );
+  });
+
+  it('특기를 골라 관심사와 함께 저장한다', async () => {
+    const sent = reply('patch', `${ME}/profile`, MY_INFO);
+    const user = await openApp('/profile-edit/hobby');
+    // 관심사에도 "요리" 가 있어 아래쪽 특기 것을 누른다
+    await user.press((await screen.findAllByRole('checkbox', { name: '요리' })).at(-1)!);
+    await user.press(save());
+    await waitFor(() =>
+      expect(sent[0]?.body).toEqual({
+        hobby: { hobbies: MY_INFO.hobbies, specialties: ['COOKING'] },
+      }),
+    );
+  });
+
+  it('유치원·대학원과 학교 공개 여부를 저장한다', async () => {
+    const sent = reply('patch', `${ME}/profile`, MY_INFO);
+    const user = await openApp('/profile-edit/education');
+    await user.type(await screen.findByLabelText('대학원'), '노바대학원');
+    await user.press(save());
+    await waitFor(() =>
+      expect(sent[0]?.body).toMatchObject({
+        education: {
+          kindergarten: null,
+          graduateSchool: '노바대학원',
+          graduateMajor: null,
+          schoolPublic: 'N',
+        },
+      }),
+    );
   });
 
   it('없는 묶음 주소면 목록으로 보낸다', async () => {

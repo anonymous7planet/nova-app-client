@@ -76,6 +76,17 @@ export interface ProfileRequest {
   highSchool: string | null;
   university: string | null;
   major: string | null;
+  kindergarten: string | null;
+  graduateSchool: string | null;
+  graduateMajor: string | null;
+  /** 유치원~대학원 이름과 전공을 다른 회원에게 보여 줄지 */
+  schoolPublic: YesNo;
+  /** 선택 */
+  companyName: string | null;
+  /** 회사명이 없으면 `Y` 를 보낼 수 없다 */
+  companyPublic: YesNo;
+  /** 특기 (`SPECIALTY_CODES`) 3개까지 */
+  specialties: string[];
   /** 서버 코드 `jobCategory` 값 (`useEnumCodes('jobCategory')`) */
   jobCategory: string;
   jobDetail: string;

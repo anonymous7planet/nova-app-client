@@ -8,6 +8,9 @@ const values: ProfileFormValues = {
   ) as unknown as ProfileFormValues),
   hobbies: [],
   introductions: [],
+  specialties: [],
+  schoolPublic: false,
+  companyPublic: false,
   height: '175.5',
   jobCategory: 'OFFICE',
   smokingAmount: '10',
@@ -21,7 +24,13 @@ const errorsOf = (...args: Parameters<typeof profileGroupSchema>) =>
 describe('프로필 묶음', () => {
   it('묶음의 칸을 모두 담고, 비운 칸은 null 로 보낸다', () => {
     expect(toProfilePatch('job', values)).toEqual({
-      job: { jobCategory: 'OFFICE', jobDetail: null, incomeRange: null },
+      job: {
+        jobCategory: 'OFFICE',
+        jobDetail: null,
+        companyName: null,
+        companyPublic: 'N',
+        incomeRange: null,
+      },
     });
     expect(toProfilePatch('appearance', values)).toEqual({
       appearance: { height: 175.5, bodyType: null, mbti: null, bloodType: null },
@@ -113,4 +122,9 @@ it.each([
   ['height', 'height'],
 ])('서버 오류 칸 %s → 폼 칸 %s', (serverField, expected) => {
   expect(toProfileField(serverField)).toBe(expected);
+});
+
+it('회사명이 없으면 공개로 보내지 않는다', () => {
+  const patch = toProfilePatch('job', { ...values, companyName: ' ', companyPublic: true });
+  expect(patch.job).toMatchObject({ companyName: null, companyPublic: 'N' });
 });
