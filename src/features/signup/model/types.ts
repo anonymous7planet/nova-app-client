@@ -48,8 +48,8 @@ export interface SignupRequest {
 export interface ProfileCreateRequest {
   /** 2~10자, 한글·영문·숫자. 다른 회원과 같으면 409 MEMBER-409-01 */
   nickname: string;
-  /** 대표 사진이 된다 */
-  photo: PickedFile;
+  /** 3~5장. 첫 장이 대표 사진이다 */
+  photos: PickedFile[];
   /** 관심사 (hobby 코드) 5개까지. 비워도 된다 */
   hobbies: string[];
 }

@@ -59,15 +59,15 @@ describe('사진 올리기', () => {
     expect(await screen.findByRole('button', { name: '사진 올리기' })).toBeDisabled();
     expect(screen.queryByText('새로 올리면 지금 사진이 모두 바뀝니다.')).toBeNull();
 
-    await addPhotos(user, 'a.jpg');
+    await addPhotos(user, 'a.jpg', 'b.jpg', 'c.jpg');
     expect(await screen.findByText('새로 올리면 지금 사진이 모두 바뀝니다.')).toBeOnTheScreen();
-    expect(uploadButton(1)).toBeOnTheScreen();
+    expect(uploadButton(3)).toBeOnTheScreen();
   });
 
   it('소개팅/맞선 회원은 증명사진을 정해야 올릴 수 있고, 순서를 바꿔도 고른 사진을 따라간다', async () => {
     const sent = reply('put', PHOTOS, saved(1));
     const user = await openApp();
-    await screen.findByText(/소개팅\/맞선은 증명사진 1장을 포함해 3장 이상/);
+    await screen.findByText(/소개팅\/맞선은 증명사진 1장이 필요/);
     await addPhotos(user, 'a.jpg', 'b.jpg', 'c.jpg');
     expect(await screen.findByText('증명사진을 1장 정해 주세요.')).toBeOnTheScreen();
     expect(uploadButton(3)).toBeDisabled();
@@ -88,7 +88,7 @@ describe('사진 올리기', () => {
 
   it('증명사진으로 정한 사진을 빼면 다시 정해야 한다', async () => {
     const user = await openApp();
-    await screen.findByText(/소개팅\/맞선은 증명사진 1장을 포함해 3장 이상/);
+    await screen.findByText(/소개팅\/맞선은 증명사진 1장이 필요/);
     await addPhotos(user, 'a.jpg', 'b.jpg', 'c.jpg', 'd.jpg');
     await user.press(await idPhotoChoice(4));
     expect(uploadButton(4)).toBeEnabled();
@@ -100,9 +100,12 @@ describe('사진 올리기', () => {
     reply('get', MODES, NEW_MEMBER_MODES);
     const sent = reply('put', PHOTOS, saved(null));
     const user = await openApp();
-    await screen.findByText(/켜려면 증명사진 1장을 포함해 3장이 필요/);
-    await addPhotos(user, 'a.jpg');
-    await user.press(await screen.findByRole('button', { name: '사진 1장 올리기' }));
+    await screen.findByText(/켜려면 증명사진 1장이 필요/);
+    await addPhotos(user, 'a.jpg', 'b.jpg');
+    expect(await screen.findByText('사진을 3~5장 골라 주세요.')).toBeOnTheScreen();
+    expect(uploadButton(2)).toBeDisabled();
+    await addPhotos(user, 'c.jpg');
+    await user.press(await screen.findByRole('button', { name: '사진 3장 올리기' }));
     await waitFor(() => expect(sent).toHaveLength(1));
     expect((sent[0]!.body as FormData).has('idPhotoOrder')).toBe(false);
   });

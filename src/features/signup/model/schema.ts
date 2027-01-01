@@ -11,7 +11,8 @@
 import dayjs from 'dayjs';
 import { z } from 'zod';
 import { toYesNo, YesNoCode } from '@/shared/api/codes';
-import { MAX_FILE_BYTES, PHOTO_TYPES, type PickedFile } from '@/shared/files';
+import { type PickedFile } from '@/shared/files';
+import { validateProfileImages } from '@/features/photo';
 import type { CodeHelpers, CodeItem } from '@/shared/utils/code';
 import { isValidDate } from '@/shared/utils/date';
 import { rules } from '@/shared/utils/validation';
@@ -119,21 +120,17 @@ export const profileShape = {
 /** 프로필 폼 값 */
 export type ProfileFormValues = z.infer<z.ZodObject<typeof profileShape>>;
 
-/** 가입 사진. 서버가 받는 형식과 크기인지 미리 본다 */
-const photoField = z.custom<PickedFile | null>().superRefine((photo, context) => {
-  const problem = !photo
-    ? 'signup.validation.photo'
-    : !PHOTO_TYPES.includes(photo.type)
-      ? 'photo.error.type'
-      : photo.size > MAX_FILE_BYTES
-        ? 'photo.error.size'
-        : null;
-  if (problem) context.addIssue({ code: 'custom', message: `auth:${problem}` });
+/** 가입 사진. 장수와 형식·크기를 미리 본다. 첫 장이 대표 사진이다 */
+const photosField = z.custom<PickedFile[]>().superRefine((photos, context) => {
+  const problem = validateProfileImages(photos);
+  if (!problem) return;
+  const message = problem === 'count' ? 'signup.validation.photos' : `photo.error.${problem}`;
+  context.addIssue({ code: 'custom', message: `auth:${message}` });
 });
 
 /** 가입할 때 받는 프로필 (가입 2단계). 나머지는 나중에 프로필 수정에서 채운다 */
 export const profileSetupSchema = z.object({
-  photo: photoField,
+  photos: photosField,
   nickname: profileShape.nickname,
   hobbies: z.array(z.string()).max(HOBBY_RANGE.max, 'auth:signup.validation.hobbies'),
 });
@@ -198,7 +195,7 @@ export const SIGNUP_DEFAULT_VALUES: SignupFormValues = {
   name: '',
   phoneNumber: '',
   ci: '',
-  photo: null,
+  photos: [],
   nickname: '',
   birthDate: '',
   gender: '',
@@ -227,7 +224,7 @@ export const SIGNUP_STEPS = [
   },
   {
     key: 'profile',
-    fields: ['photo', 'nickname', 'birthDate', 'gender', 'city', 'district', 'hobbies'],
+    fields: ['photos', 'nickname', 'birthDate', 'gender', 'city', 'district', 'hobbies'],
   },
   {
     key: 'agreement',
@@ -375,9 +372,9 @@ export function toProfileRequest(values: ProfileFormValues): ProfileRequest {
  * signupApi.createProfile(toProfileCreateRequest(values));
  */
 export function toProfileCreateRequest({
-  photo,
+  photos,
   nickname,
   hobbies,
 }: ProfileSetupValues): ProfileCreateRequest {
-  return { photo: photo!, nickname, hobbies: [...new Set(hobbies)] };
+  return { photos, nickname, hobbies: [...new Set(hobbies)] };
 }

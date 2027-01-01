@@ -17,6 +17,7 @@ const PHOTO = {
   size: 3,
   file: new File(['abc'], 'me.jpg', { type: 'image/jpeg' }),
 };
+const PHOTOS = [1, 2, 3].map((number) => ({ ...PHOTO, uri: `file:///me${number}.jpg` }));
 const SIGNUP = '/api/auth/v1/signup';
 const PROFILE = '/api/member/v1/members/me/profile';
 const SIGNED_UP = { email: 'new@nova.com', name: '홍길동', gender: 'M', tokenInfo: tokenInfo() };
@@ -56,9 +57,9 @@ const steps = {
     await screen.findByText('2 / 3 단계');
   },
   async profile({ user, type, press, select, chip }: Form) {
-    jest.mocked(pickImages).mockResolvedValue([PHOTO]);
+    jest.mocked(pickImages).mockResolvedValue(PHOTOS);
     await press('사진 추가');
-    await screen.findByLabelText('고른 사진');
+    await screen.findByLabelText('사진 3 미리보기');
     await type('닉네임', '길동이');
     await type('생년월일', '19950321');
     await chip('성별', '남성');
@@ -103,21 +104,21 @@ describe('SignupForm', () => {
     const profile = saved[0]?.body as FormData;
     expect(profile.get('nickname')).toBe('길동이');
     expect(profile.getAll('hobbies')).toEqual(['TRAVEL']);
-    expect(profile.getAll('photo')).toHaveLength(1);
+    expect(profile.getAll('photos')).toHaveLength(3);
     expect(profile.has('birthDate')).toBe(false);
   });
 
-  it('사진이 없으면 약관 단계로 가지 않고, 성별은 남성·여성만 고른다', async () => {
+  it('사진이 3장보다 적으면 약관 단계로 가지 않고, 성별은 남성·여성만 고른다', async () => {
     const form = await openForm();
     await steps.account(form);
     expect(screen.queryByRole('radio', { name: '기타' })).toBeNull();
     await form.press('다음');
-    expect(await screen.findByText('사진을 1장 골라 주세요.')).toBeOnTheScreen();
+    expect(await screen.findByText('사진을 3~5장 골라 주세요.')).toBeOnTheScreen();
     expect(screen.getByText('2 / 3 단계')).toBeOnTheScreen();
     // 고르면 "다음" 을 누르지 않아도 오류가 사라진다
-    jest.mocked(pickImages).mockResolvedValue([PHOTO]);
+    jest.mocked(pickImages).mockResolvedValue(PHOTOS);
     await form.press('사진 추가');
-    await waitFor(() => expect(screen.queryByText('사진을 1장 골라 주세요.')).toBeNull());
+    await waitFor(() => expect(screen.queryByText('사진을 3~5장 골라 주세요.')).toBeNull());
   });
 
   it('프로필만 저장하지 못하면 입력한 값과 오류를 넘긴다', async () => {

@@ -27,7 +27,7 @@ const VALID_VALUES: SignupFormValues = {
   district: '강남구',
   birthDate: '1990-01-01',
   gender: 'M',
-  photo: PHOTO,
+  photos: [PHOTO, PHOTO, PHOTO],
   nickname: '길동이',
   hobbies: ['TRAVEL', 'MOVIE'],
   isTermsAgreed: true,
@@ -86,11 +86,12 @@ describe('signupSchema', () => {
   });
 
   it.each([
-    ['없으면', null, 'signup.validation.photo'],
-    ['형식이 다르면', { ...PHOTO, type: 'image/gif' }, 'photo.error.type'],
-    ['10MB 를 넘으면', { ...PHOTO, size: MAX_FILE_BYTES + 1 }, 'photo.error.size'],
-  ])('사진이 %s 오류', (_, photo, message) => {
-    expect(issuesOf({ photo })).toEqual({ photo: `auth:${message}` });
+    ['모자라면', [PHOTO, PHOTO], 'signup.validation.photos'],
+    ['5장을 넘으면', Array.from({ length: 6 }, () => PHOTO), 'signup.validation.photos'],
+    ['형식이 다르면', [PHOTO, PHOTO, { ...PHOTO, type: 'image/gif' }], 'photo.error.type'],
+    ['10MB 를 넘으면', [PHOTO, PHOTO, { ...PHOTO, size: MAX_FILE_BYTES + 1 }], 'photo.error.size'],
+  ])('사진이 %s 오류', (_, photos, message) => {
+    expect(issuesOf({ photos })).toEqual({ photos: `auth:${message}` });
   });
 
   it('생년월일은 오늘 이전이어야 한다', () => {
@@ -141,7 +142,7 @@ describe('SIGNUP_STEPS', () => {
 
   it.each([
     ['email', 0],
-    ['photo', 1],
+    ['photos', 1],
     ['birthDate', 1],
     ['city', 1],
     ['hobbies[0]', 1],
@@ -188,7 +189,7 @@ describe('toProfileCreateRequest', () => {
     const hobbies = ['TRAVEL', 'TRAVEL', 'MOVIE'];
     expect(toProfileCreateRequest({ ...VALID_VALUES, hobbies })).toEqual({
       nickname: '길동이',
-      photo: PHOTO,
+      photos: [PHOTO, PHOTO, PHOTO],
       hobbies: ['TRAVEL', 'MOVIE'],
     });
   });
