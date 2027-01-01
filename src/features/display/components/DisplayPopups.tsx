@@ -2,13 +2,15 @@
 import { useIsFocused } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Modal, ScrollView, Text, View } from 'react-native';
+import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { create } from 'zustand';
+import { AuthImage } from '@/shared/ui/AuthImage';
 import { Button } from '@/shared/ui/Button';
 import { cn } from '@/shared/utils/cn';
 import { useDisplays, useOpenLink } from '../hooks/useDisplays';
 import { hiddenPopups } from '../model/hiddenPopups';
+import { imageUrlOf } from '../model/types';
 
 /** 이번에 닫은 팝업. 다른 화면에 다녀와도 다시 뜨지 않게 화면 밖에 둔다 */
 const useClosedPopups = create<{ ids: number[] }>(() => ({ ids: [] }));
@@ -32,6 +34,13 @@ export function DisplayPopups() {
   if (!popup || !isFocused) return null;
   const { displayId, shape, title, content, buttonText, linkUrl } = popup;
   const isBottom = shape === 'BOTTOM_POPUP';
+  const imageUrl = imageUrlOf(popup);
+  const open =
+    linkUrl &&
+    (() => {
+      close(displayId);
+      openLink(linkUrl);
+    });
 
   return (
     <Modal
@@ -50,24 +59,38 @@ export function DisplayPopups() {
           )}
           style={isBottom && { paddingBottom: insets.bottom + 24 }}
         >
-          <Text accessibilityRole="header" className="text-xl font-bold text-foreground">
-            {title}
-          </Text>
-          {content && (
+          {imageUrl ? (
+            // 잘리지 않게 권장 비율 칸에 통째로 넣는다. 낮은 화면에서는 밀어서 본다
             <ScrollView className="shrink grow-0">
-              <Text className="text-base leading-6 text-foreground">{content}</Text>
+              <Pressable
+                accessibilityRole={open ? 'button' : 'image'}
+                accessibilityLabel={title}
+                disabled={!open}
+                onPress={open || undefined}
+                className="active:opacity-80"
+              >
+                <AuthImage
+                  url={imageUrl}
+                  label={title}
+                  contentFit="contain"
+                  fallbackIcon="image-outline"
+                  className={cn('w-full rounded-2xl', isBottom ? 'aspect-[3/2]' : 'aspect-[4/5]')}
+                />
+              </Pressable>
             </ScrollView>
+          ) : (
+            <>
+              <Text accessibilityRole="header" className="text-xl font-bold text-foreground">
+                {title}
+              </Text>
+              {content && (
+                <ScrollView className="shrink grow-0">
+                  <Text className="text-base leading-6 text-foreground">{content}</Text>
+                </ScrollView>
+              )}
+            </>
           )}
-          {linkUrl && (
-            <Button
-              onPress={() => {
-                close(displayId);
-                openLink(linkUrl);
-              }}
-            >
-              {buttonText ?? t('popup.open')}
-            </Button>
-          )}
+          {open && <Button onPress={open}>{buttonText ?? t('popup.open')}</Button>}
           <View className="flex-row justify-between">
             <Button
               variant="ghost"

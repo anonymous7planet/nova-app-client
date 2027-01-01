@@ -75,3 +75,26 @@ describe('배너 링크', () => {
     expect(openURL.mock.calls.flat()).toEqual(opened);
   });
 });
+
+describe('이미지 팝업·배너', () => {
+  const image = { contentType: 'IMAGE', imageUrl: '/api/system/v1/displays/images/a.jpg' };
+
+  it('글 대신 이미지를 보여 주고, 누르면 링크를 연다', async () => {
+    mockPush.mockClear();
+    serve([item('행사 안내', { ...image, content: '숨길 글', linkUrl: '/notices/5' })]);
+    const { user } = await renderWithProviders(<DisplayPopups />);
+    const button = await screen.findByRole('button', { name: '행사 안내' });
+    expect(screen.queryByText('숨길 글')).toBeNull();
+    await user.press(button);
+    expect(mockPush).toHaveBeenCalledWith('/notices/5');
+  });
+
+  it('배너도 이미지를 누르면 링크를 연다', async () => {
+    mockPush.mockClear();
+    serve([], [item('띠 행사', { ...image, shape: 'TOP_BANNER', linkUrl: '/notices/7' })]);
+    const { user } = await renderWithProviders(<DisplayBanners />);
+    await user.press(await screen.findByRole('button', { name: '띠 행사' }));
+    expect(screen.queryByText('띠 행사')).toBeNull();
+    expect(mockPush).toHaveBeenCalledWith('/notices/7');
+  });
+});
