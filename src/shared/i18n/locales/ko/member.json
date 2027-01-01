@@ -25,7 +25,10 @@
     "hasChildren": {
       "Y": "있음",
       "N": "없음"
-    }
+    },
+    "specialties": "특기",
+    "career": "직장·학교",
+    "enlarge": "사진 {{number}} 크게 보기"
   },
   "friend": {
     "tab": {

@@ -50,6 +50,16 @@ export const JIWOO_PROFILE: MemberProfile = {
   educationLevel: 'UNIVERSITY',
   religion: 'NONE',
   matchInfo: null,
+  specialties: [],
+  companyName: null,
+  kindergarten: null,
+  elementarySchool: null,
+  middleSchool: null,
+  highSchool: null,
+  university: null,
+  major: null,
+  graduateSchool: null,
+  graduateMajor: null,
 };
 
 /** 대화 하나를 만든다 */

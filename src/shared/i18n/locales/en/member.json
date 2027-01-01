@@ -25,7 +25,10 @@
     "hasChildren": {
       "Y": "Yes",
       "N": "No"
-    }
+    },
+    "specialties": "Talents",
+    "career": "Work & school",
+    "enlarge": "Enlarge photo {{number}}"
   },
   "friend": {
     "tab": {
