@@ -15,9 +15,9 @@ import { Notice } from '@/shared/ui/Notice';
 import { cn } from '@/shared/utils/cn';
 import { useUploadProfileImages } from '../hooks/useProfileImages';
 import {
-  minProfileImages,
   moveItem,
   PROFILE_IMAGE_MAX,
+  PROFILE_IMAGE_MIN,
   validateProfileImages,
 } from '../model/profileImage';
 
@@ -34,13 +34,10 @@ export function ProfileImageUploader({ isDatingEnabled, onUploaded }: ProfileIma
   // 순서를 바꿔도 따라가게 번호가 아니라 파일 주소로 기억한다
   const [idPhotoUri, setIdPhotoUri] = useState<string | null>(null);
   const idPhotoIndex = files.findIndex(({ uri }) => uri === idPhotoUri);
-  const min = minProfileImages(isDatingEnabled);
-  const range = { min, max: PROFILE_IMAGE_MAX };
+  const range = { min: PROFILE_IMAGE_MIN, max: PROFILE_IMAGE_MAX };
   const needsIdPhoto = isDatingEnabled && idPhotoIndex < 0;
   const error =
-    files.length > 0
-      ? (validateProfileImages(files, min) ?? (needsIdPhoto ? 'idPhoto' : null))
-      : null;
+    files.length > 0 ? (validateProfileImages(files) ?? (needsIdPhoto ? 'idPhoto' : null)) : null;
   const remaining = PROFILE_IMAGE_MAX - files.length;
 
   const add = async () => {
@@ -65,9 +62,7 @@ export function ProfileImageUploader({ isDatingEnabled, onUploaded }: ProfileIma
       <Text className="text-sm leading-5 text-muted-foreground">{t('photo.hint', range)}</Text>
       <Notice
         items={[
-          t(isDatingEnabled ? 'photo.datingRule' : 'photo.datingHint', {
-            min: minProfileImages(true),
-          }),
+          t(isDatingEnabled ? 'photo.datingRule' : 'photo.datingHint'),
           t('photo.visibleToAll'),
         ]}
       />

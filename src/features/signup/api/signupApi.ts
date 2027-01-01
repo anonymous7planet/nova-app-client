@@ -3,7 +3,7 @@
  *
  * 가입은 두 단계다.
  * 1. `signup`: 계정만 만든다. 로그인 전이므로 토큰을 붙이지 않는다 (`skipAuth`). 응답은 **로그인 응답과 같다**(이메일·이름·성별·토큰).
- * 2. `createProfile`: 받은 토큰으로 닉네임·사진 1장·관심사를 저장한다 (`multipart/form-data`). 나머지 프로필은 나중에 묶음별로 채운다. 저장하기 전에는 회원 기능이 `MEMBER-403-04` 로 막힌다.
+ * 2. `createProfile`: 받은 토큰으로 닉네임·사진 3~5장·관심사를 저장한다 (`multipart/form-data`). 나머지 프로필은 나중에 묶음별로 채운다. 저장하기 전에는 회원 기능이 `MEMBER-403-04` 로 막힌다.
  *
  * - 닉네임이 이미 있으면 2단계가 `MEMBER-409-01`.
  * - 이메일·CI 가 이미 있으면 `AUTH-409-01`, 휴대폰 번호가 있으면 `AUTH-409-02` (경고창).
@@ -41,7 +41,7 @@ export const SIGNUP_API = {
   REGIONS: '/api/system/v1/codes/regions',
 } as const;
 
-/** 사진 한 장도 느린 연결에서는 기본 제한 시간을 넘을 수 있다 */
+/** 사진 업로드는 느린 연결에서는 기본 제한 시간을 넘을 수 있다 */
 const UPLOAD_TIMEOUT_MS = 60_000;
 
 /** 서버 오류 코드 (가입 이메일 인증·가입 인원 제한) */
@@ -81,10 +81,10 @@ export const signupApi = {
   getRegions: () => http.get<Regions>(SIGNUP_API.REGIONS, { skipAuth: true }),
   signup: (request: SignupRequest) =>
     http.post<LoginResponse, SignupRequest>(SIGNUP_API.SIGNUP, request, { skipAuth: true }),
-  createProfile: ({ nickname, photo, hobbies }: ProfileCreateRequest) => {
+  createProfile: ({ nickname, photos, hobbies }: ProfileCreateRequest) => {
     const form = new FormData();
     form.append('nickname', nickname);
-    appendFile(form, 'photo', photo);
+    photos.forEach((photo) => appendFile(form, 'photos', photo));
     hobbies.forEach((hobby) => form.append('hobbies', hobby));
     return http.post<unknown, FormData>(SIGNUP_API.PROFILE, form, { timeout: UPLOAD_TIMEOUT_MS });
   },

@@ -27,7 +27,7 @@ const PHOTO = {
 const PROFILE = '/api/member/v1/members/me/profile';
 const MODES = '/api/member/v1/members/me/modes';
 const VALUES: ProfileDraft['values'] = {
-  photo: PHOTO,
+  photos: [1, 2, 3].map((number) => ({ ...PHOTO, uri: `file:///me${number}.jpg` })),
   nickname: '길동이',
   hobbies: ['TRAVEL'],
 };
@@ -83,7 +83,7 @@ describe('프로필이 없는 회원', () => {
     expect(saved).toHaveLength(1);
     const body = saved[0]?.body as FormData;
     expect(body.get('nickname')).toBe('새길동');
-    expect(body.getAll('photo')).toHaveLength(1);
+    expect(body.getAll('photos')).toHaveLength(3);
   });
 
   it('연결이 끊겨 저장하지 못했으면 입력한 값 그대로 다시 저장한다', async () => {
@@ -102,7 +102,8 @@ describe('프로필이 없는 회원', () => {
     const user = await openApp(true);
     expect(await screen.findByText(message)).toBeOnTheScreen();
     jest.mocked(pickImages).mockResolvedValue([{ ...PHOTO, type: 'image/gif' }]);
-    await user.press(screen.getByRole('button', { name: '사진 바꾸기' }));
+    await user.press(screen.getByRole('button', { name: '사진 3 삭제' }));
+    await user.press(screen.getByRole('button', { name: '사진 추가' }));
     await user.press(screen.getByRole('button', { name: '저장하고 시작하기' }));
     expect(await screen.findByText('JPEG·PNG 사진만 올릴 수 있습니다.')).toBeOnTheScreen();
   });
