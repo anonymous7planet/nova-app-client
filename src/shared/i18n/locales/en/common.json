@@ -161,7 +161,7 @@
       "confirmMessage": "This can't be undone.",
       "done": "Your account has been deleted. Thank you for using our service.",
       "notice3": "You can sign up again six months after leaving.",
-      "notice4": "If you are permanently banned or still have violation points, you cannot sign up again even then."
+      "notice4": "If your account is permanently suspended or your sign-up was permanently rejected, you cannot join again even after that."
     }
   },
   "file": {
