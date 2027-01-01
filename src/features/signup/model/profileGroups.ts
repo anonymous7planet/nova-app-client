@@ -18,10 +18,10 @@ import type { ProfileRequest } from './types';
 /** 묶음마다 들어 있는 칸. 화면에도 이 순서로 나온다 */
 export const PROFILE_GROUP_FIELDS = {
   basic: ['nickname', 'city', 'district'],
-  hobby: ['hobbies'],
+  hobby: ['hobbies', 'specialties'],
   introduction: ['introductions'],
   appearance: ['height', 'bodyType', 'mbti', 'bloodType'],
-  job: ['jobCategory', 'jobDetail', 'incomeRange'],
+  job: ['jobCategory', 'jobDetail', 'companyName', 'companyPublic', 'incomeRange'],
   lifestyle: [
     'isSmoker',
     'smokingAmount',
@@ -38,6 +38,10 @@ export const PROFILE_GROUP_FIELDS = {
     'highSchool',
     'university',
     'major',
+    'kindergarten',
+    'graduateSchool',
+    'graduateMajor',
+    'schoolPublic',
   ],
   family: ['maritalStatus', 'hasChildren', 'marriagePlan', 'siblingOrder'],
 } as const satisfies Record<string, readonly (keyof ProfileFormValues)[]>;

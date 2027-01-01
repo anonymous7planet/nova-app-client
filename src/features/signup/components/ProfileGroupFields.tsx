@@ -4,7 +4,7 @@ import type { ProfileGroup } from '../model/profileGroups';
 import { AddressFields } from './AddressFields';
 import { AppearanceFields, NicknameField } from './BasicFields';
 import { EducationFields, IncomeField, JobFields, OccupationFields } from './CareerFields';
-import { HobbyFields, IntroductionFields } from './IntroFields';
+import { HobbyFields, IntroductionFields, SpecialtyFields } from './IntroFields';
 import { FamilyFields, LifestyleFields } from './LifeFields';
 import { RequiredFieldsContext } from './requiredFields';
 
@@ -13,7 +13,7 @@ export type ProfileView = ProfileGroup | 'occupation' | 'income';
 
 const FIELDS: Record<ProfileView, ComponentType> = {
   basic: BasicFields,
-  hobby: HobbyFields,
+  hobby: HobbyAndSpecialtyFields,
   introduction: IntroductionFields,
   appearance: AppearanceFields,
   job: JobFields,
@@ -44,6 +44,16 @@ function BasicFields() {
     <>
       <NicknameField />
       <AddressFields />
+    </>
+  );
+}
+
+// 특기는 가입 때는 받지 않는다
+function HobbyAndSpecialtyFields() {
+  return (
+    <>
+      <HobbyFields />
+      <SpecialtyFields />
     </>
   );
 }

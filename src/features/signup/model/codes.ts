@@ -40,3 +40,18 @@ export const KoreaCityCode = defineCodes({
   JEJU: { code: '제주', labelKey: 'code.city.JEJU' },
 });
 export type KoreaCity = CodeOf<typeof KoreaCityCode>;
+
+/** 특기 (nova-api `SpecialtyCode`). 코드 API 에 없어 여기에 둔다. 이름은 `auth:specialty.*` */
+export const SPECIALTY_CODES = [
+  'COOKING',
+  'LANGUAGE',
+  'INSTRUMENT',
+  'SPORTS',
+  'PHOTO',
+  'DRAWING',
+  'SINGING',
+  'DANCE',
+  'WRITING',
+  'IT',
+] as const;
+export const SPECIALTY_MAX = 3;
