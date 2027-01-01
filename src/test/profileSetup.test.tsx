@@ -58,7 +58,7 @@ describe('프로필이 없는 회원', () => {
   it('서버가 프로필이 없다고 하면 경고창 없이 프로필 입력 화면이 열린다', async () => {
     replyError('get', MODES, 403, { code: 'MEMBER-403-04', displayType: 'ALERT' });
     await openApp(false);
-    expect(await screen.findByText(/프로필을 저장하면 바로 시작할 수 있어요/)).toBeOnTheScreen();
+    expect(await screen.findByText(/프로필을 저장하면 가입 심사가 시작돼요/)).toBeOnTheScreen();
     expect(screen).toHavePathname('/profile-setup');
     // 한 화면이라 단계를 표시하지 않는다
     expect(screen.queryByText(/단계/)).toBeNull();

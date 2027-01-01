@@ -3,7 +3,7 @@ export { FriendList } from './components/FriendList';
 export { MemberProfileView } from './components/MemberProfileView';
 export { MemberRow } from './components/MemberRow';
 export { ReceivedRequests } from './components/ReceivedRequests';
-export { RecommendationCard } from './components/RecommendationCard';
+export { RecommendationPager } from './components/RecommendationPager';
 export { RelationButtons } from './components/RelationButtons';
 export { ReportForm } from './components/ReportForm';
 export { SentRequests } from './components/SentRequests';

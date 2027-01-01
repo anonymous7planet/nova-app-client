@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import { ApprovalGate, isDatingPaused, useModes, useSanctionAlert } from '@/features/account';
 import { DisplayBanners, DisplayPopups } from '@/features/display';
-import { RecommendationCard, useRecommendations } from '@/features/member';
+import { RecommendationPager, useRecommendations } from '@/features/member';
 import { SurveyInvite, useTodaySurvey } from '@/features/survey';
 import { useOnReturn } from '@/shared/hooks/useScreenActive';
 import { Button } from '@/shared/ui/Button';
@@ -85,13 +85,10 @@ function TodayMembers() {
               }
             />
           ) : (
-            members.map((member) => (
-              <RecommendationCard
-                key={member.userUuid}
-                member={member}
-                onPress={() => router.push(`/members/${member.userUuid}`)}
-              />
-            ))
+            <RecommendationPager
+              members={members}
+              onOpenMember={(userUuid) => router.push(`/members/${userUuid}`)}
+            />
           )
         }
       </QueryView>
