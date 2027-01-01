@@ -283,7 +283,8 @@ describe('이상형 묶음', () => {
   it('관심사는 체크박스이고 프로필에서는 5개까지만 고른다', async () => {
     reply('get', ME, { ...MY_INFO, hobbies: [] });
     const user = await openApp('/profile-edit/hobby');
-    await screen.findAllByRole('checkbox');
+    // 특기 칸은 바로 그려지므로, 서버에서 받는 관심사("독서")가 나올 때까지 기다린다
+    await screen.findByRole('checkbox', { name: '독서' });
     for (let i = 0; i < 5; i += 1) await user.press(screen.getAllByRole('checkbox')[i]!);
     const boxes = screen.queryAllByRole('checkbox');
     expect(boxes.length).toBeGreaterThan(5);
