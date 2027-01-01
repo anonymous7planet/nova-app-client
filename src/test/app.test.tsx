@@ -234,15 +234,10 @@ describe('내 모드', () => {
     await waitFor(() => expect(screen.queryByText(/소개가 멈췄어요/)).toBeNull());
   });
 
-  it('소개팅/맞선을 켠 회원에게는 사진을 3장부터라고 안내한다', async () => {
-    await openApp(true, '/photos');
-    expect(await screen.findByText(/^3~5장 ·/)).toBeOnTheScreen();
-  });
-
-  it('친구찾기만 쓰는 회원에게는 1장부터라고 안내한다', async () => {
+  it('친구찾기만 쓰는 회원에게도 사진은 3장부터라고 안내한다', async () => {
     reply('get', MODES, NEW_MEMBER_MODES);
     await openApp(true, '/photos');
-    expect(await screen.findByText(/^1~5장 ·/)).toBeOnTheScreen();
+    expect(await screen.findByText(/^3~5장 ·/)).toBeOnTheScreen();
   });
 
   it('모드 조회에 실패해도 소개는 보여 준다', async () => {

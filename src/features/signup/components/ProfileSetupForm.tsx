@@ -20,10 +20,10 @@ import { StepForm } from './StepForm';
 const STEPS = [
   { key: 'profile', fields: Object.keys(profileSetupSchema.shape), Component: SetupFields },
 ] as const;
-const DEFAULT_VALUES: ProfileSetupValues = { photo: null, nickname: '', hobbies: [] };
+const DEFAULT_VALUES: ProfileSetupValues = { photos: [], nickname: '', hobbies: [] };
 const FIELD_BY_ERROR = {
   [SIGNUP_ERROR.NICKNAME_ALREADY_EXISTS]: 'nickname',
-  [SIGNUP_ERROR.PHOTO_INVALID]: 'photo',
+  [SIGNUP_ERROR.PHOTO_INVALID]: 'photos',
 } as const;
 
 export interface ProfileSetupFormProps {
