@@ -25,7 +25,10 @@
     "hasChildren": {
       "Y": "有",
       "N": "无"
-    }
+    },
+    "specialties": "特长",
+    "career": "工作与学校",
+    "enlarge": "放大照片{{number}}"
   },
   "friend": {
     "tab": {

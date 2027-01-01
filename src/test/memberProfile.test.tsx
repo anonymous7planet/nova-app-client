@@ -56,6 +56,25 @@ describe('회원 프로필의 본인 입력 정보', () => {
     expect(screen.queryByText('형제 관계')).toBeNull();
   });
 
+  it('특기와 공개한 회사·학교를 보여 준다', async () => {
+    await openProfile({
+      specialties: ['COOKING'],
+      companyName: '노바컴퍼니',
+      university: '노바대학교',
+    });
+    for (const text of ['요리', '노바컴퍼니', '노바대학교', '직장·학교'])
+      expect(await screen.findByText(text)).toBeOnTheScreen();
+    expect(screen.queryByText('대학원')).toBeNull();
+  });
+
+  it('사진을 누르면 크게 보고 닫는다', async () => {
+    await openProfile();
+    const user = userEvent.setup();
+    await user.press(screen.getByRole('button', { name: '사진 1 크게 보기' }));
+    await user.press(await screen.findByRole('button', { name: '닫기' }));
+    expect(screen.queryByRole('button', { name: '닫기' })).toBeNull();
+  });
+
   it('적은 정보가 없으면 카드를 보여 주지 않는다', async () => {
     await openProfile({ educationLevel: null, religion: null });
     expect(screen.queryByText('본인 입력')).toBeNull();
