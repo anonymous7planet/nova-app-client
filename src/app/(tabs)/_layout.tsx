@@ -34,6 +34,8 @@ const TAB_BAR_HEIGHT = 62;
 
 /** 0 이면 숫자를 붙이지 않는다 */
 const toBadge = (count: number) => (count > 99 ? '99+' : count || undefined);
+/** 배지는 아이콘 너비 안에 놓여, 너비를 정해 주지 않으면 "99+" 가 잘린다 */
+const WIDE_BADGE_WIDTH = 32;
 
 export default function TabLayout() {
   const { t } = useTranslation();
@@ -59,6 +61,11 @@ export default function TabLayout() {
     active.forEach((query) => void query.refetch());
   });
 
+  const badgeStyle = (count: number) => ({
+    backgroundColor: colors.danger,
+    ...(count > 99 && { minWidth: WIDE_BADGE_WIDTH, fontSize: 11 }),
+  });
+
   return (
     <Tabs
       screenOptions={{
@@ -76,7 +83,6 @@ export default function TabLayout() {
         tabBarLabelStyle: { fontSize: 12, lineHeight: 18 },
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors['muted-foreground'],
-        tabBarBadgeStyle: { backgroundColor: colors.danger },
       }}
     >
       <Tabs.Screen
@@ -89,6 +95,7 @@ export default function TabLayout() {
           title: t('nav.friends'),
           tabBarIcon: ICONS.friends,
           tabBarBadge: toBadge(requestCount),
+          tabBarBadgeStyle: badgeStyle(requestCount),
         }}
       />
       <Tabs.Screen
@@ -97,6 +104,7 @@ export default function TabLayout() {
           title: t('nav.chats'),
           tabBarIcon: ICONS.chats,
           tabBarBadge: toBadge(unreadCount),
+          tabBarBadgeStyle: badgeStyle(unreadCount),
         }}
       />
       <Tabs.Screen name="me" options={{ title: t('nav.me'), tabBarIcon: ICONS.me }} />

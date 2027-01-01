@@ -110,7 +110,8 @@
     "error": {
       "files": "请至少上传一个证据文件。",
       "description": "选择其他原因时请填写说明。"
-    }
+    },
+    "showRules": "查看使用限制规则"
   },
   "preference": {
     "notice": "条件设置得越详细，就越能优先遇到接近理想型的人。",
@@ -277,7 +278,14 @@
     "endsAt": "结束",
     "alertTitle": "您有新的处罚",
     "alertMessage": "请查看原因和违规分数。",
-    "alertOpen": "查看"
+    "alertOpen": "查看",
+    "rules": {
+      "title": "使用限制规则",
+      "suspension": "被停用后，找朋友、约会和相亲功能均无法使用。",
+      "deposit": "相亲中收到的举报一经确认将扣除保证金，第3次违规将被永久停用。",
+      "otherModes": "找朋友和约会中收到的举报不会扣除保证金。",
+      "severe": "严重违规即使是第一次也可能被永久停用。"
+    }
   },
   "survey": {
     "title": "今日问题",

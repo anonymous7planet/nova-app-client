@@ -7,13 +7,19 @@ import { Card } from '@/shared/ui/Card';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { InfoRow } from '@/shared/ui/InfoRow';
 import type { Sanctions } from '../model/types';
+import { SanctionRules } from './SanctionRules';
 
 export function SanctionList({ currentPoints, sanctions }: Sanctions) {
   const { t } = useTranslation('member');
   const format = useFormatter();
 
   if (sanctions.length === 0) {
-    return <EmptyState icon="shield-checkmark-outline" message={t('sanction.empty')} />;
+    return (
+      <View className="gap-3">
+        <EmptyState icon="shield-checkmark-outline" message={t('sanction.empty')} />
+        <SanctionRules />
+      </View>
+    );
   }
   return (
     <View className="gap-3">
@@ -36,6 +42,7 @@ export function SanctionList({ currentPoints, sanctions }: Sanctions) {
           )}
         </Card>
       ))}
+      <SanctionRules />
     </View>
   );
 }

@@ -110,7 +110,8 @@
     "error": {
       "files": "Attach at least one file.",
       "description": "Please describe the reason."
-    }
+    },
+    "showRules": "View usage restriction rules"
   },
   "preference": {
     "notice": "The more details you set, the sooner you can meet someone close to your ideal.",
@@ -277,7 +278,14 @@
     "endsAt": "End",
     "alertTitle": "You have a new sanction",
     "alertMessage": "Please check the reason and points.",
-    "alertOpen": "View"
+    "alertOpen": "View",
+    "rules": {
+      "title": "Usage restriction rules",
+      "suspension": "While suspended, you cannot use friend finding, dating or matchmaking.",
+      "deposit": "When a report from matchmaking is confirmed, your deposit is reduced. A third violation means a permanent ban.",
+      "otherModes": "Reports from friend finding or dating do not reduce your deposit.",
+      "severe": "A serious violation can lead to a permanent ban even the first time."
+    }
   },
   "survey": {
     "title": "Today's questions",

@@ -21,16 +21,25 @@ const submitButton = () => screen.getByRole('button', { name: '신고하기' });
 async function openForm(...files: ReturnType<typeof picked>[]) {
   jest.mocked(pickImages).mockResolvedValue(files);
   const onDone = jest.fn();
-  const { user } = await renderWithProviders(<ReportForm userUuid="uuid-jiwoo" onDone={onDone} />);
+  const onShowRules = jest.fn();
+  const { user } = await renderWithProviders(
+    <ReportForm userUuid="uuid-jiwoo" onDone={onDone} onShowRules={onShowRules} />,
+  );
   const choose = async (reason: string) => {
     await user.press(screen.getByRole('button', { name: '신고 사유' }));
     await user.press(await screen.findByRole('radio', { name: reason }));
   };
   const attach = () => user.press(screen.getByRole('button', { name: '사진 추가' }));
-  return { user, onDone, choose, attach };
+  return { user, onDone, onShowRules, choose, attach };
 }
 
 describe('ReportForm', () => {
+  it('이용 제한 규칙을 열 수 있다', async () => {
+    const { user, onShowRules } = await openForm();
+    await user.press(screen.getByRole('button', { name: '이용 제한 규칙 보기' }));
+    expect(onShowRules).toHaveBeenCalled();
+  });
+
   it('사유와 증거가 없으면 보내지 않고, 기타는 내용도 받는다', async () => {
     const sent = reply('post', '/api/member/v1/reports', null);
     const { user, choose } = await openForm();
