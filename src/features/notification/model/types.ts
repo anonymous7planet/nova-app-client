@@ -16,6 +16,14 @@ export interface AppNotification {
   notifiedAt: string;
 }
 
+/** 알림 받기 설정. 끈 종류는 알림함에도 쌓이지 않는다. 계정 알림은 끌 수 없다 */
+export interface NotificationSettingsValue {
+  meeting: boolean;
+  friendChat: boolean;
+  introduction: boolean;
+  notice: boolean;
+}
+
 export interface NotificationPage {
   notifications: AppNotification[];
   unreadCount: number;

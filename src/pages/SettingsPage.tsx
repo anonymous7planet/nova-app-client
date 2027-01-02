@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { AgreementSettings } from '@/features/account';
 import { useAuthStore, useLogoutAll } from '@/features/auth';
+import { NotificationSettings } from '@/features/notification';
 import { useMyInfo } from '@/features/profile';
 import { ThemeSettings } from '@/features/settings';
 import { env } from '@/shared/config/env';
@@ -51,6 +52,9 @@ function AccountSettings() {
 
   return (
     <>
+      <Card title={t('settings.notifications.title')}>
+        <NotificationSettings />
+      </Card>
       <Card title={t('settings.agreements.title')}>
         <QueryView query={myInfo}>
           {({ account }) => <AgreementSettings agreements={account.agreements} />}

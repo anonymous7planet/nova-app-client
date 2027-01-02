@@ -13,7 +13,10 @@
       "SIGNUP_REJECTED": "登録が差し戻されました。理由をご確認ください。",
       "SANCTIONED": "利用制裁を受けました。内容をご確認ください。",
       "INQUIRY_ANSWERED": "お問い合わせに回答がありました。",
-      "NEW_RECOMMENDATION": "新しい会員{{nickname}}さんが紹介されました。"
+      "NEW_RECOMMENDATION": "新しい会員{{nickname}}さんが紹介されました。",
+      "NEW_CHAT": "新しいメッセージがあります。",
+      "TODAY_RECOMMENDATION": "今日の紹介が届きました。",
+      "TODAY_SURVEY": "今日のお見合い質問が公開されました。"
     }
   },
   "inquiry": {

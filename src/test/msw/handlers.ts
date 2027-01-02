@@ -33,6 +33,12 @@ const GET_RESPONSES: Record<string, unknown> = {
     dailyAvailable: true,
   },
   '/api/member/v1/members/me': MY_INFO,
+  '/api/member/v1/notifications/settings': {
+    meeting: true,
+    friendChat: true,
+    introduction: true,
+    notice: true,
+  },
   '/api/member/v1/members/me/profile-images': [],
   '/api/member/v1/members/me/approval': APPROVED,
   '/api/member/v1/members/me/modes': DATE_MODES,
