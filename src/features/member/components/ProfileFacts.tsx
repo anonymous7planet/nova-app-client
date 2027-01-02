@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import { Card } from '@/shared/ui/Card';
 import { CodeNames } from '@/shared/ui/CodeNames';
-import type { MatchInfo, MemberProfile } from '../model/types';
+import type { BasicInfo, MatchInfo, MemberProfile } from '../model/types';
 
 /** 회원이 글로 적은 칸. 공개하지 않았으면 서버가 보내지 않는다 */
 const TEXT_FACTS = [
@@ -17,21 +17,31 @@ const TEXT_FACTS = [
   'graduateSchool',
   'graduateMajor',
 ] as const;
-const isText = (name: FactName) => (TEXT_FACTS as readonly FactName[]).includes(name);
+const isText = (name: FactName) =>
+  name === 'height' || (TEXT_FACTS as readonly FactName[]).includes(name);
 
 /** 서버 코드 이름과 같은 칸. 글로 적은 칸과, 코드가 아니라 `Y`·`N` 인 자녀 여부는 따로 그린다 */
-type FactName = 'educationLevel' | 'religion' | keyof MatchInfo | (typeof TEXT_FACTS)[number];
+type FactName =
+  'educationLevel' | 'religion' | keyof BasicInfo | keyof MatchInfo | (typeof TEXT_FACTS)[number];
 type Fact = readonly [FactName, string | null | undefined];
 
 export function ProfileFacts({ profile }: { profile: MemberProfile }) {
   const { t } = useTranslation('member');
   // 나와 상대가 모두 맞선 회원일 때만 온다
   const match = profile.matchInfo;
+  const basic = profile.basicInfo;
   return (
     <>
       <FactCard
         title={t('profile.basic')}
         facts={[
+          ['height', basic?.height == null ? null : String(basic.height)],
+          ['bodyType', basic?.bodyType],
+          ['mbti', basic?.mbti],
+          ['bloodType', basic?.bloodType],
+          ['jobCategory', basic?.jobCategory],
+          ['smoker', basic?.smoker],
+          ['drinker', basic?.drinker],
           ['educationLevel', profile.educationLevel],
           ['incomeRange', match?.incomeRange],
           ['religion', profile.religion],
@@ -77,8 +87,8 @@ function FactCard({ title, facts }: { title: string; facts: readonly Fact[] }) {
             <Text className="text-base font-semibold text-foreground">
               {isText(name) ? (
                 value
-              ) : name === 'hasChildren' ? (
-                t(value === 'Y' ? 'profile.hasChildren.Y' : 'profile.hasChildren.N')
+              ) : name === 'hasChildren' || name === 'smoker' || name === 'drinker' ? (
+                t(`profile.${name}.${value === 'Y' ? 'Y' : 'N'}`)
               ) : (
                 <CodeNames enumName={name} codes={[value]} />
               )}

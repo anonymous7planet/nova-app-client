@@ -28,7 +28,24 @@
     },
     "specialties": "Talents",
     "career": "Work & school",
-    "enlarge": "Enlarge photo {{number}}"
+    "enlarge": "Enlarge photo {{number}}",
+    "smoker": {
+      "Y": "Yes",
+      "N": "No"
+    },
+    "drinker": {
+      "Y": "Yes",
+      "N": "No"
+    },
+    "trust": {
+      "title": "Trust information",
+      "photoReviewed": "Photos verified",
+      "answerRate": "Answers {{rate}}% of friend requests"
+    },
+    "reason": {
+      "hobbies": "Shared interests: {{count}}",
+      "conditions": "Your preferences matched: {{count}}"
+    }
   },
   "friend": {
     "tab": {
@@ -326,5 +343,10 @@
     "cancelConfirm": "Cancel your dating application?",
     "cancelled": "Your application was cancelled.",
     "rejected": "Your dating application was declined"
+  },
+  "lastActive": {
+    "TODAY": "Active today",
+    "WITHIN_3_DAYS": "Active within 3 days",
+    "WITHIN_WEEK": "Active within a week"
   }
 }

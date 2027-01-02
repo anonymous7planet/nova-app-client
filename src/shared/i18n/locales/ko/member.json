@@ -28,7 +28,24 @@
     },
     "specialties": "특기",
     "career": "직장·학교",
-    "enlarge": "사진 {{number}} 크게 보기"
+    "enlarge": "사진 {{number}} 크게 보기",
+    "smoker": {
+      "Y": "함",
+      "N": "안 함"
+    },
+    "drinker": {
+      "Y": "함",
+      "N": "안 함"
+    },
+    "trust": {
+      "title": "믿을 수 있는 정보",
+      "photoReviewed": "사진 확인 완료",
+      "answerRate": "친구 요청 답한 비율 {{rate}}%"
+    },
+    "reason": {
+      "hobbies": "겹치는 관심사 {{count}}개",
+      "conditions": "원하는 조건 {{count}}개가 맞아요"
+    }
   },
   "friend": {
     "tab": {
@@ -326,5 +343,10 @@
     "cancelConfirm": "소개팅 신청을 취소할까요?",
     "cancelled": "신청을 취소했습니다.",
     "rejected": "소개팅 신청이 반려되었어요"
+  },
+  "lastActive": {
+    "TODAY": "오늘 접속",
+    "WITHIN_3_DAYS": "3일 이내 접속",
+    "WITHIN_WEEK": "1주일 이내 접속"
   }
 }

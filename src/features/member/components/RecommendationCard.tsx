@@ -7,6 +7,7 @@ import { AuthImage } from '@/shared/ui/AuthImage';
 import { Badge } from '@/shared/ui/Badge';
 import { Icon } from '@/shared/ui/Icon';
 import type { MemberCard } from '../model/types';
+import { LastActive } from './LastActive';
 import { MatchScore } from './MatchScore';
 import { SimilarCategories } from './SimilarCategories';
 
@@ -44,6 +45,7 @@ export function RecommendationCard({ member, onPress }: RecommendationCardProps)
               <Text className="text-sm text-white">{member.city}</Text>
             </View>
           )}
+          <LastActive value={member.lastActive} />
         </LinearGradient>
       </View>
       <View className="gap-3 p-5">
