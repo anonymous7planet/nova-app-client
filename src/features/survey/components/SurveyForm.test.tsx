@@ -4,14 +4,15 @@ import { MATCH_MODES, onePage, TODAY_SURVEY } from '@/test/msw/samples';
 import { renderWithProviders } from '@/test/render';
 import { SurveyAnswerList } from './SurveyAnswerList';
 import { SurveyForm } from './SurveyForm';
+import type { SurveyQuestion } from '../model/types';
 
 const TODAY = '/api/member/v1/surveys/today';
 const onClose = jest.fn();
 
-async function openForm() {
+async function openForm(questions: SurveyQuestion[] = TODAY_SURVEY.questions) {
   reply('get', '/api/member/v1/members/me/modes', MATCH_MODES);
   const { user } = await renderWithProviders(
-    <SurveyForm questions={TODAY_SURVEY.questions} onClose={onClose} />,
+    <SurveyForm questions={questions} onClose={onClose} />,
   );
   const choose = (name: string) => user.press(screen.getByRole('radio', { name }));
   const submit = async () => {
@@ -54,6 +55,26 @@ describe('SurveyForm', () => {
     expect(onClose).not.toHaveBeenCalled();
   });
 
+  it('주관식은 글을 적어야 낼 수 있고, 앞뒤 공백은 빼고 보낸다', async () => {
+    const sent = reply('post', TODAY, { ...TODAY_SURVEY, submitted: true, questions: [] });
+    const { user, submit } = await openForm([
+      {
+        questionId: 3,
+        category: 'LIFE',
+        question: '어떻게 살고 싶나요?',
+        type: 'TEXT',
+        choices: [],
+      },
+    ]);
+    const input = screen.getByLabelText('어떻게 살고 싶나요?');
+    await user.type(input, '   ');
+    expect(screen.getByRole('button', { name: '제출하기' })).toBeDisabled();
+    await user.type(input, '조용히  ');
+    await submit();
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0]?.body).toEqual({ answers: [{ questionId: 3, text: '조용히' }] });
+  });
+
   it('나중에 하기를 누르면 보내지 않고 닫는다', async () => {
     const sent = reply('post', TODAY, null);
     const { user } = await openForm();
@@ -75,5 +96,16 @@ describe('SurveyAnswerList', () => {
     expect(screen.getByText('돈')).toBeOnTheScreen();
     expect(screen.getByText('2026-12-24')).toBeOnTheScreen();
     expect(screen.queryByText('각자 관리하기')).toBeNull();
+  });
+
+  it('주관식은 내가 적은 글을 보여 준다', async () => {
+    const question = { ...TODAY_SURVEY.questions[0], type: 'TEXT', choices: [] };
+    reply(
+      'get',
+      '/api/member/v1/surveys/answers',
+      onePage([{ question, choiceNo: null, text: '조용히 살고 싶어요', surveyDate: '2026-12-24' }]),
+    );
+    await renderWithProviders(<SurveyAnswerList />);
+    expect(await screen.findByText('조용히 살고 싶어요')).toBeOnTheScreen();
   });
 });

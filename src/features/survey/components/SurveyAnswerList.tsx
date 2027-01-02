@@ -21,9 +21,14 @@ export function SurveyAnswerList() {
   );
 }
 
-function AnswerRow({ answer: { question, choiceNo, surveyDate } }: { answer: MySurveyAnswer }) {
+function AnswerRow({
+  answer: { question, choiceNo, text, surveyDate },
+}: {
+  answer: MySurveyAnswer;
+}) {
   const format = useFormatter();
-  const chosen = question.choices.find((choice) => choice.choiceNo === choiceNo);
+  // 객관식은 고른 보기, 주관식은 적은 글
+  const answered = text ?? question.choices.find((choice) => choice.choiceNo === choiceNo)?.text;
   return (
     <View className="gap-2 border-b border-border px-4 py-4">
       <View className="flex-row items-center gap-2">
@@ -31,10 +36,10 @@ function AnswerRow({ answer: { question, choiceNo, surveyDate } }: { answer: MyS
         <Text className="text-xs text-muted-foreground">{format.date(surveyDate)}</Text>
       </View>
       <Text className="text-base font-medium text-foreground">{question.question}</Text>
-      {chosen && (
+      {answered && (
         <View className="flex-row items-center gap-1.5">
           <Icon name="checkmark-circle" size={18} className="text-primary" />
-          <Text className="flex-1 text-base text-foreground">{chosen.text}</Text>
+          <Text className="flex-1 text-base text-foreground">{answered}</Text>
         </View>
       )}
     </View>
