@@ -57,6 +57,21 @@ describe('NotificationList', () => {
     expect(mockPush).toHaveBeenCalledWith('/members/uuid-jiwoo');
   });
 
+  it.each([
+    ['NEW_CHAT', '새 대화가 있어요.', '/chats/7'],
+    ['TODAY_RECOMMENDATION', '오늘의 소개가 도착했어요.', '/'],
+    ['TODAY_SURVEY', '오늘의 맞선 질문이 열렸어요.', '/survey'],
+  ])('%s 알림을 누르면 그 화면으로 간다', async (type, message, href) => {
+    reply('get', LIST, {
+      notifications: [notification(6, type, { referenceId: type === 'NEW_CHAT' ? 7 : null })],
+      unreadCount: 0,
+      nextBefore: null,
+    });
+    const { user } = await renderWithProviders(<NotificationList />);
+    await user.press(await screen.findByText(message));
+    expect(mockPush).toHaveBeenCalledWith(href);
+  });
+
   it('nextBefore 로 지난 알림을 이어 받는다', async () => {
     server.use(
       http.get(API(LIST), ({ request }) => {

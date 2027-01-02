@@ -1,4 +1,4 @@
-import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { notificationApi } from '../api/notificationApi';
 
@@ -42,4 +42,18 @@ export function useNotifications() {
   }, [latestId, hasUnread, queryClient]);
 
   return query;
+}
+
+const SETTINGS_KEY = ['notifications', 'settings'] as const;
+
+export function useNotificationSettings() {
+  return useQuery({ queryKey: SETTINGS_KEY, queryFn: notificationApi.settings });
+}
+
+export function useUpdateNotificationSettings() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: notificationApi.updateSettings,
+    onSuccess: (settings) => queryClient.setQueryData(SETTINGS_KEY, settings),
+  });
 }

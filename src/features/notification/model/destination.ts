@@ -26,6 +26,12 @@ const KINDS: Record<string, NotificationKind | undefined> = {
   DATING_APPROVED: { icon: 'checkmark-circle-outline', href: () => '/modes' },
   DATING_REJECTED: { icon: 'alert-circle-outline', href: () => '/modes' },
   SANCTIONED: { icon: 'shield-outline', href: () => '/sanctions' },
+  NEW_CHAT: {
+    icon: 'chatbubble-outline',
+    href: ({ referenceId: id }) => (id === null ? '/chats' : `/chats/${id}`),
+  },
+  TODAY_RECOMMENDATION: { icon: 'sparkles-outline', href: () => '/' },
+  TODAY_SURVEY: { icon: 'help-circle-outline', href: () => '/survey' },
   INQUIRY_ANSWERED: {
     icon: 'chatbox-ellipses-outline',
     href: ({ referenceId: id }) => (id === null ? '/inquiries' : `/inquiries/${id}`),

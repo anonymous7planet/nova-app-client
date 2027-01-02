@@ -105,6 +105,13 @@
       "locationDesc": "近くの会員のおすすめなどに位置情報を使います。",
       "marketing": "マーケティング情報の受信",
       "marketingDesc": "イベント・特典のお知らせを受け取ります。"
+    },
+    "notifications": {
+      "title": "通知",
+      "meeting": "集まり",
+      "friendChat": "友だち・チャット",
+      "introduction": "紹介",
+      "notice": "お知らせ"
     }
   },
   "profile": {

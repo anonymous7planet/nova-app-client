@@ -13,7 +13,10 @@
       "SIGNUP_REJECTED": "Your sign-up was declined. Please check the reason.",
       "SANCTIONED": "You received a sanction. Please check the details.",
       "INQUIRY_ANSWERED": "Your inquiry has been answered.",
-      "NEW_RECOMMENDATION": "You've been introduced to a new member, {{nickname}}."
+      "NEW_RECOMMENDATION": "You've been introduced to a new member, {{nickname}}.",
+      "NEW_CHAT": "You have a new message.",
+      "TODAY_RECOMMENDATION": "Today’s introductions are here.",
+      "TODAY_SURVEY": "Today’s matchmaking questions are open."
     }
   },
   "inquiry": {

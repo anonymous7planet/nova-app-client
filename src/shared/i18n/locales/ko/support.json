@@ -13,7 +13,10 @@
       "SIGNUP_REJECTED": "가입이 반려되었습니다. 사유를 확인해 주세요.",
       "SANCTIONED": "이용 제재를 받았습니다. 내용을 확인해 주세요.",
       "INQUIRY_ANSWERED": "문의에 답변이 달렸습니다.",
-      "NEW_RECOMMENDATION": "새로운 회원 {{nickname}}님이 소개됐어요."
+      "NEW_RECOMMENDATION": "새로운 회원 {{nickname}}님이 소개됐어요.",
+      "NEW_CHAT": "새 대화가 있어요.",
+      "TODAY_RECOMMENDATION": "오늘의 소개가 도착했어요.",
+      "TODAY_SURVEY": "오늘의 맞선 질문이 열렸어요."
     }
   },
   "inquiry": {

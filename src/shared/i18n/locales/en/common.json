@@ -105,6 +105,13 @@
       "locationDesc": "Your location is used for nearby recommendations.",
       "marketing": "Marketing messages",
       "marketingDesc": "Receive news about events and offers."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "meeting": "Meetups",
+      "friendChat": "Friends & chat",
+      "introduction": "Introductions",
+      "notice": "Notices"
     }
   },
   "profile": {

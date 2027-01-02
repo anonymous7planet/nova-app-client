@@ -105,6 +105,13 @@
       "locationDesc": "가까운 회원 추천 등에 위치를 사용합니다.",
       "marketing": "마케팅 정보 수신",
       "marketingDesc": "이벤트·혜택 소식을 받습니다."
+    },
+    "notifications": {
+      "title": "알림",
+      "meeting": "모임",
+      "friendChat": "친구·채팅",
+      "introduction": "소개",
+      "notice": "공지"
     }
   },
   "profile": {

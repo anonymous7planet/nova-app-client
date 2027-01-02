@@ -105,6 +105,13 @@
       "locationDesc": "用于推荐附近的会员等。",
       "marketing": "接收营销信息",
       "marketingDesc": "接收活动和优惠消息。"
+    },
+    "notifications": {
+      "title": "通知",
+      "meeting": "聚会",
+      "friendChat": "好友与聊天",
+      "introduction": "推荐",
+      "notice": "公告"
     }
   },
   "profile": {
