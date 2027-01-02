@@ -50,6 +50,7 @@ export const JIWOO_PROFILE: MemberProfile = {
   educationLevel: 'UNIVERSITY',
   religion: 'NONE',
   matchInfo: null,
+  canRequest: true,
   specialties: [],
   companyName: null,
   kindergarten: null,
@@ -80,6 +81,8 @@ export const JIWOO_ROOM: ChatRoom = {
   lastActiveAt: '2026-12-24 20:12:00',
   unreadCount: 2,
   sendable: true,
+  endsAt: null,
+  myTurn: false,
 };
 
 export const MY_INFO: MyInfo = {

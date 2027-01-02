@@ -8,6 +8,8 @@ export interface Conversation {
   hasOlder: boolean;
   partnerReadMessageId: number;
   sendable: boolean;
+  endsAt: string | null;
+  myTurn: boolean;
 }
 
 /** 번호로 중복을 없애고 순서를 맞춘다. 보내기 응답과 새 대화 확인이 같은 대화를 함께 가져올 수 있다 */
@@ -36,6 +38,8 @@ export function addNewer(conversation: Conversation, page: ChatMessages): Conver
     // 응답 순서가 바뀌어도 "읽음" 표시가 뒤로 돌아가지 않게 한다
     partnerReadMessageId: Math.max(conversation.partnerReadMessageId, page.partnerReadMessageId),
     sendable: page.sendable,
+    endsAt: page.endsAt,
+    myTurn: page.myTurn,
   };
 }
 

@@ -61,9 +61,16 @@ describe('NotificationList', () => {
     ['NEW_CHAT', '새 대화가 있어요.', '/chats/7'],
     ['TODAY_RECOMMENDATION', '오늘의 소개가 도착했어요.', '/'],
     ['TODAY_SURVEY', '오늘의 맞선 질문이 열렸어요.', '/survey'],
+    ['MATCH_APPROVED', '맞선이 승인되었습니다.', '/modes'],
+    ['CHAT_ENDING', '말이 없는 대화가 곧 끝나요.', '/chats/7'],
+    ['INACTIVITY', '23일 동안 접속하지 않으셨어요.', '/'],
   ])('%s 알림을 누르면 그 화면으로 간다', async (type, message, href) => {
     reply('get', LIST, {
-      notifications: [notification(6, type, { referenceId: type === 'NEW_CHAT' ? 7 : null })],
+      notifications: [
+        notification(6, type, {
+          referenceId: type.includes('CHAT') ? 7 : type === 'INACTIVITY' ? 23 : null,
+        }),
+      ],
       unreadCount: 0,
       nextBefore: null,
     });

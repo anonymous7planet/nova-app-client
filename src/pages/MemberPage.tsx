@@ -35,6 +35,7 @@ export default function MemberPage() {
             mode="DATING"
             // 친구가 되면 방이 생기고, 삭제해도 방은 남는다
             wasFriend={room?.sendable === false}
+            canRequest={profile.data.canRequest}
             onChat={openChat}
           />
         )

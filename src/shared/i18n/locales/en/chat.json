@@ -9,7 +9,10 @@
     "notSendable": "You are no longer friends, so you cannot send messages. Past messages are still visible.",
     "openProfile": "View profile",
     "emptyFriend": "Chats with friends you meet at gatherings will appear here.",
-    "menu": "More"
+    "menu": "More",
+    "myTurn": "It’s your turn to reply",
+    "myTurnShort": "Your turn",
+    "endsAt": "This chat ends if no one writes by {{date}}"
   },
   "message": {
     "read": "Read",

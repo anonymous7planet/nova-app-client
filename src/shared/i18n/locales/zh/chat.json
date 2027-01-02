@@ -9,7 +9,10 @@
     "notSendable": "你们已不是好友，无法发送消息，但可以查看以往记录。",
     "openProfile": "查看资料",
     "emptyFriend": "与聚会中认识的朋友的聊天会显示在这里。",
-    "menu": "更多"
+    "menu": "更多",
+    "myTurn": "轮到你回复了",
+    "myTurnShort": "轮到你",
+    "endsAt": "如果 {{date}} 前没有消息，聊天将结束"
   },
   "message": {
     "read": "已读",

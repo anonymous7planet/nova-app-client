@@ -16,7 +16,14 @@
       "NEW_RECOMMENDATION": "새로운 회원 {{nickname}}님이 소개됐어요.",
       "NEW_CHAT": "새 대화가 있어요.",
       "TODAY_RECOMMENDATION": "오늘의 소개가 도착했어요.",
-      "TODAY_SURVEY": "오늘의 맞선 질문이 열렸어요."
+      "TODAY_SURVEY": "오늘의 맞선 질문이 열렸어요.",
+      "MATCH_APPROVED": "맞선이 승인되었습니다.",
+      "MATCH_REJECTED": "맞선 신청이 반려되었습니다.",
+      "DATING_ENDING_SOON": "소개팅 이용이 곧 끝나요.",
+      "DATING_AGE_ENDED": "나이 제한으로 소개팅 이용이 끝났어요.",
+      "CHAT_ENDING": "말이 없는 대화가 곧 끝나요.",
+      "CHAT_ENDED": "말이 없어 대화가 끝났어요.",
+      "INACTIVITY": "{{days}}일 동안 접속하지 않으셨어요."
     }
   },
   "inquiry": {

@@ -74,7 +74,8 @@ export function useConversation(roomId: number, isActive: boolean) {
   });
 
   const onSent = (message: ChatMessage) => {
-    update((latest) => addMessages(latest, [message]));
+    // 방금 내가 보냈으니 내 차례가 아니다. 끝나는 시각은 다음 확인에서 받는다
+    update((latest) => ({ ...addMessages(latest, [message]), myTurn: false }));
     void queryClient.invalidateQueries({ queryKey: CHAT_ROOMS_KEY });
   };
   const onSendError = (error: unknown) => {

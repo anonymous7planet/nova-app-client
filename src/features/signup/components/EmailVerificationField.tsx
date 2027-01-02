@@ -33,6 +33,7 @@ const codeSchema = rules.verificationCode();
 const EMAIL_ERRORS = new Set<string>([
   SIGNUP_ERROR.EMAIL_ALREADY_EXISTS,
   SIGNUP_ERROR.REJOIN_NOT_ALLOWED,
+  SIGNUP_ERROR.REJOIN_RESTRICTED_UNTIL,
 ]);
 /** 인증번호 칸에 보여 줄 서버 오류 */
 const CODE_ERRORS = new Set<string>([SIGNUP_ERROR.CODE_INVALID, SIGNUP_ERROR.CODE_EXPIRED]);

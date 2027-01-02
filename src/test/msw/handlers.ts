@@ -43,6 +43,15 @@ const GET_RESPONSES: Record<string, unknown> = {
   '/api/member/v1/members/me/approval': APPROVED,
   '/api/member/v1/members/me/modes': DATE_MODES,
   '/api/system/v1/codes/regions': { 서울: ['종로구', '마포구', '강남구'], 경기: ['성남시'] },
+  '/api/member/v1/members/me/match-application': {
+    status: 'APPROVED',
+    approved: true,
+    rejectType: null,
+    rejectedReason: null,
+    appliedAt: null,
+    reapplyAvailableOn: null,
+    appealStatus: null,
+  },
   '/api/member/v1/members/me/dating-application': {
     status: 'APPROVED',
     approved: true,

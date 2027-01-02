@@ -6,8 +6,17 @@ const base: Conversation = {
   hasOlder: true,
   partnerReadMessageId: 5,
   sendable: true,
+  endsAt: null,
+  myTurn: false,
 };
-const page = { messages: [], hasMore: false, partnerReadMessageId: 0, sendable: true };
+const page = {
+  messages: [],
+  hasMore: false,
+  partnerReadMessageId: 0,
+  sendable: true,
+  endsAt: null,
+  myTurn: false,
+};
 const ids = ({ messages }: Conversation) => messages.map((message) => message.messageId);
 
 describe('대화 합치기', () => {

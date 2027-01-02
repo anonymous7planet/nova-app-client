@@ -44,6 +44,7 @@ export function ChatRoomList({ mode, rooms, onOpenRoom }: ChatRoomListProps) {
               <Text className="text-xs text-muted-foreground">
                 {format.fromNow(item.lastActiveAt)}
               </Text>
+              {item.myTurn && <Badge className="self-end">{t('room.myTurnShort')}</Badge>}
               {item.unreadCount > 0 && (
                 <Badge tone="danger" className="self-end">
                   {item.unreadCount > 99 ? '99+' : item.unreadCount}

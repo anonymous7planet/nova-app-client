@@ -13,6 +13,8 @@ export interface RelationButtonsProps {
   mode: MemberMode;
   /** 친구였다가 삭제한 사이인지 */
   wasFriend: boolean;
+  /** 서버가 지금은 요청할 수 없다고 하면 false. 이유는 알려 주지 않는다 */
+  canRequest?: boolean;
   /** 없으면 친구일 때 버튼을 보여 주지 않는다 (이미 채팅방 안) */
   onChat?: () => void;
 }
@@ -22,6 +24,7 @@ export function RelationButtons({
   nickname,
   mode,
   wasFriend,
+  canRequest = true,
   onChat,
 }: RelationButtonsProps) {
   const { t } = useTranslation('member');
@@ -89,6 +92,7 @@ export function RelationButtons({
         <Button
           className="flex-1"
           loading={actions.isPending}
+          disabled={!canRequest}
           onPress={() => actions.request(userUuid, mode)}
         >
           {t('friend.request')}

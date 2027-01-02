@@ -16,7 +16,14 @@
       "NEW_RECOMMENDATION": "You've been introduced to a new member, {{nickname}}.",
       "NEW_CHAT": "You have a new message.",
       "TODAY_RECOMMENDATION": "Today’s introductions are here.",
-      "TODAY_SURVEY": "Today’s matchmaking questions are open."
+      "TODAY_SURVEY": "Today’s matchmaking questions are open.",
+      "MATCH_APPROVED": "You have been approved for matchmaking.",
+      "MATCH_REJECTED": "Your matchmaking application was not approved.",
+      "DATING_ENDING_SOON": "Your dating service will end soon.",
+      "DATING_AGE_ENDED": "Your dating service has ended due to the age limit.",
+      "CHAT_ENDING": "A quiet chat is about to end.",
+      "CHAT_ENDED": "A chat ended because it went quiet.",
+      "INACTIVITY": "You haven’t visited for {{days}} days."
     }
   },
   "inquiry": {

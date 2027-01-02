@@ -161,6 +161,15 @@ export function useDatingApplication(enabled: boolean) {
   });
 }
 
+/** 맞선 신청 상태. 서류·보증금 기능이 생길 때까지 앱에서 신청은 받지 않는다 */
+export function useMatchApplication(enabled: boolean) {
+  return useQuery({
+    queryKey: ['account', 'matchApplication'],
+    queryFn: accountApi.getMatchApplication,
+    enabled,
+  });
+}
+
 function useDatingApplicationMutation<T>(mutationFn: (value: T) => Promise<unknown>) {
   const queryClient = useQueryClient();
   return useMutation({
