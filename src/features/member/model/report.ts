@@ -8,6 +8,8 @@ export const REPORT_REASONS = [
   'THREAT',
   'SEXUAL_HARASSMENT',
   'FAKE_PROFILE',
+  'MONEY_SCAM',
+  'SOLICITATION',
   'OTHER',
 ] as const;
 export const REPORT_RULE = { maxFiles: 5, maxDescription: 1000 } as const;

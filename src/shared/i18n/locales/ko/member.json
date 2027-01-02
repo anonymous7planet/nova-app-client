@@ -118,6 +118,8 @@
       "THREAT": "협박",
       "SEXUAL_HARASSMENT": "성희롱",
       "FAKE_PROFILE": "허위 프로필",
+      "MONEY_SCAM": "금전 요구·사기",
+      "SOLICITATION": "영업·종교 권유",
       "OTHER": "기타"
     },
     "description": "자세한 내용",

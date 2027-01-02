@@ -68,6 +68,22 @@ describe('ReportForm', () => {
     expect(form.getAll('files')).toHaveLength(2);
   });
 
+  it.each([
+    ['금전 요구·사기', 'MONEY_SCAM'],
+    ['영업·종교 권유', 'SOLICITATION'],
+  ])('%s 사유로 신고한다', async (label, code) => {
+    const sent = reply('post', '/api/member/v1/reports', null);
+    const { user, onDone, choose, attach } = await openForm(picked('a.jpg'));
+    await choose(label);
+    await attach();
+    await user.press(submitButton());
+    await screen.findByText('신고할까요?');
+    await user.press(screen.getAllByRole('button', { name: '신고하기' }).at(-1)!);
+    await waitFor(() => expect(onDone).toHaveBeenCalled());
+    const form = sent[0]?.body as FormData;
+    expect(form.get('reasonCode')).toBe(code);
+  });
+
   it('10MB가 넘거나 받지 않는 형식이면 목록에 넣지 않는다', async () => {
     const { attach } = await openForm(picked('big.jpg', 11 * 1024 * 1024), picked('run.exe'));
     await attach();

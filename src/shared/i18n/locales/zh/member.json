@@ -118,6 +118,8 @@
       "THREAT": "威胁",
       "SEXUAL_HARASSMENT": "性骚扰",
       "FAKE_PROFILE": "虚假资料",
+      "MONEY_SCAM": "索要钱财或诈骗",
+      "SOLICITATION": "推销或传教",
       "OTHER": "其他"
     },
     "description": "详细说明",

@@ -118,6 +118,8 @@
       "THREAT": "Threats",
       "SEXUAL_HARASSMENT": "Sexual harassment",
       "FAKE_PROFILE": "Fake profile",
+      "MONEY_SCAM": "Money requests or scams",
+      "SOLICITATION": "Sales or religious recruiting",
       "OTHER": "Other"
     },
     "description": "Details",
