@@ -23,6 +23,10 @@ export interface ChatRoom {
   unreadCount: number;
   /** 친구를 삭제했으면 false. 다시 친구가 되면 이 방을 이어서 쓴다 */
   sendable: boolean;
+  /** 말이 없으면 대화가 끝나는 시각. 소개팅·맞선에서 친구인 동안만 있다 */
+  endsAt: string | null;
+  /** 내가 답할 차례인지 */
+  myTurn: boolean;
 }
 
 export interface ChatMessages {
@@ -33,4 +37,6 @@ export interface ChatMessages {
   /** 상대가 읽은 마지막 대화 번호. 없으면 0 */
   partnerReadMessageId: number;
   sendable: boolean;
+  endsAt: string | null;
+  myTurn: boolean;
 }

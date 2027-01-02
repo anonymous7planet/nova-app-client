@@ -70,6 +70,7 @@ function NotificationRow({ notification }: { notification: AppNotification }) {
           {t(`notification.type.${notification.type}`, {
             // 탈퇴한 회원처럼 상대 정보가 비어 올 수 있다
             nickname: notification.member?.nickname ?? t('notification.unknownMember'),
+            days: notification.referenceId,
           })}
         </Text>
         <Text className="text-xs text-muted-foreground">

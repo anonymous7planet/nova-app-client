@@ -25,6 +25,20 @@ const KINDS: Record<string, NotificationKind | undefined> = {
   SIGNUP_REJECTED: { icon: 'alert-circle-outline', href: () => '/approval' },
   DATING_APPROVED: { icon: 'checkmark-circle-outline', href: () => '/modes' },
   DATING_REJECTED: { icon: 'alert-circle-outline', href: () => '/modes' },
+  MATCH_APPROVED: { icon: 'checkmark-circle-outline', href: () => '/modes' },
+  MATCH_REJECTED: { icon: 'alert-circle-outline', href: () => '/modes' },
+  DATING_ENDING_SOON: { icon: 'time-outline', href: () => '/modes' },
+  DATING_AGE_ENDED: { icon: 'information-circle-outline', href: () => '/modes' },
+  CHAT_ENDING: {
+    icon: 'time-outline',
+    href: ({ referenceId: id }) => (id === null ? '/chats' : `/chats/${id}`),
+  },
+  CHAT_ENDED: {
+    icon: 'chatbubble-outline',
+    href: ({ referenceId: id }) => (id === null ? '/chats' : `/chats/${id}`),
+  },
+  /** referenceId 는 접속하지 않은 날 수 */
+  INACTIVITY: { icon: 'moon-outline', href: () => '/' },
   SANCTIONED: { icon: 'shield-outline', href: () => '/sanctions' },
   NEW_CHAT: {
     icon: 'chatbubble-outline',

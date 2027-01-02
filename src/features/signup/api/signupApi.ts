@@ -60,6 +60,8 @@ export const SIGNUP_ERROR = {
   AGE_NOT_ALLOWED: 'AUTH-403-09',
   /** 탈퇴 후 다시 가입할 수 없는 이메일 */
   REJOIN_NOT_ALLOWED: 'AUTH-403-01',
+  /** 재가입 대기 기간 (문구에 다시 가입할 수 있는 일시가 들어 있다) */
+  REJOIN_RESTRICTED_UNTIL: 'AUTH-403-10',
   /** 인증번호가 틀림 */
   CODE_INVALID: 'AUTH-400-04',
   /** 인증번호가 만료됐거나 5번 넘게 입력함 */

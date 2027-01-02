@@ -16,7 +16,14 @@
       "NEW_RECOMMENDATION": "新しい会員{{nickname}}さんが紹介されました。",
       "NEW_CHAT": "新しいメッセージがあります。",
       "TODAY_RECOMMENDATION": "今日の紹介が届きました。",
-      "TODAY_SURVEY": "今日のお見合い質問が公開されました。"
+      "TODAY_SURVEY": "今日のお見合い質問が公開されました。",
+      "MATCH_APPROVED": "お見合いが承認されました。",
+      "MATCH_REJECTED": "お見合いの申請は承認されませんでした。",
+      "DATING_ENDING_SOON": "恋活の利用がまもなく終了します。",
+      "DATING_AGE_ENDED": "年齢制限により恋活の利用が終了しました。",
+      "CHAT_ENDING": "やり取りのないチャットがまもなく終了します。",
+      "CHAT_ENDED": "やり取りがなかったためチャットが終了しました。",
+      "INACTIVITY": "{{days}}日間アクセスがありませんでした。"
     }
   },
   "inquiry": {

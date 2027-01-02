@@ -3,6 +3,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, KeyboardAvoidingView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useFormatter } from '@/shared/hooks/useFormatter';
 import { useScreenActive } from '@/shared/hooks/useScreenActive';
 import { Button } from '@/shared/ui/Button';
 import { EmptyState } from '@/shared/ui/EmptyState';
@@ -57,6 +58,7 @@ export function ChatRoomView({ roomId, onLeave, notSendableAction }: ChatRoomVie
               isLoadingOlder={chat.isLoadingOlder}
               onOpenImage={setImageUrl}
             />
+            {conversation.sendable && <TurnNotice conversation={conversation} />}
             {conversation.sendable ? (
               <MessageComposer
                 onSend={chat.send.mutateAsync}
@@ -76,6 +78,24 @@ export function ChatRoomView({ roomId, onLeave, notSendableAction }: ChatRoomVie
       </QueryView>
       <ImageViewer url={imageUrl} label={t('message.photo')} onClose={() => setImageUrl(null)} />
     </KeyboardAvoidingView>
+  );
+}
+
+/** 내 차례와 대화가 끝나는 시각. 둘 다 없으면(친구찾기 등) 자리를 차지하지 않는다 */
+function TurnNotice({ conversation: { endsAt, myTurn } }: { conversation: Conversation }) {
+  const { t } = useTranslation('chat');
+  const format = useFormatter();
+  if (!endsAt && !myTurn) return null;
+
+  return (
+    <View className="items-center gap-0.5 border-t border-border bg-primary/5 px-4 py-2">
+      {myTurn && <Text className="text-sm font-semibold text-primary">{t('room.myTurn')}</Text>}
+      {endsAt && (
+        <Text className="text-center text-xs text-muted-foreground">
+          {t('room.endsAt', { date: format.dateTime(endsAt) })}
+        </Text>
+      )}
+    </View>
   );
 }
 

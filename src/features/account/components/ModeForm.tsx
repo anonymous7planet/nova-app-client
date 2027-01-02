@@ -17,10 +17,11 @@ import { SwitchRow } from '@/shared/ui/SwitchRow';
 import { toast } from '@/shared/ui/toast/toastStore';
 import { cn } from '@/shared/utils/cn';
 import { ACCOUNT_ERROR } from '../api/accountApi';
-import { useChangeMode, useDatingApplication } from '../hooks/useAccount';
+import { useChangeMode, useDatingApplication, useMatchApplication } from '../hooks/useAccount';
 import { missingItemsOf, type RequiredPlace } from '../model/modes';
 import type { Modes, ServiceMode } from '../model/types';
 import { DatingApplicationCard } from './DatingApplicationCard';
+import { MatchApplicationNotice } from './MatchApplicationNotice';
 import { RequiredItems } from './RequiredItems';
 
 export interface ModeFormProps {
@@ -43,6 +44,12 @@ export function ModeForm({ modes, onOpen }: ModeFormProps) {
   const application = useDatingApplication(
     datingAvailable && !datingEnabled && selectable.includes('DATE'),
   ).data;
+  /** 맞선을 켜려 했지만 승인이 없음 */
+  const [isMatchClosed, setIsMatchClosed] = useState(false);
+  const isOnMatch = datingEnabled && serviceMode === 'MATCH';
+  const matchApplication = useMatchApplication(
+    datingAvailable && !isOnMatch && selectable.includes('MATCH'),
+  ).data;
 
   const turnOnFriend = () =>
     change.mutate(
@@ -52,6 +59,13 @@ export function ModeForm({ modes, onOpen }: ModeFormProps) {
 
   const turnOnDating = (selected: ServiceMode) => {
     setIsChoosing(false);
+    const needsMatch = selected === 'MATCH' && !isOnMatch;
+    setIsMatchClosed(needsMatch && matchApplication?.approved === false);
+    if (needsMatch && matchApplication?.approved === false) {
+      setBlocked(null);
+      setIsApplying(false);
+      return;
+    }
     if (missingItemsOf(modes, selected).length > 0) {
       setBlocked(selected);
       return;
@@ -72,6 +86,9 @@ export function ModeForm({ modes, onOpen }: ModeFormProps) {
           // 신청 상태를 받기 전에 눌렀다. 신청 안내를 보여 준다
           if (isNovaApiError(error) && error.code === ACCOUNT_ERROR.DATING_APPLICATION_REQUIRED) {
             setIsApplying(true);
+          }
+          if (isNovaApiError(error) && error.code === ACCOUNT_ERROR.MATCH_APPLICATION_REQUIRED) {
+            setIsMatchClosed(true);
           }
         },
       },
@@ -95,9 +112,11 @@ export function ModeForm({ modes, onOpen }: ModeFormProps) {
   const toggleDating = (isOn: boolean) => {
     setBlocked(null);
     setIsApplying(false);
+    setIsMatchClosed(false);
     if (isOn && canChoose) setIsChoosing(true);
     else if (isOn) turnOnDating(serviceMode);
-    else if (isChoosing || isApplying) setIsChoosing(false);
+    // 아직 켜지 않았으면 고르던 것만 접는다
+    else if (!datingEnabled) setIsChoosing(false);
     else void turnOff('DATING');
   };
 
@@ -139,19 +158,21 @@ export function ModeForm({ modes, onOpen }: ModeFormProps) {
         <SwitchRow
           label={t('mode.DATING.name')}
           description={datingAvailable ? datingDescription : t('mode.DATING.unavailable')}
-          value={datingEnabled || isChoosing || isApplying}
+          value={datingEnabled || isChoosing || isApplying || isMatchClosed}
           // 켜진 채 성별이 바뀌었어도 끌 수는 있어야 한다
           disabled={change.isPending || (!datingAvailable && !datingEnabled)}
           onValueChange={toggleDating}
         />
-        {canChoose && (datingEnabled || isChoosing || isApplying) && (
+        {canChoose && (datingEnabled || isChoosing || isApplying || isMatchClosed) && (
           <>
             {!datingEnabled && (
               <Text className="text-sm font-semibold text-primary">{t('mode.choose')}</Text>
             )}
             <ServiceModeOptions
               options={selectable}
-              selected={datingEnabled ? serviceMode : isApplying ? 'DATE' : null}
+              selected={
+                datingEnabled ? serviceMode : isMatchClosed ? 'MATCH' : isApplying ? 'DATE' : null
+              }
               disabled={change.isPending}
               onSelect={turnOnDating}
             />
@@ -164,6 +185,12 @@ export function ModeForm({ modes, onOpen }: ModeFormProps) {
             onBeforeRequest={checkItems}
           />
         )}
+        {!isOnMatch &&
+          (isMatchClosed ||
+            matchApplication?.status === 'WAITING' ||
+            matchApplication?.status === 'REJECTED') && (
+            <MatchApplicationNotice application={matchApplication} />
+          )}
         {target && missing.length > 0 && (
           <RequiredItems
             title={

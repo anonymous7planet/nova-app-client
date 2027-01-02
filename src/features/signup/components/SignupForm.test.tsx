@@ -168,6 +168,15 @@ describe('SignupForm', () => {
     expect(await screen.findByRole('button', { name: '인증번호 받기' })).toBeOnTheScreen();
   });
 
+  it('재가입 대기 기간이면 다시 가입할 수 있는 일시를 이메일 칸에 알려 준다', async () => {
+    const message = '탈퇴한 계정의 정보는 2027-07-02 09:00부터 다시 가입할 수 있습니다.';
+    replyError('post', '/api/auth/v1/signup/email/code', 403, { code: 'AUTH-403-10', message });
+    const { type, press } = await openForm();
+    await type('이메일', 'new@nova.com');
+    await press('인증번호 받기');
+    expect(await screen.findByText(message)).toBeOnTheScreen();
+  });
+
   it('인증번호가 틀리면 인증번호 칸 아래에 알려 준다', async () => {
     reply('post', '/api/auth/v1/signup/email/code', null);
     replyError('post', '/api/auth/v1/signup/email/verify', 400, {

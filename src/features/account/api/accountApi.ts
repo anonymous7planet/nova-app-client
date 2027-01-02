@@ -32,6 +32,7 @@ export const ACCOUNT_API = {
   SERVICE_MODE: '/api/member/v1/members/me/service-mode',
   DATING_APPLICATION: '/api/member/v1/members/me/dating-application',
   DATING_APPEAL: '/api/member/v1/members/me/dating-application/appeal',
+  MATCH_APPLICATION: '/api/member/v1/members/me/match-application',
   SANCTIONS: '/api/member/v1/members/me/sanctions',
 } as const;
 
@@ -44,6 +45,8 @@ export const ACCOUNT_ERROR = {
   /** 소개팅/맞선 필수 항목이 모자람. 무엇이 모자란지는 내 모드의 `requirements` 에 있다 */
   DATING_ITEMS_MISSING: 'MEMBER-400-14',
   DATING_APPLICATION_REQUIRED: 'MEMBER-409-27',
+  /** 승인 없이 맞선을 켜려 함 */
+  MATCH_APPLICATION_REQUIRED: 'MEMBER-409-29',
   /** 비밀번호를 여러 번 틀려 잠시 잠김 */
   LOCKED: 'AUTH-423-01',
 } as const;
@@ -73,6 +76,8 @@ export const accountApi = {
   cancelDatingApplication: () => http.delete<DatingApplication>(ACCOUNT_API.DATING_APPLICATION),
   appealDatingApplication: (content: string) =>
     http.post<DatingApplication, { content: string }>(ACCOUNT_API.DATING_APPEAL, { content }),
+  /** 모양은 소개팅 신청과 같다 */
+  getMatchApplication: () => http.get<DatingApplication>(ACCOUNT_API.MATCH_APPLICATION),
   /** 쓸 서비스(소개팅·맞선)만 고른다. 모드를 켜지는 않는다 */
   putServiceMode: (serviceMode: ServiceMode) =>
     http.put<unknown, { serviceMode: ServiceMode }>(ACCOUNT_API.SERVICE_MODE, { serviceMode }),

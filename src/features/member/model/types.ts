@@ -55,6 +55,8 @@ export interface MemberProfile {
   /** 최근 90일 친구 요청에 답한 비율(%). 받은 요청이 5개보다 적으면 null */
   answerRate?: number | null;
   /** 운영팀이 사진을 확인했는지 */
+  /** 지금 친구 요청을 보낼 수 있는지 */
+  canRequest: boolean;
   photoReviewed?: boolean;
 }
 

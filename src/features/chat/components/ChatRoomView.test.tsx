@@ -22,6 +22,8 @@ const page = {
   hasMore: false,
   partnerReadMessageId: 0,
   sendable: true,
+  endsAt: null as string | null,
+  myTurn: false,
 };
 
 const onLeave = jest.fn();
@@ -119,5 +121,14 @@ describe('ChatRoomView', () => {
     const { user } = await openRoom();
     await user.press(await screen.findByRole('button', { name: '채팅 목록으로' }));
     expect(onLeave).toHaveBeenCalled();
+  });
+});
+
+describe('ChatRoomView 내 차례', () => {
+  it('내 차례와 대화가 끝나는 시각을 보여 준다', async () => {
+    serveMessages(() => ({ myTurn: true, endsAt: '2027-01-09 20:00:00' }));
+    await openRoom();
+    expect(await screen.findByText('내가 답할 차례예요')).toBeOnTheScreen();
+    expect(screen.getByText(/2027.*까지 말이 없으면 대화가 끝나요/)).toBeOnTheScreen();
   });
 });

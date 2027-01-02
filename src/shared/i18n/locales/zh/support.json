@@ -16,7 +16,14 @@
       "NEW_RECOMMENDATION": "为您介绍了新会员 {{nickname}}。",
       "NEW_CHAT": "你有新消息。",
       "TODAY_RECOMMENDATION": "今天的推荐到了。",
-      "TODAY_SURVEY": "今天的相亲问题已开放。"
+      "TODAY_SURVEY": "今天的相亲问题已开放。",
+      "MATCH_APPROVED": "相亲申请已通过。",
+      "MATCH_REJECTED": "相亲申请未通过。",
+      "DATING_ENDING_SOON": "交友服务即将结束。",
+      "DATING_AGE_ENDED": "因年龄限制，交友服务已结束。",
+      "CHAT_ENDING": "一段没有消息的聊天即将结束。",
+      "CHAT_ENDED": "因长时间没有消息，聊天已结束。",
+      "INACTIVITY": "你已有 {{days}} 天没有访问了。"
     }
   },
   "inquiry": {

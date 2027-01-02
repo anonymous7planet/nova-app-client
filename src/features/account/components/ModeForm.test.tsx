@@ -193,3 +193,26 @@ describe('ModeForm 소개팅 신청', () => {
     expect(screen.queryByRole('button', { name: '다시 신청하기' })).toBeNull();
   });
 });
+
+describe('ModeForm 맞선 신청', () => {
+  it('승인이 없으면 맞선을 켜지 않고, 아직 신청할 수 없다고 알린다', async () => {
+    reply('get', '/api/member/v1/members/me/match-application', {
+      status: null,
+      approved: false,
+      rejectType: null,
+      rejectedReason: null,
+      appliedAt: null,
+      reapplyAvailableOn: null,
+      appealStatus: null,
+    });
+    const { user, dating } = await openForm({ ...DATE_MODES, requirements: [] });
+    await waitFor(() => expect(screen.getByRole('radio', { name: '맞선' })).toBeEnabled());
+    await user.press(screen.getByRole('radio', { name: '맞선' }));
+    expect(await screen.findByText(/아직은 신청할 수 없습니다/)).toBeOnTheScreen();
+    expect(dating).toHaveLength(0);
+    // 켜져 있는 것은 여전히 소개팅이고, 끌 수 있어야 한다
+    expect(screen.getByRole('radio', { name: '소개팅' })).toBeChecked();
+    await fireEvent(screen.getByLabelText('소개팅/맞선'), 'valueChange', false);
+    expect(await screen.findByRole('button', { name: '끄기' })).toBeOnTheScreen();
+  });
+});

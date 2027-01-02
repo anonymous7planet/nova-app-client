@@ -351,5 +351,10 @@
     "TODAY": "Active today",
     "WITHIN_3_DAYS": "Active within 3 days",
     "WITHIN_WEEK": "Active within a week"
+  },
+  "match": {
+    "closed": "Matchmaking applications will open once document and deposit features are ready. You can’t apply yet.",
+    "waiting": "Your matchmaking application is under review.",
+    "rejected": "Your matchmaking application was not approved."
   }
 }
