@@ -118,6 +118,8 @@
       "THREAT": "脅迫",
       "SEXUAL_HARASSMENT": "セクハラ",
       "FAKE_PROFILE": "偽プロフィール",
+      "MONEY_SCAM": "金銭の要求・詐欺",
+      "SOLICITATION": "営業・宗教の勧誘",
       "OTHER": "その他"
     },
     "description": "詳しい内容",
