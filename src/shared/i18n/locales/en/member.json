@@ -293,7 +293,7 @@
   "survey": {
     "title": "Today's questions",
     "invite": "Answer today's questions ({{count}}) to help us find people who think like you.",
-    "description": "Other members cannot see your answers.",
+    "description": "Other members can’t see your answers. Our team can review them.",
     "later": "Later",
     "submit": "Submit",
     "confirm": {
@@ -315,7 +315,8 @@
       "WORK": "Work and goals",
       "PERSONALITY": "Personality and feelings",
       "LIFE": "The life I want"
-    }
+    },
+    "textPlaceholder": "Up to 200 characters."
   },
   "dating": {
     "needed": "Dating starts after you apply and get approved.",

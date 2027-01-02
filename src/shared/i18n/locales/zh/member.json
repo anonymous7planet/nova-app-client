@@ -293,7 +293,7 @@
   "survey": {
     "title": "今日问题",
     "invite": "回答 {{count}} 个问题，有助于找到想法相近的人。",
-    "description": "其他会员看不到您的答案。",
+    "description": "其他会员看不到你的回答，运营团队可以查看。",
     "later": "以后再说",
     "submit": "提交",
     "confirm": {
@@ -315,7 +315,8 @@
       "WORK": "工作与目标",
       "PERSONALITY": "性格与内心",
       "LIFE": "想过的生活"
-    }
+    },
+    "textPlaceholder": "最多输入200个字。"
   },
   "dating": {
     "needed": "交友功能需申请并通过审核后才能开始。",
