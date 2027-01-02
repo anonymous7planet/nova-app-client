@@ -11,9 +11,11 @@ import { Card } from '@/shared/ui/Card';
 import { Icon } from '@/shared/ui/Icon';
 import { ImageViewer } from '@/shared/ui/ImageViewer';
 import type { MemberProfile } from '../model/types';
+import { LastActive } from './LastActive';
 import { MatchScore } from './MatchScore';
 import { ProfileFacts } from './ProfileFacts';
 import { SimilarCategories } from './SimilarCategories';
+import { TrustCard } from './TrustCard';
 
 /** 화면 양쪽 여백 16씩을 뺀 폭. 넓은 화면에서는 `Screen` 의 최대 폭(512)에 맞춘다 */
 const usePhotoWidth = () => Math.min(useWindowDimensions().width, 512) - 32;
@@ -27,6 +29,13 @@ export function MemberProfileView({ profile }: { profile: MemberProfile }) {
   const { summary, images, hobbies, introductions } = profile;
   const photoLabel = t('card.photo', { nickname: summary.nickname });
   const specialties = profile.specialties ?? [];
+  // 잘 맞는 이유를 말로 풀어 준다
+  const commonCount = summary.commonHobbies?.length ?? 0;
+  const matched = profile.matchedConditions ?? 0;
+  const reasons = [
+    commonCount > 0 ? t('profile.reason.hobbies', { count: commonCount }) : null,
+    matched > 0 ? t('profile.reason.conditions', { count: matched }) : null,
+  ].filter(Boolean);
   // 나와 겹치는 관심사를 앞에 둔다
   const isCommon = (hobby: string) => summary.commonHobbies?.includes(hobby) ?? false;
   const sortedHobbies = [...hobbies.filter(isCommon), ...hobbies.filter((h) => !isCommon(h))];
@@ -73,6 +82,7 @@ export function MemberProfileView({ profile }: { profile: MemberProfile }) {
                 <Text className="text-sm text-white">{summary.city}</Text>
               </View>
             )}
+            <LastActive value={summary.lastActive} />
           </LinearGradient>
         </View>
       </View>
@@ -80,6 +90,9 @@ export function MemberProfileView({ profile }: { profile: MemberProfile }) {
 
       <View className="gap-3">
         <MatchScore score={summary.score} />
+        {reasons.length > 0 && (
+          <Text className="text-sm text-muted-foreground">{reasons.join(' · ')}</Text>
+        )}
         <SimilarCategories categories={summary.similarCategories} />
       </View>
 
@@ -115,6 +128,7 @@ export function MemberProfileView({ profile }: { profile: MemberProfile }) {
           <Text className="text-base leading-6 text-foreground">{content}</Text>
         </Card>
       ))}
+      <TrustCard profile={profile} />
     </>
   );
 }

@@ -28,7 +28,24 @@
     },
     "specialties": "特长",
     "career": "工作与学校",
-    "enlarge": "放大照片{{number}}"
+    "enlarge": "放大照片{{number}}",
+    "smoker": {
+      "Y": "是",
+      "N": "否"
+    },
+    "drinker": {
+      "Y": "是",
+      "N": "否"
+    },
+    "trust": {
+      "title": "可信信息",
+      "photoReviewed": "照片已核实",
+      "answerRate": "好友申请回复率 {{rate}}%"
+    },
+    "reason": {
+      "hobbies": "共同兴趣 {{count}}个",
+      "conditions": "符合你的条件 {{count}}项"
+    }
   },
   "friend": {
     "tab": {
@@ -327,5 +344,10 @@
     "cancelConfirm": "要取消交友申请吗？",
     "cancelled": "申请已取消。",
     "rejected": "交友申请未通过"
+  },
+  "lastActive": {
+    "TODAY": "今天活跃",
+    "WITHIN_3_DAYS": "3天内活跃",
+    "WITHIN_WEEK": "一周内活跃"
   }
 }

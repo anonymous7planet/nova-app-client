@@ -28,7 +28,24 @@
     },
     "specialties": "特技",
     "career": "勤務先・学校",
-    "enlarge": "写真{{number}}を拡大"
+    "enlarge": "写真{{number}}を拡大",
+    "smoker": {
+      "Y": "する",
+      "N": "しない"
+    },
+    "drinker": {
+      "Y": "する",
+      "N": "しない"
+    },
+    "trust": {
+      "title": "信頼できる情報",
+      "photoReviewed": "写真確認済み",
+      "answerRate": "友だち申請への返答率 {{rate}}%"
+    },
+    "reason": {
+      "hobbies": "共通の興味 {{count}}件",
+      "conditions": "希望条件 {{count}}件が一致"
+    }
   },
   "friend": {
     "tab": {
@@ -327,5 +344,10 @@
     "cancelConfirm": "恋活の申請を取り消しますか？",
     "cancelled": "申請を取り消しました。",
     "rejected": "恋活の申請が差し戻されました"
+  },
+  "lastActive": {
+    "TODAY": "今日アクセス",
+    "WITHIN_3_DAYS": "3日以内にアクセス",
+    "WITHIN_WEEK": "1週間以内にアクセス"
   }
 }

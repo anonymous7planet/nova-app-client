@@ -67,6 +67,35 @@ describe('회원 프로필의 본인 입력 정보', () => {
     expect(screen.queryByText('대학원')).toBeNull();
   });
 
+  it('접속 표시, 추가 기본 정보, 잘 맞는 이유, 믿을 수 있는 정보를 보여 준다', async () => {
+    await openProfile({
+      summary: { ...JIWOO, lastActive: 'WITHIN_3_DAYS' },
+      basicInfo: {
+        height: 165,
+        bodyType: null,
+        mbti: null,
+        bloodType: null,
+        jobCategory: null,
+        smoker: 'N',
+        drinker: 'Y',
+      },
+      matchedConditions: 3,
+      answerRate: 80,
+      photoReviewed: true,
+    });
+    for (const text of [
+      '3일 이내 접속',
+      '165',
+      '안 함',
+      '함',
+      '겹치는 관심사 2개 · 원하는 조건 3개가 맞아요',
+      '사진 확인 완료',
+      '친구 요청 답한 비율 80%',
+    ])
+      expect(await screen.findByText(text)).toBeOnTheScreen();
+    expect(screen.queryByText('체형')).toBeNull();
+  });
+
   it('사진을 누르면 크게 보고 닫는다', async () => {
     await openProfile();
     const user = userEvent.setup();
